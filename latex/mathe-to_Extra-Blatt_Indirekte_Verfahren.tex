@@ -1,0 +1,210 @@
+% ============================================================
+% mathe-to  |  Extra-Blatt: Indirekte Verfahren (Polynomdivision & Horner-Schema)
+% ============================================================
+\documentclass[11pt,a4paper]{article}
+\usepackage[ngerman]{babel}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[top=20mm,bottom=15mm,left=20mm,right=20mm,headsep=6mm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{icomma}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage[most]{tcolorbox}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{xcolor}
+
+% ---------- mathe-to: feste Angaben ----------
+\newcommand{\marke}{mathe-to}
+
+% ---------- Farben für die vier Schritte der Polynomdivision ----------
+\definecolor{cTeil}{RGB}{30,100,190}    % 1. Teilen        – blau
+\definecolor{cMal}{RGB}{220,110,0}      % 2. Malnehmen     – orange
+\definecolor{cAbz}{RGB}{200,30,40}      % 3. Abziehen      – rot
+\definecolor{cRunt}{RGB}{20,140,70}     % 4. Runterholen   – grün
+\definecolor{cIndi}{RGB}{90,90,90}      % Indirekt         – grau
+
+% ---------- Hilfsbefehle ----------
+\newcommand{\anm}[1]{{\color{black!65}\small\itshape #1}}
+\newcommand{\teil}[1]{{\color{cTeil}\boldsymbol{#1}}}
+\newcommand{\mal}[1]{{\color{cMal}#1}}
+\newcommand{\abz}[1]{{\color{cAbz}\boldsymbol{#1}}}
+\newcommand{\runt}[1]{{\color{cRunt}\boldsymbol{#1}}}
+\newcommand{\schrittnr}[2]{\tikz[baseline=(n.base)]\node[circle, fill=#1, text=white, font=\small\bfseries, inner sep=1.5pt, minimum size=4.6mm] (n) {#2};}
+\newtcolorbox{infobox}[2]{colback=#1!5,colframe=#1,fonttitle=\bfseries,title={#2},
+  boxrule=0.8pt,arc=1mm,left=3mm,right=3mm,top=2.5mm,bottom=2.5mm,before skip=2mm,after skip=3mm}
+
+% ---------- Horner-Schema mit Pfeilen ----------
+% \hornerbild{linke Beschriftung}{Mal-Beschriftung}{Zeile 1 (4 Zahlen)}{Zeile 2 (3 Zahlen)}{Zeile 3 (4 Zahlen)}
+\tikzset{
+  runter/.style={-{Stealth[length=2.6mm]}, line width=1.3pt, cRunt},
+  hoch/.style={-{Stealth[length=2.6mm]}, line width=1.3pt, cMal}
+}
+\newcommand{\hornerbild}[5]{%
+\begin{tikzpicture}[x=1.95cm, y=1.15cm, every node/.style={font=\large}]
+  \foreach \t [count=\i] in {x^3, x^2, x, \text{Zahl}}
+    \node[font=\footnotesize, black!50] at (\i, 0.6) {\(\t\)};
+  \node at (0, -1.4) {\(#1\)};
+  \foreach \v [count=\i] in {#3} \node at (\i, 0) {\(\v\)};
+  \foreach \v [count=\i] in {#4} \node at (\i+1, -1.4) {\(\v\)};
+  \foreach \v [count=\i] in {#5} \node (e\i) at (\i, -2.9) {\(\v\)};
+  \node[draw=cRunt, line width=1.2pt, rounded corners=2pt, minimum size=8mm] at (4, -2.9) {};
+  \draw[line width=0.8pt] (0.5, 0.35) -- (0.5, -3.3);
+  \draw[line width=0.8pt] (-0.4, -0.7) -- (4.45, -0.7);
+  \draw[line width=0.8pt] (-0.4, -2.2) -- (4.45, -2.2);
+  \draw[runter] (1, -0.35) -- (1, -2.55);
+  \foreach \i in {2,3,4}
+    \draw[runter] (\i, -1.7) -- node[pos=0.2, left=0.5mm, font=\large\bfseries, cRunt] {\(+\)} (\i, -2.55);
+  \foreach \i [evaluate=\i as \j using int(\i+1)] in {1,2,3}
+    \draw[hoch] (\i+0.15, -2.55) -- node[pos=0.25, below right=0mm, font=\small\bfseries, cMal] {\(#2\)} (\j-0.3, -1.6);
+\end{tikzpicture}}
+
+% ---------- Kopfzeile ----------
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{Mathematik Klasse 10}
+\chead{Gleichungen lösen}
+\rhead{\textbf{\marke}: Extra-Blatt}
+\renewcommand{\headrulewidth}{0.6pt}
+\setlength{\headheight}{14pt}
+\setlength{\parindent}{0pt}
+\setlength{\jot}{5pt}
+
+\begin{document}
+
+% =====================================================================
+%  SEITE 1: RATEN + POLYNOMDIVISION
+% =====================================================================
+\noindent{\LARGE\bfseries Indirekte Verfahren: Polynomdivision und Horner-Schema}\par
+\vspace{3mm}
+
+\begin{infobox}{cIndi}{Wann brauche ich das?}
+Du brauchst ein indirektes Verfahren, wenn du im Ablaufplan bei \textbf{Frage 1 bis 5 immer nein} beantwortet hast.\\
+Typisches Beispiel: \(\;0 = x^3 - 6x^2 + 11x - 6\) \quad (\(x^3\), \(x^2\), \(x\) \textbf{und} eine Zahl)\\[2mm]
+\textbf{Die Idee:} Wir finden \textbf{eine} Lösung durch Raten. Damit machen wir die Gleichung kleiner: Aus \(x^3\) wird \(x^2\).
+Die kleinere Gleichung lösen wir dann ganz normal mit dem Ablaufplan (meistens mit der pq-Formel).
+\end{infobox}
+
+\vfill
+% ---------- Schritt A: Raten ----------
+\begin{infobox}{cIndi}{Schritt A: Eine Lösung raten}
+Probiere die \textbf{Teiler der Zahl ohne \(x\)} aus. Hier ist das die \(6\), also: \(\;1,\;-1,\;2,\;-2,\;3,\;-3,\;6,\;-6\).\\
+Setze sie nacheinander ein. Kommt \(0\) heraus, hast du eine Lösung gefunden.\\[2mm]
+\renewcommand{\arraystretch}{1.5}
+\begin{tabular}{l@{\quad}l@{\quad}l}
+  \(x = -1\!:\) & \((-1)^3 - 6\cdot(-1)^2 + 11\cdot(-1) - 6 = -1 - 6 - 11 - 6 = -24\) & {\color{cAbz}\(\boldsymbol{\times}\) keine Lösung} \\
+  \(x = 1\!:\)  & \(1^3 - 6\cdot 1^2 + 11\cdot 1 - 6 = 1 - 6 + 11 - 6 = 0\) & {\color{cRunt}\(\checkmark\) Lösung!} \(\;x_1 = 1\)
+\end{tabular}\\[1mm]
+\anm{Tipp: Fange immer mit \(1\) und \(-1\) an. Setze negative Zahlen immer in Klammern!}\\[1mm]
+\textbf{Wichtig:} Das Raten mit den Teilern klappt, wenn vor \(x^3\) eine \textbf{1} steht.
+\end{infobox}
+
+\vfill
+% ---------- Schritt B: Polynomdivision ----------
+\begin{infobox}{cIndi}{Schritt B: Polynomdivision durch \((x - x_1)\), hier durch \((x-1)\)}
+\textbf{In jeder Runde machst du immer die gleichen 4 Schritte:}\\[1mm]
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.48\linewidth}@{\hspace{0.04\linewidth}}>{\raggedright\arraybackslash}p{0.48\linewidth}@{}}
+  \schrittnr{cTeil}{1} \textbf{\color{cTeil}Teilen:} vorderen Summanden durch \(x\) teilen
+  & \schrittnr{cAbz}{3} \textbf{\color{cAbz}Abziehen:} Spalte für Spalte minus rechnen \\[1mm]
+  \schrittnr{cMal}{2} \textbf{\color{cMal}Malnehmen:} Ergebnis mal \((x-1)\), darunter schreiben
+  & \schrittnr{cRunt}{4} \textbf{\color{cRunt}Runterholen:} nächsten Summanden dazuschreiben
+\end{tabular}
+
+\vspace{3mm}
+\renewcommand{\arraystretch}{2.0}
+{\large
+\[
+\begin{array}{@{}r@{\;}r@{\;}r@{\;}r@{}l@{}}
+  (x^3 & -\,6x^2 & +\,11x & -\,6) & \;:\;(x-1) \;=\; \teil{x^2}\;\teil{-\,5x}\;\teil{+\,6} \\
+  \mal{-(x^3} & \mal{-\,x^2)} & & & \qquad \mal{\leftarrow\; \teil{x^2}\cdot(x-1)} \\ \cline{1-2}
+  & \abz{-5x^2} & \runt{+\,11x} & & \qquad {\leftarrow\;}\abz{\text{abziehen}},\ \runt{\text{runterholen}} \\
+  & \mal{-(-5x^2} & \mal{+\,5x)} & & \qquad \mal{\leftarrow\; (\teil{-5x})\cdot(x-1)} \\ \cline{2-3}
+  & & \abz{6x} & \runt{-\,6} & \qquad {\leftarrow\;}\abz{\text{abziehen}},\ \runt{\text{runterholen}} \\
+  & & \mal{-(6x} & \mal{-\,6)} & \qquad \mal{\leftarrow\; \teil{6}\cdot(x-1)} \\ \cline{3-4}
+  & & & \abz{0} & \qquad \leftarrow\; \text{\textbf{Rest 0}: richtig geraten!}
+\end{array}
+\]}
+
+\vspace{1mm}
+\begin{tabular}{@{}lll@{}}
+  \textbf{Runde 1:} \(\;\teil{x^3 : x = x^2}\) &
+  \textbf{Runde 2:} \(\;\teil{-5x^2 : x = -5x}\) &
+  \textbf{Runde 3:} \(\;\teil{6x : x = 6}\)
+\end{tabular}
+
+\vspace{2mm}
+\anm{Achtung Minus-Klammer: Alle Vorzeichen in der Klammer drehen sich um!
+\(\;-(-5x^2 + 5x) = +5x^2 - 5x\)}
+\end{infobox}
+
+\newpage
+% =====================================================================
+%  SEITE 2: HORNER-SCHEMA + WEITERRECHNEN
+% =====================================================================
+\begin{infobox}{cIndi}{Schritt B -- die schnelle Alternative: Horner-Schema}
+\begin{minipage}[t]{0.40\textwidth}\raggedright
+\textbf{So geht's:}
+\begin{enumerate}[leftmargin=*, itemsep=1pt, label=\arabic*.]
+  \item Zahlen vor den \(x\) in die \textbf{1.\ Zeile} schreiben.
+  \item Geratene Lösung \(x_1\) \textbf{links} hinschreiben.
+  \item Erste Zahl einfach \textbf{runterholen}.
+  \item {\color{cMal}\textbf{Schräg hoch:}} mit \(x_1\) \textbf{malnehmen}.
+  \item {\color{cRunt}\textbf{Runter:}} die beiden Zahlen \textbf{addieren}.
+  \item 4.\ und 5.\ wiederholen bis zum Ende.
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.58\textwidth}
+\vspace{2mm}
+\centering
+\hornerbild{x_1 = 1}{\cdot 1}{1,-6,11,-6}{1,-5,6}{1,-5,6,0}
+\end{minipage}
+
+\vspace{3mm}
+\textbf{Ablesen:} Die letzte Zeile ergibt die neue Gleichung, \textbf{eine Hochzahl kleiner}:
+\[ 1 \quad -5 \quad 6 \;\mid\; 0 \qquad\Longrightarrow\qquad 0 = 1x^2 - 5x + 6 = x^2 - 5x + 6 \qquad \text{(Rest } 0\text{)} \]
+\anm{Die letzte Zahl ist der Rest. Ist sie nicht \(0\), hast du falsch geraten oder dich verrechnet!}
+\end{infobox}
+
+\vfill
+% ---------- Schritt C + D ----------
+\begin{infobox}{cIndi}{Schritt C: Die kleinere Gleichung mit dem Ablaufplan lösen}
+\(0 = x^2 - 5x + 6\) \quad \anm{Höchste Hochzahl 2 \(\Rightarrow\) pq-Formel mit \(p = -5,\; q = 6\)}
+\begin{align*}
+  x_{2,3} &= -\frac{(-5)}{2} \pm \sqrt{\left(\frac{-5}{2}\right)^2 - 6}
+           = 2,5 \pm \sqrt{6,25 - 6} = 2,5 \pm 0,5
+  \qquad\Rightarrow\qquad x_2 = 3, \quad x_3 = 2
+\end{align*}
+\textbf{Schritt D: Alle Lösungen angeben:} \(\quad x_1 = 1,\quad x_2 = 3,\quad x_3 = 2\)
+\quad \anm{(die geratene Lösung nicht vergessen!)}
+\end{infobox}
+
+\vfill
+% ---------- Beispiel 2: fehlende Hochzahl ----------
+\begin{infobox}{cAbz}{Achtung: Wenn eine Hochzahl fehlt, eine 0 eintragen!}
+\(0 = x^3 - 7x - 6\) \quad \anm{Hier fehlt \(x^2\). Also schreibst du \(0 = x^3 + 0x^2 - 7x - 6\).}\\
+\anm{Das gilt beim Horner-Schema \textbf{und} bei der Polynomdivision.}\\[2mm]
+\begin{minipage}[t]{0.40\textwidth}
+\textbf{Raten:} \(x = -1\!:\)\\[1mm]
+\((-1)^3 - 7\cdot(-1) - 6\)\\
+\(= -1 + 7 - 6 = 0\) \;{\color{cRunt}\(\checkmark\)}\\[1mm]
+\(\Rightarrow\; x_1 = -1\)\\[3mm]
+\textbf{Neue Gleichung:}\\[1mm]
+\(0 = x^2 - x - 6\)\\[1mm]
+pq-Formel mit \(p = -1,\; q = -6\):\\[1mm]
+\(x_{2,3} = 0,5 \pm \sqrt{0,25 + 6}\)\\
+\(\phantom{x_{2,3}} = 0,5 \pm 2,5\)\\[1mm]
+\(x_2 = 3, \quad x_3 = -2\)
+\end{minipage}\hfill
+\begin{minipage}[t]{0.58\textwidth}
+\vspace{1mm}
+\centering
+\hornerbild{x_1 = -1}{\cdot (-1)}{1,{\color{cAbz}\mathbf{0}},-7,-6}{-1,1,6}{1,-1,-6,0}\\[2mm]
+\(1 \quad -1 \quad -6 \;\mid\; 0 \;\Rightarrow\; 0 = x^2 - x - 6\)
+\end{minipage}\\[3mm]
+\textbf{Lösungen:} \(\quad x_1 = -1,\quad x_2 = 3,\quad x_3 = -2\)
+\end{infobox}
+
+\end{document}

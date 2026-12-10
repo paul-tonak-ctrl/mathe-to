@@ -1,0 +1,129 @@
+% ============================================================
+% mathe-to  |  Gleichungen lösen – Übungsblatt „Welches Verfahren passt?“
+% Lösungsblatt: in Zeile "\loesungfalse" -> "\loesungtrue" ändern
+% ============================================================
+\documentclass[11pt,a4paper]{article}
+\usepackage[ngerman]{babel}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[top=20mm,bottom=15mm,left=20mm,right=20mm,headsep=6mm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{icomma}
+\usepackage{tikz}
+\usepackage{tcolorbox}
+\usepackage{array}
+\usepackage{fancyhdr}
+\usepackage{xcolor}
+
+% ---------- Schalter: Aufgaben- oder Lösungsblatt ----------
+\newif\ifloesung
+\loesungfalse
+\ifdefined\Loesung\loesungtrue\fi
+
+% ---------- mathe-to: feste Angaben ----------
+\newcommand{\marke}{mathe-to}
+\newcommand{\blattcode}{482193}   % 6-stellige Blattnummer
+\definecolor{lsg}{RGB}{20,50,140}   % Lösungsfarbe (dunkelblau)
+\definecolor{akzent}{RGB}{45,105,175}   % Akzentfarbe für Kästen und Überschriften
+
+% ---------- Hilfsbefehle ----------
+\newcommand{\sol}[1]{\ifloesung\textcolor{lsg}{#1}\fi}
+\newcommand{\aufgabe}[1]{\par\medskip\noindent\textbf{Aufgabe #1}\quad}
+\newtcolorbox{merke}[1]{colback=akzent!5,colframe=akzent,fonttitle=\bfseries,title={#1},
+  boxrule=0.6pt,arc=1mm,left=2mm,right=2mm,top=1mm,bottom=1mm}
+
+% Ankreuzkästchen: leer oder (auf dem Lösungsblatt) angekreuzt
+\newcommand{\leer}{\tikz[baseline=-0.75ex]\draw[line width=0.7pt] (-2.2mm,-2.2mm) rectangle (2.2mm,2.2mm);}
+\newcommand{\kreuz}{\tikz[baseline=-0.75ex]{\draw[line width=0.7pt] (-2.2mm,-2.2mm) rectangle (2.2mm,2.2mm);
+  \draw[line width=1.5pt, lsg] (-1.8mm,-1.8mm) -- (1.8mm,1.8mm) (-1.8mm,1.8mm) -- (1.8mm,-1.8mm);}}
+\newcommand{\feld}[2]{\ifloesung\ifnum#1=#2 \kreuz\else\leer\fi\else\leer\fi}
+% Zeile: {Nr}{Gleichung}{richtige Spalte 1-6}{Hinweis auf dem Lösungsblatt}
+\newcommand{\zeile}[4]{%
+  \parbox[c][9.6mm][c]{8mm}{\centering\textbf{#1}} &
+  \parbox[c][9.6mm][c]{50mm}{\raggedright\(#2\)\ifloesung\\{\footnotesize\color{lsg}#4}\fi} &
+  \feld{1}{#3} & \feld{2}{#3} & \feld{3}{#3} & \feld{4}{#3} & \feld{5}{#3} & \feld{6}{#3} \\ \hline}
+
+% Kariertes Rechenfeld: {Breite in mm}{Höhe in mm}{Lösung}  – nur ganze 5-mm-Kästchen
+\newcommand{\rechenfeld}[3]{%
+  \begin{tikzpicture}[x=1mm,y=1mm]
+    \draw[gray!30,step=5] (0,0) grid (#1,#2);
+    \draw[gray!60] (0,0) rectangle (#1,#2);
+    \ifloesung\node[anchor=north west,inner sep=0pt,text width=#1mm-6mm,align=left,text=lsg]
+      at (3,#2-2.5) {#3};\fi
+  \end{tikzpicture}}
+% Kleine Grundlagen-Aufgabe: {Breite in mm}{Teilaufgabe}{Lösung}
+\newcommand{\grund}[3]{%
+  \begin{minipage}[t]{#1mm}
+    \parbox[c][9mm][c]{#1mm}{#2}\par\vspace{0.5mm}
+    \rechenfeld{#1}{20}{#3}
+  \end{minipage}}
+
+% ---------- Kopfzeile ----------
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{Mathematik Klasse 10}
+\chead{Gleichungen lösen}
+\rhead{\ifloesung Lösung \textperiodcentered{} \fi\textbf{\marke}: \#\blattcode}
+\renewcommand{\headrulewidth}{0.6pt}
+\setlength{\headheight}{14pt}
+\setlength{\parindent}{0pt}
+
+\begin{document}
+
+% ===================== Seite 1 =====================
+\noindent{\LARGE\bfseries Welches Verfahren passt?}\par
+\vspace{1mm}
+{\small Schwierigkeit: Standard \qquad Hilfsmittel: ohne Taschenrechner}\par
+\vspace{3mm}
+
+\begin{merke}{So gehst du vor}
+Kreuze an, mit welchem Verfahren du die Gleichung löst. \textbf{Du musst nicht rechnen.}\\
+Steht noch nicht auf einer Seite \(0\)? Dann bringe zuerst alles auf eine Seite (\textbf{Schritt 1}).
+Beantworte danach die Fragen 1 bis 5 des Ablaufplans der Reihe nach.
+\end{merke}
+
+\aufgabe{1} Welches Verfahren passt? Kreuze an.
+
+\vspace{2mm}
+\begin{center}
+\renewcommand{\arraystretch}{1.0}\setlength{\tabcolsep}{3pt}
+\begin{tabular}{|>{\centering\arraybackslash}m{8mm}|>{\raggedright\arraybackslash}m{50mm}|*{6}{>{\centering\arraybackslash}m{15mm}|}}
+\hline
+\rule[-3mm]{0pt}{10mm}\textbf{Nr.} & \textbf{Gleichung} &
+{\scriptsize\bfseries Null-\newline produkt} & {\scriptsize\bfseries Um-\newline stellen} &
+{\scriptsize\bfseries Aus-\newline klammern} & {\scriptsize\bfseries pq-\newline Formel} &
+{\scriptsize\bfseries Substi-\newline tution} & {\scriptsize\bfseries Indirekt} \\ \hline\hline
+\parbox[c][9.6mm][c]{8mm}{\centering\textit{Bsp.}} & \parbox[c][9.6mm][c]{50mm}{\raggedright\(0 = x^2 - 49\)\\{\footnotesize\itshape Frage 2: nur ein Summand mit \(x\)}} &
+  \leer & \kreuz & \leer & \leer & \leer & \leer \\ \hline
+\zeile{1}{0 = 3x^2 - 27}{2}{Frage 2: nur ein Summand mit \(x\)}
+\zeile{2}{0 = x^2 + 4x - 5}{4}{Frage 4: höchste Hochzahl 2}
+\zeile{3}{0 = x^3 - 4x}{3}{Frage 3: jeder Summand hat ein \(x\)}
+\zeile{4}{0 = (x+3)\cdot(x-5)}{1}{Frage 1: Produkt \(= 0\)}
+\zeile{5}{0 = x^4 - 5x^2 + 4}{5}{Frage 5: nur \(x^4\), \(x^2\) und eine Zahl}
+\zeile{6}{0 = x^3 - 2x^2 - 5x + 6}{6}{Fragen 1 bis 5: immer nein}
+\zeile{7}{2x^2 = 50}{2}{Schritt 1: \(0 = 2x^2 - 50\)}
+\zeile{8}{0 = x^4 + 2x^3}{3}{Frage 3: jeder Summand hat ein \(x\)}
+\zeile{9}{0 = 2x^2 - 8x - 10}{4}{Frage 4: höchste Hochzahl 2}
+\zeile{10}{0 = x\cdot(x^2 - 9)}{1}{Frage 1: Produkt \(= 0\)}
+\zeile{11}{x^2 + 6x = -8}{4}{Schritt 1: \(0 = x^2 + 6x + 8\)}
+\zeile{12}{0 = x^4 - 9x^2}{3}{Falle: Frage 3 kommt vor Frage 5}
+\zeile{13}{0 = 5x^3 + 40}{2}{Frage 2: nur ein Summand mit \(x\)}
+\zeile{14}{0 = x^3 + x^2 - 4x - 4}{6}{Fragen 1 bis 5: immer nein}
+\end{tabular}
+\end{center}
+
+\vfill\vspace{1.5mm}
+% ===================== Grundlagen-Training =====================
+\noindent{\color{akzent}\textbf{\large Grundlagen-Training}}\par
+\vspace{-1mm}\noindent{\color{akzent}\rule{\textwidth}{0.8pt}}\par
+
+\aufgabe{2} Fasse zusammen.
+
+\vspace{1mm}
+\noindent\grund{40}{a) \(\dfrac{1}{2}x - \dfrac{1}{4}x\)}{\(= \dfrac{1}{4}x\)}\hfill
+\grund{40}{b) \(\dfrac{2}{3}x + \dfrac{1}{6}x\)}{\(= \dfrac{5}{6}x\)}\hfill
+\grund{40}{c) \(3x + 5 - x + 2\)}{\(= 2x + 7\)}\hfill
+\grund{40}{d) \(4x^2 - 3x + 2x^2 + 5x\)}{\(= 6x^2 + 2x\)}
+
+\end{document}

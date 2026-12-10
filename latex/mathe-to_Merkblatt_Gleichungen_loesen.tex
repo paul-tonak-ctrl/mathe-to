@@ -1,0 +1,365 @@
+% ============================================================
+% mathe-to  |  Merkblatt: Gleichungen lösen – der sichere Ablaufplan
+% ============================================================
+\documentclass[11pt,a4paper]{article}
+\usepackage[ngerman]{babel}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[top=20mm,bottom=15mm,left=20mm,right=20mm,headsep=6mm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{icomma}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\usepackage[most]{tcolorbox}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{xcolor}
+
+% ---------- mathe-to: feste Angaben ----------
+\newcommand{\marke}{mathe-to}
+
+% ---------- Farben: jedes Verfahren hat seine eigene Farbe ----------
+\definecolor{cUmst}{RGB}{30,100,190}   % Umstellen    – blau
+\definecolor{cAusk}{RGB}{20,140,70}    % Ausklammern  – grün
+\definecolor{cPQ}{RGB}{220,110,0}      % pq-Formel    – orange
+\definecolor{cSubs}{RGB}{130,50,170}   % Substitution – lila
+\definecolor{cNull}{RGB}{200,30,40}    % Nullprodukt  – rot
+\definecolor{cIndi}{RGB}{90,90,90}     % Indirekt     – grau
+
+% ---------- Hilfsbefehle ----------
+\newcommand{\anm}[1]{{\color{black!65}\small\itshape #1}}   % graue Randnotiz
+\newtcolorbox{merke}[1]{colback=gray!8,colframe=black!70,fonttitle=\bfseries,title={#1},
+  boxrule=0.6pt,arc=1mm,left=3mm,right=3mm,top=2.5mm,bottom=2.5mm}
+\newtcolorbox{verfahren}[2]{colback=#1!5,colframe=#1,fonttitle=\bfseries,title={#2},
+  boxrule=0.8pt,arc=1mm,left=3mm,right=3mm,top=2.5mm,bottom=2.5mm,before skip=2mm,after skip=3mm}
+
+% ---------- Kopfzeile ----------
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{Mathematik Klasse 10}
+\chead{Gleichungen lösen}
+\rhead{\textbf{\marke}: Merkblatt}
+\renewcommand{\headrulewidth}{0.6pt}
+\setlength{\headheight}{14pt}
+\setlength{\parindent}{0pt}
+\setlength{\jot}{3.5pt}
+
+\begin{document}
+
+% =====================================================================
+%  SEITE 1: ABLAUFPLAN
+% =====================================================================
+\noindent{\LARGE\bfseries Gleichungen lösen: der sichere Ablaufplan}\par
+\vspace{1mm}
+{\small Gehe \textbf{immer} von oben nach unten vor und beantworte die Fragen der Reihe nach.}\par
+\vspace{3mm}
+
+\begin{center}
+\begin{tikzpicture}[
+  frage/.style={draw=black!70, fill=gray!8, rounded corners=1mm, text width=7.4cm,
+                minimum height=1.75cm, align=left, font=\small, inner sep=5pt},
+  meth/.style={draw=#1, fill=#1!6, line width=1pt, rounded corners=1mm,
+               text width=6.6cm, minimum height=1.75cm, align=left, font=\small, inner sep=5pt},
+  schritt/.style={draw=black!70, fill=gray!8, line width=0.8pt, rounded corners=1mm,
+                  text width=16.1cm, align=left, inner sep=6pt},
+  pfeil/.style={-{Stealth[length=2.6mm]}, line width=0.9pt},
+  ja/.style={font=\small\bfseries, above},
+  nein/.style={font=\small\bfseries, right}
+]
+% ---------- Schritt 1 ----------
+\node[schritt] (s1) at (8.25,0) {\textbf{Schritt 1: Alles auf eine Seite bringen, sodass auf einer Seite \(0\) steht.}\\
+  \textbf{Klammern auflösen und zusammenfassen} -- außer es steht schon ein Produkt \(= 0\) da.\\[1.5mm]
+  \small Beispiele: \quad \(2x^2 = 32 \;\;\mid -32 \;\;\Rightarrow\;\; 0 = 2x^2 - 32\)\\[1mm]
+  \small\phantom{Beispiele:} \quad \(3(x-2) = x + 4 \;\;\Rightarrow\;\; 3x - 6 = x + 4 \;\;\mid -x - 4 \;\;\Rightarrow\;\; 2x - 10 = 0\)};
+
+% ---------- Schritt 2: Überschrift ----------
+\node[schritt, below=4mm of s1] (s2) {\textbf{Schritt 2: Verfahren auswählen} -- stelle dir diese Fragen der Reihe nach:};
+
+% ---------- Fragen (links) ----------
+\node[frage, below=7mm of s2.south west, anchor=north west] (f1) {\textbf{Frage 1:} Steht da ein \textbf{Produkt} \(= 0\)?\\[0.5mm]
+  \footnotesize z.\,B. \(0 = (x-2)\cdot(x^2-10x-11)\)};
+\node[frage, below=7.5mm of f1] (f2) {\textbf{Frage 2:} Kommt \(x\) nur in \textbf{einem} Summanden vor?\\[0.5mm]
+  \footnotesize z.\,B. \(0 = 2x - 10\), \;\(0 = 2x^2 - 32\) \;oder\; \(0 = x^3 + 27\)};
+\node[frage, below=7.5mm of f2] (f3) {\textbf{Frage 3:} Hat \textbf{jeder} Summand ein \(x\)?\\
+  (Es gibt keine Zahl ohne \(x\).)\\[0.5mm]
+  \footnotesize z.\,B. \(0 = x^3 - 9x\)};
+\node[frage, below=7.5mm of f3] (f4) {\textbf{Frage 4:} Ist die höchste Hochzahl eine \textbf{2}?\\[0.5mm]
+  \footnotesize z.\,B. \(0 = 2x^2 + 20x - 22\)};
+\node[frage, below=7.5mm of f4] (f5) {\textbf{Frage 5:} Gibt es \textbf{nur} \(x^4\), \(x^2\) und eine Zahl?\\[0.5mm]
+  \footnotesize z.\,B. \(0 = 2x^4 - 50x^2 + 288\)};
+
+% ---------- Verfahren (rechts) ----------
+\node[meth=cNull, right=9mm of f1] (m1) {\textbf{\color{cNull}Satz vom Nullprodukt}\\
+  Jeden Faktor einzeln \(= 0\) setzen.\\
+  \textbf{\(\circlearrowleft\) Jeden Faktor wieder ab Frage 1 lösen.}};
+\node[meth=cUmst, right=9mm of f2] (m2) {\textbf{\color{cUmst}Umstellen}\\
+  Nach \(x\) auflösen. Bei \(x^2\), \(x^3\), \ldots\ am Ende die Wurzel ziehen.\\
+  \textbf{\(\Rightarrow\) weiter mit Schritt 3}};
+\node[meth=cAusk, right=9mm of f3] (m3) {\textbf{\color{cAusk}Ausklammern}\\
+  \(x\) mit der kleinsten Hochzahl ausklammern.\\
+  \textbf{\(\circlearrowleft\) Dann Nullprodukt (Frage 1)}};
+\node[meth=cPQ, right=9mm of f4] (m4) {\textbf{\color{cPQ}pq-Formel}\\
+  Vorher durch die Zahl vor \(x^2\) teilen!\\
+  Unter der Wurzel negativ \(\Rightarrow\) keine Lösung.\\
+  \textbf{\(\Rightarrow\) weiter mit Schritt 3}};
+\node[meth=cSubs, right=9mm of f5] (m5) {\textbf{\color{cSubs}Substitution}\\
+  Vorher durch die Zahl vor \(x^4\) teilen!\\
+  \(u = x^2\) einsetzen, dann pq-Formel.\\
+  \textbf{\(\Rightarrow\) Rücksubstitution, dann Schritt 3}};
+
+% ---------- Kein Verfahren passt ----------
+\node[meth=cIndi, below=8mm of f5, text width=7.4cm, minimum height=1.2cm] (m6) {\textbf{\color{cIndi}Kein Verfahren passt?}\\
+  \(\Rightarrow\) Indirektes Verfahren -- siehe \textbf{Extra-Blatt}};
+
+% ---------- Pfeile ----------
+\draw[pfeil] (s2.south -| f1.north) -- (f1.north);
+\foreach \a/\b in {f1/f2, f2/f3, f3/f4, f4/f5, f5/m6}
+  \draw[pfeil, cNull] (\a.south) -- node[nein, cNull] {nein} (\b.north);
+\foreach \a/\b in {f1/m1, f2/m2, f3/m3, f4/m4, f5/m5}
+  \draw[pfeil, cAusk!80!black] (\a.east) -- node[ja, cAusk!80!black] {ja} (\b.west);
+
+% ---------- Schritt 3 ----------
+\node[schritt, below=6mm of m6.south west, anchor=north west] (s3) {\textbf{Schritt 3: Alle Lösungen angeben.}\\[1mm]
+  \small z.\,B. \(\;x_1 = 4,\; x_2 = -4\). \quad Tipp: Mache die \textbf{Probe} -- setze jede Lösung in die Gleichung ein. Kommt \(0\) heraus?};
+\end{tikzpicture}
+\end{center}
+
+\newpage
+% =====================================================================
+%  SEITE 2: ÜBERSICHT
+% =====================================================================
+\noindent{\LARGE\bfseries Übersicht: Welches Verfahren wann?}\par
+\vspace{4mm}
+
+\renewcommand{\arraystretch}{1.3}
+\begin{center}
+\small
+\begin{tabular}{|>{\raggedright\arraybackslash\bfseries}m{2.5cm}|>{\raggedright\arraybackslash}m{4.3cm}|>{\centering\arraybackslash}m{3.7cm}|>{\raggedright\arraybackslash}m{4.6cm}|}
+\hline
+Verfahren & \textbf{So erkennst du es} & \textbf{Beispiel} & \textbf{Darauf achten} \\ \hline\hline
+\textcolor{cNull}{Satz vom Nullprodukt} & Ein \textbf{Produkt} ist \(0\): \(a\cdot b = 0\) & \(0 = (x-2)\cdot{}\)\newline\((x^2-10x-11)\) & Jeden Faktor \textbf{einzeln} \(= 0\) setzen. \\ \hline
+\textcolor{cUmst}{Umstellen} & \(x\) kommt nur in \textbf{einem} Summanden vor: \(0 = ax^n + b\) & \(0 = 2x - 10\)\newline \(0 = 2x^2 - 32\) & Hochzahl 1: nur nach \(x\) auflösen.\newline Gerade Hochzahl: \textbf{zwei} Lösungen (\(\pm\)).\newline Ungerade Hochzahl: \textbf{eine} Lösung. \\ \hline
+\textcolor{cAusk}{Ausklammern} & \textbf{Jeder} Summand hat ein \(x\), keine Zahl allein. & \(0 = x^3 - 9x\) & \(x\) mit der \textbf{kleinsten} Hochzahl ausklammern. Danach: \(x_1 = 0\) und Klammer \(= 0\). \\ \hline
+\textcolor{cPQ}{pq-Formel} & Höchste Hochzahl ist \(2\): \(0 = ax^2 + bx + c\) & \(0 = 2x^2 + 20x - 22\) & Vorher \textbf{durch die Zahl vor \(x^2\)} teilen!\newline Vorzeichen von \(p\) und \(q\) mitnehmen. \\ \hline
+\textcolor{cSubs}{Substitution} & Nur \(x^4\), \(x^2\) und eine Zahl: \(0 = ax^4 + bx^2 + c\) & \(0 = x^4 - 13x^2 + 36\) & Vorher \textbf{durch die Zahl vor \(x^4\)} teilen!\newline \(u = x^2\) setzen. Am Ende \textbf{zurück}: \(x^2 = u\). \\ \hline
+\end{tabular}
+\end{center}
+\renewcommand{\arraystretch}{1}
+
+\vspace{2mm}
+\begin{verfahren}{cPQ}{Die pq-Formel}
+\begin{minipage}[c]{0.48\textwidth}\raggedright
+Die Gleichung muss so aussehen (\textbf{Normalform}):
+\[ 0 = x^2 + p\,x + q \]
+Vor dem \(x^2\) steht \textbf{nur eine 1}!
+\end{minipage}\hfill
+\begin{minipage}[c]{0.48\textwidth}
+\[ \boxed{\; x_{1,2} = -\frac{p}{2} \pm \sqrt{\left(\frac{p}{2}\right)^2 - q} \;} \]
+\end{minipage}
+
+\vspace{2mm}
+\textbf{Was steht unter der Wurzel?} Davon hängt ab, wie viele Lösungen es gibt.\\[1mm]
+\renewcommand{\arraystretch}{1.5}
+\begin{tabular}{@{}l@{\quad}l@{\quad}l@{}}
+  \textbf{positiv} & \(\Rightarrow\) \textbf{zwei} Lösungen & z.\,B. \(0 = x^2 - 2x - 3\): \quad \(x_{1,2} = 1 \pm \sqrt{4} = 1 \pm 2\) \\
+  \textbf{genau 0} & \(\Rightarrow\) \textbf{eine} Lösung & z.\,B. \(0 = x^2 - 6x + 9\): \quad \(x = 3 \pm \sqrt{0} = 3\) \\
+  \textbf{negativ} & \(\Rightarrow\) \textbf{keine} Lösung & z.\,B. \(0 = x^2 + 2x + 5\): \quad \(x_{1,2} = -1 \pm \sqrt{-4}\) \;geht nicht
+\end{tabular}
+\end{verfahren}
+
+
+
+\begin{verfahren}{cNull}{Typische Fehler -- so vermeidest du sie}
+\begin{itemize}[leftmargin=*, itemsep=1pt, topsep=0pt]
+  \item \textbf{Das \(\pm\) vergessen:} Aus \(x^2 = 16\) folgt \(x_1 = 4\) \textbf{und} \(x_2 = -4\).
+  \item \textbf{Nicht durch \(x\) teilen!} Bei \(0 = x^3 - 9x\) geht sonst die Lösung \(x = 0\) verloren. Immer ausklammern.
+  \item \textbf{Klammern nicht aufgelöst:} Bei \(3(x-2) = x + 4\) zuerst ausmultiplizieren und zusammenfassen (Schritt 1).
+  \item \textbf{Negative Zahl unter der Wurzel:} z.\,B. \(x^2 = -4\) oder \(\sqrt{-5}\). Dann gibt es \textbf{keine Lösung}.
+  \item \textbf{Klammern bei negativen Zahlen:} \((-5)^2 = 25\), aber \(-5^2 = -25\). Beim Einsetzen immer Klammern setzen!
+  \item \textbf{Rücksubstitution vergessen:} Bei der Substitution sind \(u_1, u_2\) noch nicht die Lösungen. Gesucht ist \(x\)!
+\end{itemize}
+\end{verfahren}
+
+\newpage
+% =====================================================================
+%  SEITE 3: MUSTERBEISPIELE (UMSTELLEN, AUSKLAMMERN, PQ)
+% =====================================================================
+\noindent{\LARGE\bfseries Musterbeispiele: Schritt für Schritt}\par
+\vspace{3mm}
+
+% ---------- 1. Umstellen ----------
+\begin{verfahren}{cUmst}{1. Umstellen}
+\begin{minipage}[t]{0.31\textwidth}
+\textbf{a)} \vspace{-4mm}
+\begin{alignat*}{2}
+  0 &= 2x^2 - 98 &\;& \mid +98 \\
+  98 &= 2x^2 && \mid :2 \\
+  49 &= x^2 && \mid \sqrt{\phantom{x}} \\
+  x_1 &= 7, \quad x_2 = -7
+\end{alignat*}
+\anm{Gerade Hochzahl (\(x^2\)) \(\Rightarrow\) zwei Lösungen (\(\pm\))}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.31\textwidth}
+\textbf{b)} \vspace{-4mm}
+\begin{alignat*}{2}
+  0 &= x^3 + 27 &\;& \mid -27 \\
+  -27 &= x^3 && \mid \sqrt[3]{\phantom{x}} \\
+  x &= -3
+\end{alignat*}
+\anm{Ungerade Hochzahl (\(x^3\)) \(\Rightarrow\) nur eine Lösung}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.31\textwidth}
+\textbf{c)} \(3(x-2) = x + 4\) \vspace{-4mm}
+\begin{alignat*}{2}
+  3x - 6 &= x + 4 &\;& \mid -x - 4 \\
+  2x - 10 &= 0 && \mid +10 \\
+  2x &= 10 && \mid :2 \\
+  x &= 5
+\end{alignat*}
+\anm{Hochzahl 1 \(\Rightarrow\) keine Wurzel, eine Lösung}
+\end{minipage}
+\end{verfahren}
+
+\vfill
+% ---------- 2. Ausklammern ----------
+\begin{verfahren}{cAusk}{2. Ausklammern}
+\begin{minipage}[t]{0.48\textwidth}
+\textbf{a)} \vspace{-4mm}
+\begin{align*}
+  0 &= x^3 - 9x \\
+  0 &= x \cdot (x^2 - 9)
+\end{align*}
+\anm{Nullprodukt: jeden Faktor \(= 0\) setzen}\\[1mm]
+\(x_1 = 0\) \quad und \vspace{-3mm}
+\begin{alignat*}{2}
+  0 &= x^2 - 9 &\quad& \mid +9 \\
+  9 &= x^2 && \mid \sqrt{\phantom{x}} \\
+  x_2 &= 3, \quad x_3 = -3
+\end{alignat*}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.48\textwidth}
+\textbf{b)} \vspace{-4mm}
+\begin{align*}
+  0 &= x^4 + 5x^3 \\
+  0 &= x^3 \cdot (x + 5)
+\end{align*}
+\anm{\(x\) mit der kleinsten Hochzahl ausklammern (hier \(x^3\))}\\[1mm]
+\(x^3 = 0 \;\Rightarrow\; x_1 = 0\) \quad und \vspace{-3mm}
+\begin{alignat*}{2}
+  0 &= x + 5 &\quad& \mid -5 \\
+  x_2 &= -5
+\end{alignat*}
+\end{minipage}
+\end{verfahren}
+
+\vfill
+% ---------- 3. pq-Formel ----------
+\begin{verfahren}{cPQ}{3. pq-Formel}
+\begin{minipage}[t]{0.48\textwidth}
+\vspace{-4mm}
+\begin{alignat*}{2}
+  0 &= -2x^2 + 20x + 22 &\quad& \mid :(-2) \\
+  0 &= x^2 - 10x - 11
+\end{alignat*}
+\anm{Normalform: Vor dem \(x^2\) steht jetzt nur eine 1.}\\[2mm]
+\(p = -10\), \quad \(q = -11\) \quad \anm{(Vorzeichen mitnehmen!)}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.48\textwidth}
+\vspace{-4mm}
+\begin{align*}
+  x_{1,2} &= -\frac{p}{2} \pm \sqrt{\left(\frac{p}{2}\right)^2 - q} \\
+  x_{1,2} &= -\frac{(-10)}{2} \pm \sqrt{\left(\frac{-10}{2}\right)^2 - (-11)} \\
+          &= 5 \pm \sqrt{(-5)^2 + 11} \\
+          &= 5 \pm \sqrt{25 + 11} = 5 \pm \sqrt{36} = 5 \pm 6
+\end{align*}
+\(x_1 = 5 + 6 = 11\), \quad \(x_2 = 5 - 6 = -1\)
+\end{minipage}
+\end{verfahren}
+
+\vfill
+% ---------- Merke: Anzahl der Lösungen ----------
+\begin{merke}{Merke: Wie viele Lösungen kann es geben?}
+Die \textbf{höchste Hochzahl} sagt dir, wie viele Lösungen es \textbf{höchstens} gibt:\\[2mm]
+\renewcommand{\arraystretch}{1.5}
+\begin{tabular}{l@{\qquad}l}
+  höchste Hochzahl \(1\) (z.\,B. \(2x - 10 = 0\)) & \(\Rightarrow\) genau \textbf{1} Lösung \\
+  höchste Hochzahl \(2\) (z.\,B. \(x^2\)) & \(\Rightarrow\) höchstens \textbf{2} Lösungen \\
+  höchste Hochzahl \(3\) (z.\,B. \(x^3\)) & \(\Rightarrow\) höchstens \textbf{3} Lösungen \\
+  höchste Hochzahl \(4\) (z.\,B. \(x^4\)) & \(\Rightarrow\) höchstens \textbf{4} Lösungen
+\end{tabular}\\[2mm]
+\anm{Tipp: Hast du mehr Lösungen gefunden? Dann ist etwas schiefgelaufen. Prüfe deine Rechnung!}
+\end{merke}
+
+\newpage
+% =====================================================================
+%  SEITE 4: MUSTERBEISPIELE (NULLPRODUKT, SUBSTITUTION)
+% =====================================================================
+% ---------- 4. Nullprodukt ----------
+\begin{verfahren}{cNull}{4. Satz vom Nullprodukt}
+\textbf{Idee:} \(a \cdot b = 0 \;\Rightarrow\; a = 0\) \textbf{oder} \(b = 0\). \quad Ein Produkt ist nur dann \(0\), wenn ein Faktor \(0\) ist.
+\[ 0 = (x-2)\cdot(x^2-10x-11) \]
+\begin{minipage}[t]{0.40\textwidth}
+\textbf{Faktor 1:} \vspace{-4mm}
+\begin{alignat*}{2}
+  0 &= x - 2 &\quad& \mid +2 \\
+  x_1 &= 2
+\end{alignat*}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.56\textwidth}
+\textbf{Faktor 2:} \(\;0 = x^2 - 10x - 11\)\\[1mm]
+\anm{Wieder ab Frage 1: Höchste Hochzahl 2 \(\Rightarrow\) pq-Formel}\\[1mm]
+\(p = -10,\; q = -11\) \quad (genau wie Beispiel 3)\\[1mm]
+\(x_2 = 11, \quad x_3 = -1\)
+\end{minipage}
+\end{verfahren}
+
+\vspace{2mm}
+% ---------- 5. Substitution ----------
+\begin{verfahren}{cSubs}{5. Substitution}
+\begin{minipage}[t]{0.50\textwidth}
+\textbf{\(\textcircled{\scriptsize 1}\) Teilen und ersetzen:} \(u = x^2\), also \(u^2 = x^4\) \vspace{-3mm}
+\begin{alignat*}{2}
+  0 &= 2x^4 - 50x^2 + 288 &\quad& \mid :2 \\
+  0 &= x^4 - 25x^2 + 144 \\
+  0 &= u^2 - 25u + 144
+\end{alignat*}
+\(p = -25\), \quad \(q = 144\)\\[3mm]
+\textbf{\(\textcircled{\scriptsize 3}\) Zurück ersetzen:} \(x^2 = u\)\\[1mm]
+\begin{tabular}{@{}l@{\qquad}l@{}}
+  \(x^2 = 16 \;\mid \sqrt{\phantom{x}}\) & \(x^2 = 9 \;\mid \sqrt{\phantom{x}}\) \\[1mm]
+  \(x_1 = 4,\; x_2 = -4\) & \(x_3 = 3,\; x_4 = -3\)
+\end{tabular}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.46\textwidth}
+\textbf{\(\textcircled{\scriptsize 2}\) pq-Formel für \(u\):} \vspace{-3mm}
+\begin{align*}
+  u_{1,2} &= -\frac{(-25)}{2} \pm \sqrt{\left(\frac{-25}{2}\right)^2 - 144} \\
+          &= 12,5 \pm \sqrt{156,25 - 144} \\
+          &= 12,5 \pm \sqrt{12,25} \\
+          &= 12,5 \pm 3,5
+\end{align*}
+\(u_1 = 16\), \quad \(u_2 = 9\)\\[2mm]
+\anm{Ist ein \(u\) negativ (z.\,B. \(x^2 = -4\)), gibt es dafür keine Lösung \(\Rightarrow\) weniger als 4 Lösungen.}
+\end{minipage}
+\end{verfahren}
+
+\vspace{2mm}
+
+
+% ---------- Probe ----------
+\begin{merke}{Die Probe: So prüfst du deine Lösungen}
+Setze jede Lösung in die \textbf{Ausgangsgleichung} ein. Kommt auf beiden Seiten dasselbe heraus, stimmt die Lösung.\\[2mm]
+Beispiel: \(0 = x^2 - 10x - 11\) \quad mit \(x_1 = 11\):\quad \(11^2 - 10\cdot 11 - 11 = 121 - 110 - 11 = 0\) \;\checkmark\\[1mm]
+\phantom{Beispiel: \(0 = x^2 - 10x - 11\)} \quad mit \(x_2 = -1\):\quad \((-1)^2 - 10\cdot(-1) - 11 = 1 + 10 - 11 = 0\) \;\checkmark
+\end{merke}
+
+\vspace{1mm}
+\noindent\textbf{Meine Notizen}\par\vspace{1.5mm}
+\noindent\begin{tikzpicture}[x=1mm,y=1mm]
+  \draw[gray!30,step=5] (0,0) grid (170,85);
+  \draw[gray!60] (0,0) rectangle (170,85);
+\end{tikzpicture}
+
+\end{document}

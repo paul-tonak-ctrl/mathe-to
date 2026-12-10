@@ -1,0 +1,11 @@
+{
+  "name": "mathe-to",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Übungsblatt-Generator Mathematik Klasse 10 (Gleichungen lösen) mit Lösungsblatt und Blattnummer",
+  "scripts": {
+    "build": "node build.js",
+    "test": "node test/test.js",
+    "start": "node build.js && node serve.js"
+  }
+}

@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>mathe-to · Gleichungen lösen</title>
+<link rel="icon" href="data:,">
+<meta name="claude:search" content="Übungsblatt-Generator für Mathematik Klasse 10 zum Thema Gleichungen lösen. Man wählt Verfahren, Schwierigkeit, Hilfsmittel und Aufgabenanzahl und erhält druckbare A4-Arbeitsblätter mit Lösungsblatt und sechsstelliger Blattnummer. Dazu gibt es eine Hilfe zu jeder Aufgabe mit Erklärung, zweitem Beispiel und neuem Blatt. Ähnlich einem Arbeitsblatt-Generator oder Aufgabengenerator.">
+<link rel="stylesheet" href="%KCSS%">
+<style>
+/* VOICE: ruhig, sachlich, wie ein gutes Schulheft – das Blatt ist der Star.
+   IDEA: ein Arbeitsblatt-Stapel auf dem Schreibtisch; links die Einstellungen wie ein Karteikarten-Reiter.
+   PICTURE: das echte A4-Blatt, live erzeugt, groß in der Mitte.
+   COLOUR and TYPE: Papierweiß, Tinte, ein Akzentblau (#2d69af) wie auf den Blättern; Lösungen Dunkelblau. Source Sans 3 für die Bedienung, KaTeX/Computer Modern auf dem Blatt.
+   LAYOUT: Einstellungen links (unter 900px oben), Blattvorschau rechts, Hilfe unter dem Blatt. */
+:root{color-scheme:light dark;--bg:light-dark(#eef1f5,#14171d);--panel:light-dark(#ffffff,#1d2129);--ink:light-dark(#14171f,#e9ecf2);--mut:light-dark(#5b6475,#9aa3b5);--line:light-dark(#d8dde6,#323846);--ak:#2d69af;--ak2:light-dark(#e8f0fa,#1f2d42);--lsg:#14328c}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+button,input{font:inherit;color:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<style id="sheetcss">
+.pg{width:210mm;height:297mm;background:#fff;color:#111;position:relative;overflow:hidden;font-family:KaTeX_Main,"Latin Modern Roman","Times New Roman",serif;font-size:11pt;line-height:1.3;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.pg .hd{position:absolute;left:20mm;right:20mm;top:11mm;display:grid;grid-template-columns:1fr auto 1fr;border-bottom:.6pt solid #111;padding-bottom:1.2mm;font-size:10.5pt}
+.pg .hd span:nth-child(2){text-align:center}.pg .hd span:last-child{text-align:right}
+.pg .ct{position:absolute;left:20mm;right:20mm;top:20mm;height:262mm}
+.pg h1{font-size:20pt;margin:0 0 1mm;font-weight:700;line-height:1.1}
+.pg .info{font-size:9.5pt;margin-bottom:3mm}.pg .info span{margin-right:8mm}
+.pg .box{border:.8pt solid #2d69af;border-radius:1mm;background:#f4f7fc;margin-bottom:3mm}
+.pg .box b.t{display:block;background:#2d69af;color:#fff;padding:.6mm 2.5mm;font-size:10.5pt}
+.pg .box div{padding:1.5mm 2.5mm;font-size:10.5pt}
+.pg .auf{margin:2mm 0 2mm}.pg .auf b{margin-right:3mm}
+.pg .rw{display:flex;justify-content:space-between;margin-bottom:5mm}
+.pg .tk{width:80mm}
+.pg .tq{height:7mm;display:flex;align-items:center}
+.pg .vf{height:9mm;display:flex;align-items:center;gap:2mm}
+.pg .vf i{font-style:normal;display:inline-block;width:56mm;border-bottom:.5pt solid #111;height:5mm;color:#14328c;font-weight:700}
+.pg .fd{position:relative;border:.6pt solid #9a9a9a;background-image:linear-gradient(#d9d9d9 .25mm,transparent .25mm),linear-gradient(90deg,#d9d9d9 .25mm,transparent .25mm);background-size:5mm 5mm;background-position:-.12mm -.12mm}
+.pg .ls{position:absolute;left:3mm;top:2.2mm;right:2mm;color:#0f2a78;font-size:10.5pt;display:none;text-shadow:0 0 .5mm #fff,0 0 .5mm #fff,0 0 .9mm #fff,0 0 .9mm #fff}
+.show-lsg .pg .ls{display:block}
+.pg .ls>div{display:table;background:rgba(255,255,255,.85);padding:0 .8mm;margin:0 0 .8mm -.8mm;border-radius:.6mm}
+.pg .ls .katex{font-size:1.05em}
+.pg .gf .ls{font-size:9.5pt}
+.pg .gr{margin-top:3mm}
+.pg .gr h2{font-size:13pt;color:#2d69af;margin:0;padding-bottom:1mm;border-bottom:.8pt solid #2d69af}
+.pg .g4{display:flex;justify-content:space-between;margin-bottom:3mm}
+.pg .g4>div{width:40mm}
+.pg .g4 .tq{height:10mm}
+.pg table{border-collapse:collapse;margin:2mm auto 3mm}
+.pg td,.pg th{border:.6pt solid #111;height:9.6mm;padding:0 1.2mm;font-size:10.5pt}
+.pg th{font-size:8pt;line-height:1.15;text-align:center;font-weight:700}
+.pg td.nr{width:8mm;text-align:center;font-weight:700}.pg td.eq{width:52mm;line-height:1.1;white-space:nowrap;font-size:10pt}
+.pg td.ck{width:15mm;text-align:center}
+.pg .sq{display:inline-block;width:4.4mm;height:4.4mm;border:.7pt solid #222;position:relative;vertical-align:middle}
+.show-lsg .pg .sq.x::before,.show-lsg .pg .sq.x::after{content:"";position:absolute;left:-.3mm;right:-.3mm;top:50%;height:.45mm;background:#14328c;transform:rotate(45deg)}
+.show-lsg .pg .sq.x::after{transform:rotate(-45deg)}
+.pg .sq.bsp::before,.pg .sq.bsp::after{content:"";position:absolute;left:-.3mm;right:-.3mm;top:50%;height:.45mm;background:#111;transform:rotate(45deg)}.pg .sq.bsp::after{transform:rotate(-45deg)}
+.pg .hn{display:block;font-size:8pt;color:#14328c;visibility:hidden}.show-lsg .pg .hn{visibility:visible}.pg .hn.bsp{visibility:visible;color:#333;font-style:italic}
+.pg .it{display:flow-root}
+.pg .ft{position:absolute;left:20mm;right:20mm;bottom:7mm;font-size:8pt;color:#777;text-align:center}
+@media print{@page{size:A4;margin:0}body{margin:0;background:#fff}.pg{page-break-after:always;break-after:page}}
+</style>
+</head>
+<body>
+
+<style>
+.top{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;padding:18px max(4vw,16px) 6px}
+.top .lg{font-weight:700;font-size:26px;letter-spacing:-.01em}.top .lg span{color:var(--ak)}
+.top .sub{color:var(--mut);font-size:16px}
+.wrap{display:grid;grid-template-columns:330px minmax(0,1fr);gap:22px;padding:10px max(4vw,16px) 40px;align-items:start}
+@media(max-width:900px){.wrap{grid-template-columns:minmax(0,1fr)}}
+.pan{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px;position:sticky;top:12px}
+@media(max-width:900px){.pan{position:static}}
+.pan h3{margin:14px 0 6px;font-size:13px;font-weight:600;color:var(--mut)}
+.pan h3:first-child{margin-top:0}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{border:1px solid var(--line);background:transparent;border-radius:8px;min-height:40px;padding:6px 11px;cursor:pointer;font-size:15px}
+.seg button[aria-pressed=true]{background:var(--ak);border-color:var(--ak);color:#fff;font-weight:600}
+.seg button:disabled{opacity:.4;cursor:not-allowed}
+.seg button:focus-visible,.btn:focus-visible,input:focus-visible{outline:3px solid var(--ak);outline-offset:2px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:8px 14px;border-radius:8px;border:1px solid var(--ak);background:var(--ak);color:#fff;font-weight:600;cursor:pointer;font-size:15px}
+.btn.o{background:transparent;color:var(--ak)}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.code{display:flex;gap:6px;margin-top:4px}
+.code input{width:100%;min-height:44px;border:1px solid var(--line);border-radius:8px;padding:6px 10px;font-size:18px;letter-spacing:.08em;background:transparent}
+.chk{display:flex;gap:8px;align-items:center;margin-top:10px;font-size:15px}.chk input{width:20px;height:20px;accent-color:var(--ak)}
+.msg{font-size:14px;color:var(--mut);margin-top:8px;min-height:1.2em}
+</style>
+<header class="top"><div class="lg">mathe<span>-to</span></div><div class="sub">Gleichungen lösen · Klasse 10 · Übungsblätter mit Lösung</div></header>
+
+<div class="wrap">
+<aside class="pan" aria-label="Einstellungen">
+  <h3>Verfahren</h3><div class="seg" id="sV"></div>
+  <h3>Aufgabenart</h3><div class="seg" id="sF"></div>
+  <h3>Schwierigkeit</h3><div class="seg" id="sD"></div>
+  <h3>Hilfsmittel</h3><div class="seg" id="sT"></div>
+  <h3>Anzahl Aufgaben</h3><div class="seg" id="sC"></div>
+  <label class="chk"><input type="checkbox" id="anl" checked> Kasten „So gehst du vor“</label>
+  <div class="row"><button class="btn" id="neu">Neues Blatt erzeugen</button></div>
+  <h3>Blatt öffnen</h3>
+  <form class="code" id="fOpen"><input id="iCode" inputmode="numeric" maxlength="7" placeholder="#482193" aria-label="Blattnummer"><button class="btn o" type="submit">Öffnen</button></form>
+  <div class="msg" id="mOpen"></div>
+</aside>
+
+<main>
+<style>
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-bottom:12px}
+.bar .nr{font-size:20px;font-weight:700}.bar .nr span{color:var(--mut);font-weight:400;font-size:15px;margin-left:6px}
+.view{display:flex;gap:6px;flex-wrap:wrap}
+.pages{display:flex;flex-direction:column;align-items:center;gap:18px}
+.pages .pg{box-shadow:0 1px 3px rgba(0,0,0,.18),0 8px 24px rgba(0,0,0,.08);flex:none}
+.pgwrap{width:100%;overflow:hidden}
+.note{font-size:14px;color:var(--mut);margin:6px 0 0}
+</style>
+<div class="bar">
+  <div class="nr" id="nr">#000000</div>
+  <div class="view">
+    <div class="seg" id="sA"></div>
+    <button class="btn o" id="dlA">Aufgabenblatt als PDF</button>
+    <button class="btn o" id="dlL">Lösungsblatt als PDF</button>
+  </div>
+</div>
+<p class="note" id="dlNote"></p>
+<div class="pgwrap" id="pgwrap"><div class="pages" id="pages"></div></div>
+
+<style>
+.help{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px;margin-top:22px}
+.help h2{margin:0 0 4px;font-size:22px}
+.help p{margin:4px 0}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.chips button{border:1px solid var(--line);background:transparent;border-radius:8px;min-height:40px;padding:4px 10px;cursor:pointer;font-size:15px}
+.chips button[aria-pressed=true]{border-color:var(--ak);background:var(--ak2);font-weight:600}
+.card{border-top:1px solid var(--line);margin-top:10px;padding-top:12px}
+.card .typ{display:inline-block;background:var(--ak2);color:var(--ink);border-radius:6px;padding:2px 8px;font-size:14px;margin:4px 0 8px}
+.out{margin-top:12px;background:#fff;color:#111;border-radius:8px;padding:12px 14px;border:1px solid var(--line);overflow-x:auto}
+.out .sol{color:var(--lsg)}.out .sol>div{margin:4px 0}
+.out h4{margin:10px 0 4px;font-size:16px}.out h4:first-child{margin-top:0}
+.out ol{margin:4px 0;padding-left:22px}
+</style>
+<section class="help" aria-labelledby="hT">
+  <h2 id="hT">Hilfe zu einer Aufgabe</h2>
+  <p>Du kommst bei einer Aufgabe nicht weiter? Wähle sie aus. Mit der Blattnummer oben kannst du auch ein älteres Blatt öffnen.</p>
+  <div class="chips" id="chips"></div>
+  <div id="card"></div>
+</section>
+</main>
+</div>
+
+<script src="%KJS%"></script>
+<script>
+/*GEN*/
+</script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const K=(t)=>{try{return katex.renderToString(t,{throwOnError:false})}catch(e){return esc(t)}};
+const KM=s=>s.split(/\$([^$]+)\$/).map((p,i)=>i%2?K(p):esc(p)).join('');
+const NAMES=MT.NAMES, VERF=MT.VERF;
+const LAB={mix:'Gemischt',N:'Nullprodukt',U:'Umstellen',A:'Ausklammern',P:'pq-Formel',S:'Substitution'};
+const DIFF=['Basis','Standard','Experte'];
+const ABC='abcdefghijklmnop';
+
+let st={v:0,d:1,tr:false,c:1,fmt:0,seed:Math.floor(Math.random()*MT.VAR)};
+let anl=true, view='A', sheet=null, tasksIdx=[], sel=null;
+try{const sv=JSON.parse(localStorage.getItem('mathe-to-gl')||'null');if(sv&&typeof sv.v==='number'){st=Object.assign(st,sv,{seed:Math.floor(Math.random()*MT.VAR)});anl=sv.anl!==false}}catch(e){}
+
+/* ---------- Bedienelemente ---------- */
+function seg(id,opts,get,set,dis){
+  const el=$(id);
+  el.innerHTML=opts.map((o,i)=>`<button type="button" data-i="${i}" aria-pressed="${get()===i}" ${dis&&dis(i)?'disabled':''}>${esc(o)}</button>`).join('');
+  el.onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;set(+b.dataset.i);};
+}
+function controls(){
+  seg('sV',VERF.map(v=>LAB[v]),()=>st.v,i=>{st.v=i;if(i>0)st.fmt=0;regen()});
+  seg('sF',['Komplett lösen','Verfahren erkennen','Beides'],()=>st.v>0?0:st.fmt,i=>{st.fmt=i;regen()},i=>st.v>0&&i>0);
+  seg('sD',DIFF,()=>st.d,i=>{st.d=i;regen()});
+  seg('sT',['ohne Taschenrechner','mit Taschenrechner'],()=>st.tr?1:0,i=>{st.tr=i===1;regen()});
+  seg('sC',MT.CNT.map(String),()=>st.c,i=>{st.c=i;regen()});
+  seg('sA',['Aufgabenblatt','Lösungsblatt'],()=>view==='A'?0:1,i=>{view=i?'L':'A';controls();applyView()});
+  $('anl').checked=anl;
+}
+function save(){try{localStorage.setItem('mathe-to-gl',JSON.stringify(Object.assign({},st,{anl})))}catch(e){}}
+function regen(newSeed){if(newSeed)st.seed=Math.floor(Math.random()*MT.VAR);save();controls();build()}
+
+/* ---------- Lösungsweg als HTML ---------- */
+function solHTML(c){
+  const out=[];let grp=[];
+  const flush=()=>{if(!grp.length)return;
+    const body=grp.map(r=>`${r.l} &${r.rel} ${r.r}`+(r.op?` &\\quad& \\mid ${r.op}`:' &&')).join(' \\\\ ');
+    out.push('<div>'+K('\\begin{alignedat}{2}'+body+'\\end{alignedat}')+'</div>');grp=[]};
+  c.rows.forEach(r=>{ if(r.t==='row')grp.push(r); else {flush();out.push('<div>'+r.parts.map(p=>p[0]==='m'?K(p[1]):esc(p[1])).join('')+'</div>')} });
+  flush();return out.join('');
+}
+function needH(c){ // geschätzte Höhe in mm
+  let h=4;c.rows.forEach(r=>{const t=(r.l||'')+(r.r||'')+(r.parts?r.parts.map(p=>p[1]).join(''):'');h+=/frac|sqrt|left/.test(t)?8.4:6.3});return h;
+}
+
+/* ---------- Blatt bauen ---------- */
+const AVAIL=258, PXMM=96/25.4;
+const meas=document.createElement('div');meas.className='show-lsg';meas.style.cssText='position:absolute;left:-9999px;top:0;visibility:hidden';
+meas.innerHTML='<div class="pg" style="height:auto"><div class="fd" id="mF" style="height:auto"><div class="ls" id="mL" style="position:static;padding:2.2mm 2mm 2mm 3mm"></div></div><div class="ct" id="mC" style="position:static;width:170mm;height:auto"></div></div>';
+document.body.appendChild(meas);
+function measure(html,wmm,gl){const f=$('mF'),l=$('mL');f.style.width=wmm+'mm';f.classList.toggle('gf',!!gl);l.innerHTML=html;return {h:l.offsetHeight/PXMM,w:l.scrollWidth/PXMM}}
+const c5=x=>Math.ceil(x/5)*5;
+function build(){
+  sheet=MT.makeSheet(st);
+  $('nr').innerHTML=`#${sheet.code}<span>${esc(LAB[VERF[st.v]])} · ${DIFF[st.d]} · ${st.tr?'mit':'ohne'} TR</span>`;
+  $('iCode').value='';
+  const blocks=[];let an=1;
+  if(sheet.recog.length)blocks.push({k:'rec',n:an++,rows:sheet.recog});
+  const fT=sheet.tasks.filter(t=>t.kind==='f'), eT=sheet.tasks.filter(t=>t.kind!=='f');
+  const grp=[[fT,'Berechne die Nullstellen der Funktion.'],[eT,'Löse die Gleichung.']].filter(x=>x[0].length);
+  grp.forEach(([list])=>{list.forEach(t=>{t.sol=MT.solveTask(t,st.tr);t.html=solHTML(t.sol);t.need=c5(measure(t.html,80).h+3)});list.sort((a,b)=>a.need-b.need)});
+  grp.sort((a,b)=>Math.max(a[0][0].need,(a[0][1]||a[0][0]).need)-Math.max(b[0][0].need,(b[0][1]||b[0][0]).need));   // kleinere Aufgabengruppe zuerst
+  grp.forEach(([list,txt])=>{const n=an++;list.forEach((t,i)=>{t.label=n+ABC[i]});
+    const rows=[];for(let i=0;i<list.length;i+=2)rows.push(list.slice(i,i+2));
+    blocks.push({k:'tk',n,txt,rows});
+  });
+  let gb=sheet.grund.map(g=>{g.items.forEach(x=>{x.html=x.s.map(l=>'<div>'+K(l)+'</div>').join('')});
+    const wide=g.items.some(x=>measure(x.html,40,1).w>39.5);const w=wide?80:40;
+    return {g,w,need:Math.max(20,c5(Math.max(...g.items.map(x=>measure(x.html,w,1).h))+2))}});
+  const items=[];
+  blocks.forEach(b=>{
+    if(b.k==='rec'){items.push({k:'rec',b});return}
+    b.rows.forEach((r,ri)=>items.push({k:'row',b,r,first:ri===0,min:Math.max(40,...r.map(t=>t.need))}));
+  });
+  const gItems=gb.map((x,i)=>({k:'gr',x,first:i===0,n:an+i}));
+  const head=headHTML();
+  // echte Höhen messen
+  const mc=$('mC');mc.innerHTML='<div class="it">'+head+'</div>'+items.concat(gItems).map(it=>'<div class="it">'+itemHTML(it,false)+'</div>').join('');
+  const hs=[...mc.children].map(e=>e.offsetHeight/PXMM);mc.innerHTML='';
+  const headH=hs[0];items.concat(gItems).forEach((it,i)=>it.h=hs[i+1]);
+  const CAP=258;
+  function paginate(gis){
+    const pages=[{items:[],used:headH}];
+    items.concat(gis).forEach(it=>{let cur=pages[pages.length-1];if(cur.used+it.h>CAP&&cur.items.length){cur={items:[],used:0};pages.push(cur)}cur.items.push(it);cur.used+=it.h});
+    // Schlussseite nur mit Grundlagen: letzte Rechenzeile davor mitnehmen, wenn es passt
+    const L=pages[pages.length-1],Pv=pages[pages.length-2];
+    if(Pv&&L.items.every(i=>i.k==='gr')){const rs=Pv.items.filter(i=>i.k==='row');const mv=rs[rs.length-1];
+      if(mv&&rs.length>=2&&L.used+mv.h<=CAP){Pv.items.splice(Pv.items.indexOf(mv),1);Pv.used-=mv.h;L.items.unshift(mv);L.used+=mv.h;
+        if(!mv.first){mv.first=true;mv.cont=true;mv.h+=7}}}
+    return pages;
+  }
+  let gis=gItems.slice(),pages=paginate(gis);
+  while(gis.length>1){const L=pages[pages.length-1];if(pages.length>1&&L.items.every(i=>i.k==='gr')&&L.used<0.5*CAP){gis.pop();pages=paginate(gis)}else break}
+  $('pages').innerHTML=pages.map((p,pi)=>`<div class="pg"><div class="hd"><span>Mathematik Klasse 10</span><span>Gleichungen lösen</span><span></span></div><div class="ct">${pi===0?head:''}${p.items.map(it=>itemHTML(it,true)).join('')}</div></div>`).join('');
+  applyView();fit();fill();chips();
+}
+function headHTML(){
+  let h=`<h1>${sheet.recog.length&&!sheet.tasks.length?'Welches Verfahren passt?':sheet.recog.length?'Gleichungen lösen':st.v>0?'Übung: '+esc(NAMES[VERF[st.v]]):'Nullstellen und Gleichungen'}</h1>`;
+  h+=`<div class="info"><span>Schwierigkeit: ${DIFF[st.d]}</span><span>Hilfsmittel: ${st.tr?'mit':'ohne'} Taschenrechner</span></div>`;
+  if(anl)h+=`<div class="box"><b class="t">So gehst du vor</b><div>${sheet.recog.length&&!sheet.tasks.length?
+    'Kreuze an, mit welchem Verfahren du die Gleichung löst. <b>Du musst nicht rechnen.</b><br>Steht noch nicht auf einer Seite '+K('0')+'? Dann bringe zuerst alles auf eine Seite (<b>Schritt 1</b>). Beantworte danach die Fragen 1 bis 5 des Ablaufplans der Reihe nach.':
+    '<b>1.</b> Setze '+K('f(x)=0')+' bzw. bringe alles auf eine Seite, sodass auf einer Seite '+K('0')+' steht.<br><b>2.</b> Wähle mit dem Ablaufplan das Verfahren und trage es ein.<br><b>3.</b> Rechne Schritt für Schritt und gib alle Lösungen an.'}</div></div>`;
+  return h;
+}
+const hintHTML=h=>{const m=/^Schritt 1: (.*)$/.exec(h);return m?'Schritt 1: '+K(m[1]):esc(h)};
+function itemHTML(it){
+  let h='';
+  if(it.k==='rec'){
+    h+=`<div class="auf"><b>Aufgabe ${it.b.n}</b>Welches Verfahren passt? Kreuze an.</div>`;
+    const cols=['N','U','A','P','S','I'],heads=['Null-<br>produkt','Um-<br>stellen','Aus-<br>klammern','pq-<br>Formel','Substi-<br>tution','Indirekt'];
+    h+=`<table><tr><th>Nr.</th><th style="text-align:left">Gleichung</th>${heads.map(x=>`<th>${x}</th>`).join('')}</tr>`;
+    h+=`<tr><td class="nr"><i>Bsp.</i></td><td class="eq">${K('0 = x^2 - 49')}<span class="hn bsp">Frage 2: nur ein Summand mit x</span></td>${cols.map(c=>`<td class="ck"><span class="sq ${c==='U'?'bsp':''}"></span></td>`).join('')}</tr>`;
+    it.b.rows.forEach((r,i)=>{h+=`<tr><td class="nr">${i+1}</td><td class="eq">${K(r.tex)}<span class="hn">${hintHTML(r.hint)}</span></td>${cols.map(c=>`<td class="ck"><span class="sq ${c===r.verf?'x':''}"></span></td>`).join('')}</tr>`});
+    return h+'</table>';
+  }
+  if(it.k==='row'){
+    if(it.first)h+=`<div class="auf"><b>Aufgabe ${it.b.n}</b>${it.cont?'(Fortsetzung)':esc(it.b.txt)}</div>`;
+    return h+'<div class="rw">'+it.r.map(t=>`<div class="tk"><div class="tq">${t.label.slice(-1)})&nbsp;${K(t.tex)}</div><div class="vf">Verfahren: <i data-v="${esc(NAMES[t.verf])}"></i></div><div class="fd" data-min="${it.min}" style="width:80mm;height:${it.min}mm"><div class="ls">${t.html}</div></div></div>`).join('')+'</div>';
+  }
+  const {g,w,need}=it.x;
+  if(it.first)h+='<div class="gr"><h2>Grundlagen-Training</h2></div>';
+  h+=`<div class="auf"><b>Aufgabe ${it.n}</b>${esc(g.title)}</div><div class="g4" style="flex-wrap:wrap;row-gap:3mm">`;
+  h+=g.items.map((x,i)=>`<div style="width:${w}mm"><div class="tq">${ABC[i]})&nbsp;${K(x.q)}</div><div class="fd gf" data-min="${need}" style="width:${w}mm;height:${need}mm"><div class="ls">${x.html}</div></div></div>`).join('');
+  return h+'</div>';
+}
+/* freien Platz jeder Seite auf die Rechenfelder verteilen (nur ganze Kästchen) */
+function fill(){
+  $('pages').querySelectorAll('.pg').forEach(pg=>{
+    const ct=pg.querySelector('.ct'),r=ct.getBoundingClientRect(),kids=[...ct.children];if(!kids.length)return;
+    const bottom=Math.max(...kids.map(k=>k.getBoundingClientRect().bottom)),k=262/r.height;
+    const free=(r.bottom-bottom)*k-3;
+    let fds=[...ct.querySelectorAll('.rw .fd')];const rows=new Set(fds.map(f=>f.closest('.rw')));
+    let n=rows.size,unit;
+    let cap=400;if(!n){fds=[...ct.querySelectorAll('.fd.gf')];n=new Set(fds.map(f=>Math.round(f.getBoundingClientRect().top))).size;cap=ct.querySelector('table')?400:20}
+    if(!fds.length||free<5)return;
+    unit=Math.min(cap,Math.floor(free/n/5)*5);if(unit<5)return;
+    fds.forEach(f=>f.style.height=(+f.dataset.min+unit)+'mm');
+  });
+}
+function applyView(){
+  $('pages').classList.toggle('show-lsg',view==='L');
+  $('pages').querySelectorAll('.vf i').forEach(el=>el.textContent=view==='L'?'\u2002'+el.dataset.v:'');
+  $('pages').querySelectorAll('.hd span:last-child').forEach(el=>el.innerHTML=(view==='L'?'Lösung · ':'')+'<b>mathe-to</b>: #'+sheet.code);
+}
+function fit(){const w=$('pgwrap').clientWidth,pw=210*96/25.4;const z=Math.min(1,(w-4)/pw);$('pages').style.zoom=z}
+new ResizeObserver(fit).observe($('pgwrap'));
+
+/* ---------- PDF erzeugen ---------- */
+let dl=null, fontCSS=null;
+const loadJS=src=>new Promise((ok,no)=>{const e=document.createElement('script');e.src=src;e.onload=ok;e.onerror=()=>no(new Error(src));document.head.appendChild(e)});
+async function fontEmbed(){
+  if(fontCSS)return fontCSS;
+  const css=await (await fetch('katex/katex.min.css')).text();
+  const faces=css.match(/@font-face\{[^}]*\}/g)||[];
+  const out=[];
+  for(const f of faces){const m=/url\((fonts\/[^)]+\.woff2)\)/.exec(f);if(!m)continue;
+    const buf=await (await fetch('katex/'+m[1])).arrayBuffer();let bin='';const u=new Uint8Array(buf);for(let i=0;i<u.length;i+=8192)bin+=String.fromCharCode.apply(null,u.subarray(i,i+8192));
+    out.push(f.replace(/src:[^;}]*/,'src:url(data:font/woff2;base64,'+btoa(bin)+') format("woff2")'));}
+  return fontCSS=out.join('\n');
+}
+async function makePDF(mode){
+  if(!window.htmlToImage)await loadJS('lib/html-to-image.js');
+  if(!window.PDFLib)await loadJS('lib/pdf-lib.min.js');
+  const prev=view;view=mode;applyView();const html=$('pages').innerHTML;view=prev;applyView();
+  const stage=document.createElement('div');stage.className=mode==='L'?'show-lsg':'';stage.style.cssText='position:fixed;left:-12000px;top:0';stage.innerHTML=html;document.body.appendChild(stage);
+  try{
+    const fe=await fontEmbed();const doc=await PDFLib.PDFDocument.create();
+    doc.setTitle(`mathe-to #${sheet.code} ${mode==='L'?'Lösung':'Aufgaben'}`);doc.setAuthor('mathe-to');
+    const pgs=[...stage.querySelectorAll('.pg')];
+    for(let i=0;i<pgs.length;i++){
+      $('dlNote').textContent=`PDF wird erstellt … Seite ${i+1} von ${pgs.length}`;
+      const url=await htmlToImage.toJpeg(pgs[i],{pixelRatio:3,quality:.9,backgroundColor:'#ffffff',fontEmbedCSS:fe,cacheBust:false});
+      const bin=atob(url.split(',')[1]),u8=new Uint8Array(bin.length);for(let k=0;k<bin.length;k++)u8[k]=bin.charCodeAt(k);
+      const img=await doc.embedJpg(u8);
+      const p=doc.addPage([595.28,841.89]);p.drawImage(img,{x:0,y:0,width:595.28,height:841.89});
+    }
+    return await doc.save();
+  } finally {stage.remove()}
+}
+const PDF_MODE=%PDF%;   // eigene Website: echtes PDF · claude.ai-Vorschau: Druckdatei
+function sheetDoc(mode){
+  const prev=view;view=mode;applyView();const html=$('pages').innerHTML;view=prev;applyView();
+  return `<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><title>mathe-to #${sheet.code} ${mode==='L'?'Lösung':'Aufgaben'}</title><link rel="stylesheet" href="katex/katex.min.css"><style>${$('sheetcss').textContent} body{margin:0;background:#888}@media screen{.pg{margin:10px auto}}</style></head><body><div class="${mode==='L'?'show-lsg':''}">${html}</div><script>addEventListener('load',function(){setTimeout(function(){print()},600)})<\/script></body></html>`;
+}
+async function doPDF(mode,btn){
+  if(!PDF_MODE){const name=`mathe-to_${sheet.code}_${mode==='L'?'Loesung':'Aufgaben'}.html`;
+    if(!dl){$('dlNote').textContent='In dieser Vorschau ist Speichern nicht möglich.';return}
+    try{await dl.save({filename:name,data:sheetDoc(mode)});$('dlNote').textContent='Vorschau-Version: Die Datei öffnet beim Öffnen den Druckdialog. Auf der eigenen Website gibt es stattdessen direkt ein PDF.'}
+    catch(e){$('dlNote').textContent=e&&e.code==='declined'?'Abgebrochen.':'Speichern ging hier nicht.'}return}
+  const name=`mathe-to_${sheet.code}_${mode==='L'?'Loesung':'Aufgaben'}.pdf`;
+  btn.disabled=true;
+  try{
+    const bytes=await makePDF(mode);
+    if(dl){await dl.save({filename:name,data:bytes});$('dlNote').textContent='PDF gespeichert: '+name;}
+    else{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([bytes],{type:'application/pdf'}));a.download=name;document.body.appendChild(a);a.click();a.remove();$('dlNote').textContent='PDF erstellt: '+name;}
+  }catch(e){$('dlNote').textContent=e&&e.code==='declined'?'Abgebrochen.':'Das PDF konnte nicht erstellt werden.';}
+  finally{btn.disabled=false}
+}
+$('dlA').onclick=e=>doPDF('A',e.currentTarget);$('dlL').onclick=e=>doPDF('L',e.currentTarget);
+
+/* ---------- Hilfe ---------- */
+const EXPL={
+ N:{e:'Steht da ein Produkt $= 0$? (Frage 1 im Ablaufplan)',s:['Jeden Faktor einzeln $= 0$ setzen.','Jeden Faktor wieder mit dem Ablaufplan ab Frage 1 lösen.','Alle Lösungen angeben.'],a:'Ein Produkt ist nur dann $0$, wenn ein Faktor $0$ ist.'},
+ U:{e:'$x$ kommt nur in einem Summanden vor, z. B. $0 = 2x^2 - 32$ (Frage 2).',s:['Die Zahl ohne $x$ auf die andere Seite bringen.','Durch die Zahl vor $x$ teilen.','Bei $x^2$, $x^3$, … am Ende die Wurzel ziehen.'],a:'Gerade Hochzahl ⇒ zwei Lösungen ($\\pm$). Ungerade Hochzahl ⇒ eine Lösung. Negative Zahl unter der Wurzel ⇒ keine Lösung.'},
+ A:{e:'Jeder Summand hat ein $x$, es gibt keine Zahl allein, z. B. $0 = x^3 - 9x$ (Frage 3).',s:['$x$ mit der kleinsten Hochzahl ausklammern.','Satz vom Nullprodukt: $x_1 = 0$.','Die Klammer $= 0$ setzen und mit dem Ablaufplan lösen.'],a:'Nicht durch $x$ teilen, sonst geht die Lösung $x = 0$ verloren.'},
+ P:{e:'Die höchste Hochzahl ist 2, z. B. $0 = x^2 - 2x - 15$ (Frage 4).',s:['Normalform: durch die Zahl vor $x^2$ teilen.','$p$ und $q$ mit Vorzeichen ablesen.','Einsetzen: $x_{1,2} = -\\frac{p}{2} \\pm \\sqrt{\\left(\\frac{p}{2}\\right)^2 - q}$'],a:'Unter der Wurzel negativ ⇒ keine Lösung. Genau $0$ ⇒ eine Lösung.'},
+ S:{e:'Es gibt nur $x^4$, $x^2$ und eine Zahl (Frage 5).',s:['Durch die Zahl vor $x^4$ teilen.','$u = x^2$ einsetzen und die pq-Formel für $u$ lösen.','Zurück: $x^2 = u_1$ und $x^2 = u_2$ lösen.'],a:'Ist ein $u$ negativ, gibt es dafür keine Lösung.'},
+ I:{e:'Die Fragen 1 bis 5 sind alle mit nein beantwortet.',s:['Eine Lösung raten (Teiler der Zahl ohne $x$).','Polynomdivision oder Horner-Schema.','Die kleinere Gleichung mit dem Ablaufplan lösen.'],a:'Siehe Extra-Blatt „Indirekte Verfahren“.'}
+};
+function chips(){
+  const items=[];
+  sheet.recog.forEach((r,i)=>items.push({lab:'Erkennen '+(i+1),r}));
+  const ord=sheet.tasks.filter(t=>t.kind==='f').concat(sheet.tasks.filter(t=>t.kind!=='f'));
+  ord.slice().sort((a,b)=>a.label<b.label?-1:1).forEach(t=>items.push({lab:t.label,t}));
+  tasksIdx=items;sel=null;
+  $('chips').innerHTML=items.map((x,i)=>`<button type="button" data-i="${i}" aria-pressed="false">${esc(x.lab)}</button>`).join('');
+  $('card').innerHTML='';
+}
+$('chips').onclick=e=>{const b=e.target.closest('button');if(!b)return;sel=tasksIdx[+b.dataset.i];
+  $('chips').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));card(null)};
+function card(mode){
+  const x=sel;if(!x)return;const verf=x.t?x.t.verf:x.r.verf;
+  let h=`<div class="card"><div><b>Aufgabe ${esc(x.t?x.t.label:x.lab)}:</b> ${K(x.t?x.t.tex:x.r.tex)}</div>`;
+  h+=`<span class="typ">${x.t?'Gleichung lösen':'Verfahren erkennen'} · ${esc(NAMES[verf])} · ${DIFF[st.d]}</span>`;
+  h+=`<div class="row"><button class="btn o" data-m="e">Erklären lassen</button>${verf!=='I'?'<button class="btn o" data-m="b">Zweites Beispiel</button><button class="btn o" data-m="w">Ganzes Arbeitsblatt</button>':''}</div>`;
+  if(mode==='e'){const E=EXPL[verf];h+=`<div class="out"><h4>So erkennst du es</h4><p>${KM(E.e)}</p><h4>So gehst du vor</h4><ol>${E.s.map(s=>'<li>'+KM(s)+'</li>').join('')}</ol><h4>Achtung</h4><p>${KM(E.a)}</p>${x.r?'<p><b>Hinweis zu dieser Aufgabe:</b> '+esc(x.r.hint)+'</p>':''}</div>`}
+  if(mode==='b'){const t=MT.oneTask(verf,st.d,st.tr,Math.floor(Math.random()*1e6));const c=MT.solveTask(t,st.tr);
+    h+=`<div class="out"><h4>Neues Beispiel: ${K(t.tex)}</h4><p>Verfahren: <b>${esc(NAMES[verf])}</b></p><div class="sol">${solHTML(c)}</div><div class="row"><button class="btn o" data-m="b">Noch ein Beispiel</button></div></div>`}
+  h+='</div>';$('card').innerHTML=h;
+}
+$('card').onclick=e=>{const b=e.target.closest('button[data-m]');if(!b)return;const m=b.dataset.m;
+  if(m==='w'){const verf=sel.t?sel.t.verf:sel.r.verf;st.v=VERF.indexOf(verf);st.fmt=0;st.c=1;regen(true);window.scrollTo({top:0,behavior:'smooth'});return}
+  card(m)};
+
+/* ---------- Ereignisse ---------- */
+$('neu').onclick=()=>regen(true);
+$('anl').onchange=e=>{anl=e.target.checked;save();build()};
+$('fOpen').onsubmit=e=>{e.preventDefault();const v=$('iCode').value.replace(/\D/g,'');
+  const s=v.length===6?MT.decode(v):null;
+  if(!s){$('mOpen').textContent='Bitte eine 6-stellige Blattnummer eingeben, z. B. 482193.';return}
+  st=s;$('mOpen').textContent='Blatt #'+v+' geöffnet.';controls();build()};
+window.__mt={pdf:async m=>{const b=await makePDF(m);let s='';for(let i=0;i<b.length;i+=8192)s+=String.fromCharCode.apply(null,b.subarray(i,i+8192));return btoa(s)},set:o=>{st=Object.assign(st,o);controls();build()},view:m=>{view=m;controls();applyView()}};
+controls();build();
+(async()=>{try{if(window.claude&&claude.use){dl=await claude.use('downloads');}}catch(e){dl=null}
+})();
+}
+</script>
+</body>
+</html>

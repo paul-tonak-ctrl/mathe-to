@@ -20,6 +20,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Source Sans 3
 button,input{font:inherit;color:inherit}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
+<script>/* Hell/Dunkel vor dem ersten Zeichnen setzen, damit nichts aufblitzt */try{var t=localStorage.getItem('mathe-to-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
 <style id="sheetcss">
 .pg{width:210mm;height:297mm;background:#fff;color:#111;position:relative;overflow:hidden;font-family:KaTeX_Main,"Latin Modern Roman","Times New Roman",serif;font-size:11pt;line-height:1.3;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 .pg .hd{position:absolute;left:20mm;right:20mm;top:11mm;display:grid;grid-template-columns:1fr auto 1fr;border-bottom:.6pt solid #111;padding-bottom:1.2mm;font-size:10.5pt}
@@ -68,6 +69,7 @@ button,input{font:inherit;color:inherit}
 .top{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;padding:18px max(4vw,16px) 6px}
 .top .lg{font-weight:700;font-size:26px;letter-spacing:-.01em}.top .lg span{color:var(--ak)}
 .top .sub{color:var(--mut);font-size:16px}
+.top .thm{margin-left:auto;align-self:center}.top .thm button{min-height:36px;padding:4px 12px;font-size:14px}
 .wrap{display:grid;grid-template-columns:330px minmax(0,1fr);gap:22px;padding:10px max(4vw,16px) 40px;align-items:start}
 @media(max-width:900px){.wrap{grid-template-columns:minmax(0,1fr)}}
 .pan{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px;position:sticky;top:12px}
@@ -87,7 +89,7 @@ button,input{font:inherit;color:inherit}
 .chk{display:flex;gap:8px;align-items:center;margin-top:10px;font-size:15px}.chk input{width:20px;height:20px;accent-color:var(--ak)}
 .msg{font-size:14px;color:var(--mut);margin-top:8px;min-height:1.2em}
 </style>
-<header class="top"><div class="lg">mathe<span>-to</span></div><div class="sub">Gleichungen lösen · Klasse 10 · Übungsblätter mit Lösung</div></header>
+<header class="top"><div class="lg">mathe<span>-to</span></div><div class="sub">Gleichungen lösen · Klasse 10 · Übungsblätter mit Lösung</div><div class="seg thm" id="sTheme" role="group" aria-label="Darstellung"></div></header>
 
 <div class="wrap">
 <aside class="pan" aria-label="Einstellungen">
@@ -181,6 +183,11 @@ function controls(){
   seg('sA',['Aufgabenblatt','Lösungsblatt'],()=>view==='A'?0:1,i=>{view=i?'L':'A';controls();applyView()});
   $('anl').checked=anl;
 }
+/* Hell/Dunkel: ohne gespeicherte Wahl gilt die Einstellung des Geräts */
+const darkMQ=matchMedia('(prefers-color-scheme: dark)');
+function themeNow(){return document.documentElement.dataset.theme||(darkMQ.matches?'dark':'light')}
+function themeCtl(){seg('sTheme',['Hell','Dunkel'],()=>themeNow()==='dark'?1:0,i=>{const t=i?'dark':'light';document.documentElement.dataset.theme=t;try{localStorage.setItem('mathe-to-theme',t)}catch(e){}themeCtl()})}
+darkMQ.addEventListener('change',themeCtl);
 function save(){try{localStorage.setItem('mathe-to-gl',JSON.stringify(Object.assign({},st,{anl})))}catch(e){}}
 function regen(newSeed){if(newSeed)st.seed=Math.floor(Math.random()*MT.VAR);save();controls();build()}
 
@@ -394,7 +401,7 @@ $('fOpen').onsubmit=e=>{e.preventDefault();const v=$('iCode').value.replace(/\D/
   if(!s){$('mOpen').textContent='Bitte eine 6-stellige Blattnummer eingeben, z. B. 482193.';return}
   st=s;$('mOpen').textContent='Blatt #'+v+' geöffnet.';controls();build()};
 window.__mt={pdf:async m=>{const b=await makePDF(m);let s='';for(let i=0;i<b.length;i+=8192)s+=String.fromCharCode.apply(null,b.subarray(i,i+8192));return btoa(s)},set:o=>{st=Object.assign(st,o);controls();build()},view:m=>{view=m;controls();applyView()}};
-controls();build();
+themeCtl();controls();build();
 (async()=>{try{if(window.claude&&claude.use){dl=await claude.use('downloads');}}catch(e){dl=null}
 })();
 }

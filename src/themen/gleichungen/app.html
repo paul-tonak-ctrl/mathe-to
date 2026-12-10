@@ -3,94 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>mathe-to · Gleichungen lösen</title>
+<title>Gleichungen lösen · Klasse 10 · mathe-to</title>
 <link rel="icon" href="data:,">
 <meta name="claude:search" content="Übungsblatt-Generator für Mathematik Klasse 10 zum Thema Gleichungen lösen. Man wählt Verfahren, Schwierigkeit, Hilfsmittel und Aufgabenanzahl und erhält druckbare A4-Arbeitsblätter mit Lösungsblatt und sechsstelliger Blattnummer. Dazu gibt es eine Hilfe zu jeder Aufgabe mit Erklärung, zweitem Beispiel und neuem Blatt. Ähnlich einem Arbeitsblatt-Generator oder Aufgabengenerator.">
-<link rel="stylesheet" href="%KCSS%">
+<link rel="stylesheet" href="%BASE%katex/katex.min.css">
 <style>
-/* VOICE: ruhig, sachlich, wie ein gutes Schulheft – das Blatt ist der Star.
-   IDEA: ein Arbeitsblatt-Stapel auf dem Schreibtisch; links die Einstellungen wie ein Karteikarten-Reiter.
-   PICTURE: das echte A4-Blatt, live erzeugt, groß in der Mitte.
-   COLOUR and TYPE: Papierweiß, Tinte, ein Akzentblau (#2d69af) wie auf den Blättern; Lösungen Dunkelblau. Source Sans 3 für die Bedienung, KaTeX/Computer Modern auf dem Blatt.
-   LAYOUT: Einstellungen links (unter 900px oben), Blattvorschau rechts, Hilfe unter dem Blatt. */
-:root{color-scheme:light dark;--bg:light-dark(#eef1f5,#14171d);--panel:light-dark(#ffffff,#1d2129);--ink:light-dark(#14171f,#e9ecf2);--mut:light-dark(#5b6475,#9aa3b5);--line:light-dark(#d8dde6,#323846);--ak:#2d69af;--ak2:light-dark(#e8f0fa,#1f2d42);--lsg:#14328c}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
-button,input{font:inherit;color:inherit}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+/*@include shared/ui.css*/
 </style>
-<script>/* Hell/Dunkel vor dem ersten Zeichnen setzen, damit nichts aufblitzt */try{var t=localStorage.getItem('mathe-to-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
+<script>/*@include shared/theme-head.js*/</script>
 <style id="sheetcss">
-.pg{width:210mm;height:297mm;background:#fff;color:#111;position:relative;overflow:hidden;font-family:KaTeX_Main,"Latin Modern Roman","Times New Roman",serif;font-size:11pt;line-height:1.3;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-.pg .hd{position:absolute;left:20mm;right:20mm;top:11mm;display:grid;grid-template-columns:1fr auto 1fr;border-bottom:.6pt solid #111;padding-bottom:1.2mm;font-size:10.5pt}
-.pg .hd span:nth-child(2){text-align:center}.pg .hd span:last-child{text-align:right}
-.pg .ct{position:absolute;left:20mm;right:20mm;top:20mm;height:262mm}
-.pg h1{font-size:20pt;margin:0 0 1mm;font-weight:700;line-height:1.1}
-.pg .info{font-size:9.5pt;margin-bottom:3mm}.pg .info span{margin-right:8mm}
-.pg .box{border:.8pt solid #2d69af;border-radius:1mm;background:#f4f7fc;margin-bottom:3mm}
-.pg .box b.t{display:block;background:#2d69af;color:#fff;padding:.6mm 2.5mm;font-size:10.5pt}
-.pg .box div{padding:1.5mm 2.5mm;font-size:10.5pt}
-.pg .auf{margin:2mm 0 2mm}.pg .auf b{margin-right:3mm}
-.pg .rw{display:flex;justify-content:space-between;margin-bottom:5mm}
-.pg .tk{width:80mm}
-.pg .tq{height:7mm;display:flex;align-items:center}
-.pg .vf{height:9mm;display:flex;align-items:center;gap:2mm}
-.pg .vf i{font-style:normal;display:inline-block;width:56mm;border-bottom:.5pt solid #111;height:5mm;color:#14328c;font-weight:700}
-.pg .fd{position:relative;border:.6pt solid #9a9a9a;background:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 270 270'><path d='M0 0V270M0 0H270M5 0V270M0 5H270M10 0V270M0 10H270M15 0V270M0 15H270M20 0V270M0 20H270M25 0V270M0 25H270M30 0V270M0 30H270M35 0V270M0 35H270M40 0V270M0 40H270M45 0V270M0 45H270M50 0V270M0 50H270M55 0V270M0 55H270M60 0V270M0 60H270M65 0V270M0 65H270M70 0V270M0 70H270M75 0V270M0 75H270M80 0V270M0 80H270M85 0V270M0 85H270M90 0V270M0 90H270M95 0V270M0 95H270M100 0V270M0 100H270M105 0V270M0 105H270M110 0V270M0 110H270M115 0V270M0 115H270M120 0V270M0 120H270M125 0V270M0 125H270M130 0V270M0 130H270M135 0V270M0 135H270M140 0V270M0 140H270M145 0V270M0 145H270M150 0V270M0 150H270M155 0V270M0 155H270M160 0V270M0 160H270M165 0V270M0 165H270M170 0V270M0 170H270M175 0V270M0 175H270M180 0V270M0 180H270M185 0V270M0 185H270M190 0V270M0 190H270M195 0V270M0 195H270M200 0V270M0 200H270M205 0V270M0 205H270M210 0V270M0 210H270M215 0V270M0 215H270M220 0V270M0 220H270M225 0V270M0 225H270M230 0V270M0 230H270M235 0V270M0 235H270M240 0V270M0 240H270M245 0V270M0 245H270M250 0V270M0 250H270M255 0V270M0 255H270M260 0V270M0 260H270M265 0V270M0 265H270M270 0V270M0 270H270' stroke='%23d9d9d9' stroke-width='.25' fill='none'/></svg>") 0 0/270mm 270mm no-repeat border-box}
-/* Karo als EIN Vektorbild (270 mm, Linien alle 5 mm ab der Außenkante), nicht gekachelt: keine Rundung der Kachelgröße, auf jedem Bildschirm und im PDF nur ganze Kästchen (Feldmaße sind Vielfache von 5 mm) */
-.pg .ls{position:absolute;left:3mm;top:2.2mm;right:2mm;color:#0f2a78;font-size:10.5pt;display:none;text-shadow:0 0 .5mm #fff,0 0 .5mm #fff,0 0 .9mm #fff,0 0 .9mm #fff}
-.show-lsg .pg .ls{display:block}
-.pg .ls>div{display:table;background:rgba(255,255,255,.85);padding:0 .8mm;margin:0 0 .8mm -.8mm;border-radius:.6mm}
-.pg .ls .katex{font-size:1.05em}
-.pg .gf .ls{font-size:9.5pt}
-.pg .gr{margin-top:3mm}
-.pg .gr h2{font-size:13pt;color:#2d69af;margin:0;padding-bottom:1mm;border-bottom:.8pt solid #2d69af}
-.pg .g4{display:flex;justify-content:space-between;margin-bottom:3mm}
-.pg .g4>div{width:40mm}
-.pg .g4 .tq{height:10mm}
-.pg table{border-collapse:collapse;margin:2mm auto 3mm}
-.pg td,.pg th{border:.6pt solid #111;height:9.6mm;padding:0 1.2mm;font-size:10.5pt}
-.pg th{font-size:8pt;line-height:1.15;text-align:center;font-weight:700}
-.pg td.nr{width:8mm;text-align:center;font-weight:700}.pg td.eq{width:52mm;line-height:1.1;white-space:nowrap;font-size:10pt}
-.pg td.ck{width:15mm;text-align:center}
-.pg .sq{display:inline-block;width:4.4mm;height:4.4mm;border:.7pt solid #222;position:relative;vertical-align:middle}
-.show-lsg .pg .sq.x::before,.show-lsg .pg .sq.x::after{content:"";position:absolute;left:-.3mm;right:-.3mm;top:50%;height:.45mm;background:#14328c;transform:rotate(45deg)}
-.show-lsg .pg .sq.x::after{transform:rotate(-45deg)}
-.pg .sq.bsp::before,.pg .sq.bsp::after{content:"";position:absolute;left:-.3mm;right:-.3mm;top:50%;height:.45mm;background:#111;transform:rotate(45deg)}.pg .sq.bsp::after{transform:rotate(-45deg)}
-.pg .hn{display:block;font-size:8pt;color:#14328c;visibility:hidden}.show-lsg .pg .hn{visibility:visible}.pg .hn.bsp{visibility:visible;color:#333;font-style:italic}
-.pg .it{display:flow-root}
-.pg .ft{position:absolute;left:20mm;right:20mm;bottom:7mm;font-size:8pt;color:#777;text-align:center}
-@media print{@page{size:A4;margin:0}body{margin:0;background:#fff}.pg{page-break-after:always;break-after:page}}
+/*@include shared/sheet.css*/
 </style>
 </head>
 <body>
 
-<style>
-.top{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;padding:18px max(4vw,16px) 6px}
-.top .lg{font-weight:700;font-size:26px;letter-spacing:-.01em}.top .lg span{color:var(--ak)}
-.top .sub{color:var(--mut);font-size:16px}
-.top .thm{margin-left:auto;align-self:center}.top .thm button{min-height:36px;padding:4px 12px;font-size:14px}
-.wrap{display:grid;grid-template-columns:330px minmax(0,1fr);gap:22px;padding:10px max(4vw,16px) 40px;align-items:start}
-@media(max-width:900px){.wrap{grid-template-columns:minmax(0,1fr)}}
-.pan{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px;position:sticky;top:12px}
-@media(max-width:900px){.pan{position:static}}
-.pan h3{margin:14px 0 6px;font-size:13px;font-weight:600;color:var(--mut)}
-.pan h3:first-child{margin-top:0}
-.seg{display:flex;flex-wrap:wrap;gap:6px}
-.seg button{border:1px solid var(--line);background:transparent;border-radius:8px;min-height:40px;padding:6px 11px;cursor:pointer;font-size:15px}
-.seg button[aria-pressed=true]{background:var(--ak);border-color:var(--ak);color:#fff;font-weight:600}
-.seg button:disabled{opacity:.4;cursor:not-allowed}
-.seg button:focus-visible,.btn:focus-visible,input:focus-visible{outline:3px solid var(--ak);outline-offset:2px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:8px 14px;border-radius:8px;border:1px solid var(--ak);background:var(--ak);color:#fff;font-weight:600;cursor:pointer;font-size:15px}
-.btn.o{background:transparent;color:var(--ak)}
-.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
-.code{display:flex;gap:6px;margin-top:4px}
-.code input{width:100%;min-height:44px;border:1px solid var(--line);border-radius:8px;padding:6px 10px;font-size:18px;letter-spacing:.08em;background:transparent}
-.chk{display:flex;gap:8px;align-items:center;margin-top:10px;font-size:15px}.chk input{width:20px;height:20px;accent-color:var(--ak)}
-.msg{font-size:14px;color:var(--mut);margin-top:8px;min-height:1.2em}
-</style>
-<header class="top"><div class="lg">mathe<span>-to</span></div><div class="sub">Gleichungen lösen · Klasse 10 · Übungsblätter mit Lösung</div><div class="seg thm" id="sTheme" role="group" aria-label="Darstellung"></div></header>
+<header class="top"><a class="lg" href="%BASE%" aria-label="mathe-to Startseite">mathe<span>-to</span></a><div class="sub"><a href="%BASE%">Klasse 10</a> · Gleichungen lösen · Übungsblätter mit Lösung</div><div class="seg thm" id="sTheme" role="group" aria-label="Darstellung"></div></header>
 
 <div class="wrap">
 <aside class="pan" aria-label="Einstellungen">
@@ -102,20 +29,11 @@ button,input{font:inherit;color:inherit}
   <label class="chk"><input type="checkbox" id="anl" checked> Kasten „So gehst du vor“</label>
   <div class="row"><button class="btn" id="neu">Neues Blatt erzeugen</button></div>
   <h3>Blatt öffnen</h3>
-  <form class="code" id="fOpen"><input id="iCode" inputmode="numeric" maxlength="7" placeholder="#482193" aria-label="Blattnummer"><button class="btn o" type="submit">Öffnen</button></form>
+  <form class="code" id="fOpen"><input id="iCode" inputmode="numeric" maxlength="10" placeholder="#1-482193" aria-label="Blattnummer"><button class="btn o" type="submit">Öffnen</button></form>
   <div class="msg" id="mOpen"></div>
 </aside>
 
 <main>
-<style>
-.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-bottom:12px}
-.bar .nr{font-size:20px;font-weight:700}.bar .nr span{color:var(--mut);font-weight:400;font-size:15px;margin-left:6px}
-.view{display:flex;gap:6px;flex-wrap:wrap}
-.pages{display:flex;flex-direction:column;align-items:center;gap:18px;transform-origin:0 0}
-.pages .pg{box-shadow:0 1px 3px rgba(0,0,0,.18),0 8px 24px rgba(0,0,0,.08);flex:none}
-.pgwrap{width:100%;overflow:hidden;overflow:clip}
-.note{font-size:14px;color:var(--mut);margin:6px 0 0}
-</style>
 <div class="bar">
   <div class="nr" id="nr">#000000</div>
   <div class="view">
@@ -127,20 +45,6 @@ button,input{font:inherit;color:inherit}
 <p class="note" id="dlNote"></p>
 <div class="pgwrap" id="pgwrap"><div class="pages" id="pages"></div></div>
 
-<style>
-.help{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px;margin-top:22px}
-.help h2{margin:0 0 4px;font-size:22px}
-.help p{margin:4px 0}
-.chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
-.chips button{border:1px solid var(--line);background:transparent;border-radius:8px;min-height:40px;padding:4px 10px;cursor:pointer;font-size:15px}
-.chips button[aria-pressed=true]{border-color:var(--ak);background:var(--ak2);font-weight:600}
-.card{border-top:1px solid var(--line);margin-top:10px;padding-top:12px}
-.card .typ{display:inline-block;background:var(--ak2);color:var(--ink);border-radius:6px;padding:2px 8px;font-size:14px;margin:4px 0 8px}
-.out{margin-top:12px;background:#fff;color:#111;border-radius:8px;padding:12px 14px;border:1px solid var(--line);overflow-x:auto}
-.out .sol{color:var(--lsg)}.out .sol>div{margin:4px 0}
-.out h4{margin:10px 0 4px;font-size:16px}.out h4:first-child{margin-top:0}
-.out ol{margin:4px 0;padding-left:22px}
-</style>
 <section class="help" aria-labelledby="hT">
   <h2 id="hT">Hilfe zu einer Aufgabe</h2>
   <p>Du kommst bei einer Aufgabe nicht weiter? Wähle sie aus. Mit der Blattnummer oben kannst du auch ein älteres Blatt öffnen.</p>
@@ -150,14 +54,20 @@ button,input{font:inherit;color:inherit}
 </main>
 </div>
 
-<script src="%KJS%"></script>
+<script src="%BASE%katex/katex.min.js"></script>
+<script>
+/*@include themen.js*/
+/*@include shared/core.js*/
+/*@include shared/sheet.js*/
+</script>
 <script>
 /*GEN*/
 </script>
 <script>
 {
-const $=id=>document.getElementById(id);
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const {$,esc,seg}=MTC;
+const THEMA=1, BASE='%BASE%';                 // Themen-Kennung in der Blattnummer (src/themen.js)
+const NR=()=>MTC.fmtNr(THEMA,sheet.code);      // z. B. 1-482193
 const K=(t)=>{try{return katex.renderToString(t,{throwOnError:false})}catch(e){return esc(t)}};
 const KM=s=>s.split(/\$([^$]+)\$/).map((p,i)=>i%2?K(p):esc(p)).join('');
 const NAMES=MT.NAMES, VERF=MT.VERF;
@@ -170,11 +80,6 @@ let anl=true, view='A', sheet=null, tasksIdx=[], sel=null;
 try{const sv=JSON.parse(localStorage.getItem('mathe-to-gl')||'null');if(sv&&typeof sv.v==='number'){st=Object.assign(st,sv,{seed:Math.floor(Math.random()*MT.VAR)});anl=sv.anl!==false}}catch(e){}
 
 /* ---------- Bedienelemente ---------- */
-function seg(id,opts,get,set,dis){
-  const el=$(id);
-  el.innerHTML=opts.map((o,i)=>`<button type="button" data-i="${i}" aria-pressed="${get()===i}" ${dis&&dis(i)?'disabled':''}>${esc(o)}</button>`).join('');
-  el.onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;set(+b.dataset.i);};
-}
 function controls(){
   seg('sV',VERF.map(v=>LAB[v]),()=>st.v,i=>{st.v=i;if(i>0)st.fmt=0;regen()});
   seg('sF',['Komplett lösen','Verfahren erkennen','Beides'],()=>st.v>0?0:st.fmt,i=>{st.fmt=i;regen()},i=>st.v>0&&i>0);
@@ -184,11 +89,6 @@ function controls(){
   seg('sA',['Aufgabenblatt','Lösungsblatt'],()=>view==='A'?0:1,i=>{view=i?'L':'A';controls();applyView()});
   $('anl').checked=anl;
 }
-/* Hell/Dunkel: ohne gespeicherte Wahl gilt die Einstellung des Geräts */
-const darkMQ=matchMedia('(prefers-color-scheme: dark)');
-function themeNow(){return document.documentElement.dataset.theme||(darkMQ.matches?'dark':'light')}
-function themeCtl(){seg('sTheme',['Hell','Dunkel'],()=>themeNow()==='dark'?1:0,i=>{const t=i?'dark':'light';document.documentElement.dataset.theme=t;try{localStorage.setItem('mathe-to-theme',t)}catch(e){}themeCtl()})}
-darkMQ.addEventListener('change',themeCtl);
 function save(){try{localStorage.setItem('mathe-to-gl',JSON.stringify(Object.assign({},st,{anl})))}catch(e){}}
 function regen(newSeed){if(newSeed)st.seed=Math.floor(Math.random()*MT.VAR);save();controls();build()}
 
@@ -214,7 +114,7 @@ function measure(html,wmm,gl){const f=$('mF'),l=$('mL');f.style.width=wmm+'mm';f
 const c5=x=>Math.ceil(x/5)*5;
 function build(){
   sheet=MT.makeSheet(st);
-  $('nr').innerHTML=`#${sheet.code}<span>${esc(LAB[VERF[st.v]])} · ${DIFF[st.d]} · ${st.tr?'mit':'ohne'} TR</span>`;
+  $('nr').innerHTML=`#${NR()}<span>${esc(LAB[VERF[st.v]])} · ${DIFF[st.d]} · ${st.tr?'mit':'ohne'} TR</span>`;
   $('iCode').value='';
   const blocks=[];let an=1;
   if(sheet.recog.length)blocks.push({k:'rec',n:an++,rows:sheet.recog});
@@ -302,61 +202,23 @@ function fill(){
 function applyView(){
   $('pages').classList.toggle('show-lsg',view==='L');
   $('pages').querySelectorAll('.vf i').forEach(el=>el.textContent=view==='L'?'\u2002'+el.dataset.v:'');
-  $('pages').querySelectorAll('.hd span:last-child').forEach(el=>el.innerHTML=(view==='L'?'Lösung · ':'')+'<b>mathe-to</b>: #'+sheet.code);
+  $('pages').querySelectorAll('.hd span:last-child').forEach(el=>el.innerHTML=(view==='L'?'Lösung · ':'')+'<b>mathe-to</b>: #'+NR());
 }
-/* Schmale Bildschirme: Blatt in voller Größe setzen und nur optisch verkleinern (transform statt zoom).
-   So bleibt das Layout identisch mit Desktop und PDF; Handy-Browser vergrößern keine winzigen Schriften
-   (Mindestschriftgröße) und runden Karos/Bruchstriche nicht auf halbe Pixel. */
-function fit(){
-  const wrap=$('pgwrap'),pg=$('pages'),w=wrap.clientWidth,pw=210*96/25.4,z=Math.min(1,(w-4)/pw);
-  if(z<1){pg.style.width=(w/z)+'px';pg.style.transform='scale('+z+')';const h=Math.ceil(pg.offsetHeight*z)+'px';if(wrap.style.height!==h)wrap.style.height=h}
-  else{pg.style.width='';pg.style.transform='';wrap.style.height=''}
-}
-const fitObs=new ResizeObserver(()=>requestAnimationFrame(fit));fitObs.observe($('pgwrap'));fitObs.observe($('pages'));
+const fit=MTS.fitPages('pgwrap','pages');
 
 /* ---------- PDF erzeugen ---------- */
-let dl=null, fontCSS=null;
-const loadJS=src=>new Promise((ok,no)=>{const e=document.createElement('script');e.src=src;e.onload=ok;e.onerror=()=>no(new Error(src));document.head.appendChild(e)});
-async function fontEmbed(){
-  if(fontCSS)return fontCSS;
-  const css=await (await fetch('katex/katex.min.css')).text();
-  const faces=css.match(/@font-face\{[^}]*\}/g)||[];
-  const out=[];
-  for(const f of faces){const m=/url\((fonts\/[^)]+\.woff2)\)/.exec(f);if(!m)continue;
-    const buf=await (await fetch('katex/'+m[1])).arrayBuffer();let bin='';const u=new Uint8Array(buf);for(let i=0;i<u.length;i+=8192)bin+=String.fromCharCode.apply(null,u.subarray(i,i+8192));
-    out.push(f.replace(/src:[^;}]*/,'src:url(data:font/woff2;base64,'+btoa(bin)+') format("woff2")'));}
-  return fontCSS=out.join('\n');
-}
-async function makePDF(mode){
-  if(!window.htmlToImage)await loadJS('lib/html-to-image.js');
-  if(!window.PDFLib)await loadJS('lib/pdf-lib.min.js');
-  const prev=view;view=mode;applyView();const html=$('pages').innerHTML;view=prev;applyView();
-  const stage=document.createElement('div');stage.className=mode==='L'?'show-lsg':'';stage.style.cssText='position:fixed;left:-12000px;top:0';stage.innerHTML=html;document.body.appendChild(stage);
-  try{
-    const fe=await fontEmbed();const doc=await PDFLib.PDFDocument.create();
-    doc.setTitle(`mathe-to #${sheet.code} ${mode==='L'?'Lösung':'Aufgaben'}`);doc.setAuthor('mathe-to');
-    const pgs=[...stage.querySelectorAll('.pg')];
-    for(let i=0;i<pgs.length;i++){
-      $('dlNote').textContent=`PDF wird erstellt … Seite ${i+1} von ${pgs.length}`;
-      const url=await htmlToImage.toJpeg(pgs[i],{pixelRatio:3,quality:.9,backgroundColor:'#ffffff',fontEmbedCSS:fe,cacheBust:false});
-      const bin=atob(url.split(',')[1]),u8=new Uint8Array(bin.length);for(let k=0;k<bin.length;k++)u8[k]=bin.charCodeAt(k);
-      const img=await doc.embedJpg(u8);
-      const p=doc.addPage([595.28,841.89]);p.drawImage(img,{x:0,y:0,width:595.28,height:841.89});
-    }
-    return await doc.save();
-  } finally {stage.remove()}
-}
+let dl=null;
+const pdfTitle=mode=>`mathe-to #${NR()} ${mode==='L'?'Lösung':'Aufgaben'}`;
+function sheetHTML(mode){const prev=view;view=mode;applyView();const html=$('pages').innerHTML;view=prev;applyView();return html}
+const makePDF=mode=>MTS.makePDF(BASE,sheetHTML(mode),mode,pdfTitle(mode),(i,n)=>$('dlNote').textContent=`PDF wird erstellt … Seite ${i+1} von ${n}`);
 const PDF_MODE=%PDF%;   // eigene Website: echtes PDF · claude.ai-Vorschau: Druckdatei
-function sheetDoc(mode){
-  const prev=view;view=mode;applyView();const html=$('pages').innerHTML;view=prev;applyView();
-  return `<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><title>mathe-to #${sheet.code} ${mode==='L'?'Lösung':'Aufgaben'}</title><link rel="stylesheet" href="katex/katex.min.css"><style>${$('sheetcss').textContent} body{margin:0;background:#888}@media screen{.pg{margin:10px auto}}</style></head><body><div class="${mode==='L'?'show-lsg':''}">${html}</div><script>addEventListener('load',function(){setTimeout(function(){print()},600)})<\/script></body></html>`;
-}
+const sheetDoc=mode=>MTS.sheetDoc(BASE,sheetHTML(mode),mode,pdfTitle(mode));
 async function doPDF(mode,btn){
-  if(!PDF_MODE){const name=`mathe-to_${sheet.code}_${mode==='L'?'Loesung':'Aufgaben'}.html`;
+  if(!PDF_MODE){const name=`mathe-to_${NR()}_${mode==='L'?'Loesung':'Aufgaben'}.html`;
     if(!dl){$('dlNote').textContent='In dieser Vorschau ist Speichern nicht möglich.';return}
     try{await dl.save({filename:name,data:sheetDoc(mode)});$('dlNote').textContent='Vorschau-Version: Die Datei öffnet beim Öffnen den Druckdialog. Auf der eigenen Website gibt es stattdessen direkt ein PDF.'}
     catch(e){$('dlNote').textContent=e&&e.code==='declined'?'Abgebrochen.':'Speichern ging hier nicht.'}return}
-  const name=`mathe-to_${sheet.code}_${mode==='L'?'Loesung':'Aufgaben'}.pdf`;
+  const name=`mathe-to_${NR()}_${mode==='L'?'Loesung':'Aufgaben'}.pdf`;
   btn.disabled=true;
   try{
     const bytes=await makePDF(mode);
@@ -404,12 +266,22 @@ $('card').onclick=e=>{const b=e.target.closest('button[data-m]');if(!b)return;co
 /* ---------- Ereignisse ---------- */
 $('neu').onclick=()=>regen(true);
 $('anl').onchange=e=>{anl=e.target.checked;save();build()};
-$('fOpen').onsubmit=e=>{e.preventDefault();const v=$('iCode').value.replace(/\D/g,'');
-  const s=v.length===6?MT.decode(v):null;
-  if(!s){$('mOpen').textContent='Bitte eine 6-stellige Blattnummer eingeben, z. B. 482193.';return}
-  st=s;$('mOpen').textContent='Blatt #'+v+' geöffnet.';controls();build()};
+/* Blatt öffnen: "1-482193" (oder nur "482193" für dieses Thema); Nummern anderer Themen führen zu deren Seite */
+function openNr(raw){
+  const p=MTC.parseNr(raw);
+  if(!p)return 'Bitte die Blattnummer eingeben, z. B. 1-482193.';
+  if(p.id!==null&&p.id!==THEMA){const t=MTC.thema(p.id);
+    if(t&&t.fertig){location.href=MTC.themaUrl(BASE,t,MTC.fmtNr(p.id,p.code));return ''}
+    return t?`Das Thema „${t.titel}“ ist noch in Arbeit.`:'Diese Blattnummer gibt es nicht.'}
+  const s=MT.decode(p.code);if(!s)return 'Diese Blattnummer gibt es nicht.';
+  st=s;controls();build();return 'Blatt #'+NR()+' geöffnet.';
+}
+$('fOpen').onsubmit=e=>{e.preventDefault();$('mOpen').textContent=openNr($('iCode').value)};
 window.__mt={pdf:async m=>{const b=await makePDF(m);let s='';for(let i=0;i<b.length;i+=8192)s+=String.fromCharCode.apply(null,b.subarray(i,i+8192));return btoa(s)},set:o=>{st=Object.assign(st,o);controls();build()},view:m=>{view=m;controls();applyView()}};
-themeCtl();controls();build();
+MTC.themeCtl();controls();
+/* Link mit Blattnummer (z. B. aus der Startseite oder einem QR-Code): ?nr=1-482193 öffnet genau dieses Blatt */
+{const q=new URLSearchParams(location.search).get('nr');if(q){$('mOpen').textContent=openNr(q);history.replaceState(null,'',location.pathname)}}
+if(!sheet)build();
 (async()=>{try{if(window.claude&&claude.use){dl=await claude.use('downloads');}}catch(e){dl=null}
 })();
 }

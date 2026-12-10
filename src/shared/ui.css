@@ -1,0 +1,59 @@
+/* mathe-to · gemeinsame Oberfläche (alle Seiten) */
+/* VOICE: ruhig, sachlich, wie ein gutes Schulheft – das Blatt ist der Star.
+   IDEA: ein Arbeitsblatt-Stapel auf dem Schreibtisch; links die Einstellungen wie ein Karteikarten-Reiter.
+   PICTURE: das echte A4-Blatt, live erzeugt, groß in der Mitte.
+   COLOUR and TYPE: Papierweiß, Tinte, ein Akzentblau (#2d69af) wie auf den Blättern; Lösungen Dunkelblau. Source Sans 3 für die Bedienung, KaTeX/Computer Modern auf dem Blatt.
+   LAYOUT: Einstellungen links (unter 900px oben), Blattvorschau rechts, Hilfe unter dem Blatt. */
+:root{color-scheme:light dark;--bg:light-dark(#eef1f5,#14171d);--panel:light-dark(#ffffff,#1d2129);--ink:light-dark(#14171f,#e9ecf2);--mut:light-dark(#5b6475,#9aa3b5);--line:light-dark(#d8dde6,#323846);--ak:#2d69af;--ak2:light-dark(#e8f0fa,#1f2d42);--lsg:#14328c}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+button,input{font:inherit;color:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.top{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;padding:18px max(4vw,16px) 6px}
+.top .lg{font-weight:700;font-size:26px;letter-spacing:-.01em}.top .lg span{color:var(--ak)}
+.top .sub{color:var(--mut);font-size:16px}
+.top .thm{margin-left:auto;align-self:center}.top .thm button{min-height:36px;padding:4px 12px;font-size:14px}
+.wrap{display:grid;grid-template-columns:330px minmax(0,1fr);gap:22px;padding:10px max(4vw,16px) 40px;align-items:start}
+@media(max-width:900px){.wrap{grid-template-columns:minmax(0,1fr)}}
+.pan{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px;position:sticky;top:12px}
+@media(max-width:900px){.pan{position:static}}
+.pan h3{margin:14px 0 6px;font-size:13px;font-weight:600;color:var(--mut)}
+.pan h3:first-child{margin-top:0}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{border:1px solid var(--line);background:transparent;border-radius:8px;min-height:40px;padding:6px 11px;cursor:pointer;font-size:15px}
+.seg button[aria-pressed=true]{background:var(--ak);border-color:var(--ak);color:#fff;font-weight:600}
+.seg button:disabled{opacity:.4;cursor:not-allowed}
+.seg button:focus-visible,.btn:focus-visible,input:focus-visible{outline:3px solid var(--ak);outline-offset:2px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:8px 14px;border-radius:8px;border:1px solid var(--ak);background:var(--ak);color:#fff;font-weight:600;cursor:pointer;font-size:15px}
+.btn.o{background:transparent;color:var(--ak)}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.code{display:flex;gap:6px;margin-top:4px}
+.code input{width:100%;min-height:44px;border:1px solid var(--line);border-radius:8px;padding:6px 10px;font-size:18px;letter-spacing:.08em;background:transparent}
+.chk{display:flex;gap:8px;align-items:center;margin-top:10px;font-size:15px}.chk input{width:20px;height:20px;accent-color:var(--ak)}
+.msg{font-size:14px;color:var(--mut);margin-top:8px;min-height:1.2em}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-bottom:12px}
+.bar .nr{font-size:20px;font-weight:700}.bar .nr span{color:var(--mut);font-weight:400;font-size:15px;margin-left:6px}
+.view{display:flex;gap:6px;flex-wrap:wrap}
+.pages{display:flex;flex-direction:column;align-items:center;gap:18px;transform-origin:0 0}
+.pages .pg{box-shadow:0 1px 3px rgba(0,0,0,.18),0 8px 24px rgba(0,0,0,.08);flex:none}
+.pgwrap{width:100%;overflow:hidden;overflow:clip}
+.note{font-size:14px;color:var(--mut);margin:6px 0 0}
+.help{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px;margin-top:22px}
+.help h2{margin:0 0 4px;font-size:22px}
+.help p{margin:4px 0}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.chips button{border:1px solid var(--line);background:transparent;border-radius:8px;min-height:40px;padding:4px 10px;cursor:pointer;font-size:15px}
+.chips button[aria-pressed=true]{border-color:var(--ak);background:var(--ak2);font-weight:600}
+.card{border-top:1px solid var(--line);margin-top:10px;padding-top:12px}
+.card .typ{display:inline-block;background:var(--ak2);color:var(--ink);border-radius:6px;padding:2px 8px;font-size:14px;margin:4px 0 8px}
+.out{margin-top:12px;background:#fff;color:#111;border-radius:8px;padding:12px 14px;border:1px solid var(--line);overflow-x:auto}
+.out .sol{color:var(--lsg)}.out .sol>div{margin:4px 0}
+.out h4{margin:10px 0 4px;font-size:16px}.out h4:first-child{margin-top:0}
+.out ol{margin:4px 0;padding-left:22px}
+/* Kopfzeile: Logo führt zur Startseite, Brotkrume zum Thema */
+.top a{color:inherit;text-decoration:none}
+.top a.lg:hover span,.top a.lg:focus-visible span{text-decoration:underline}
+.top .sub a{color:var(--ak);font-weight:600}
+.top .sub a:hover{text-decoration:underline}
+.top a:focus-visible{outline:3px solid var(--ak);outline-offset:2px;border-radius:4px}

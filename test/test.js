@@ -1,32 +1,40 @@
-// Prüft die Aufgabengeneratoren: jede Lösung wird eingesetzt, keine Lösung darf fehlen,
-// und jede Blattnummer muss sich wieder in dieselben Einstellungen zurückrechnen lassen.
-// Aufruf: node test/test.js
-const MT = require('../src/gen.js');
+// Prüft alle Themen (test/themen/<slug>.js), das Themenverzeichnis und die Blattnummern mit Themen-Kennung.
+// Aufruf: node test/test.js   (muss 0 Fehler melden, bevor gepusht wird)
+const fs = require('fs');
+const path = require('path');
+
+const THEMEN = require('../src/themen.js');
+global.MT_THEMEN = THEMEN;
+const MTC = require('../src/shared/core.js');
 
 let bad = 0, count = 0;
-const dump = c => c.rows.map(r => r.t === 'row' ? `  ${r.l} ${r.rel} ${r.r}   | ${r.op}` : '  ' + r.parts.map(p => p[1]).join('')).join('\n');
+const fail = msg => { console.log('FEHLER', msg); bad++; };
 
-for (let v = 0; v < 6; v++) for (let d = 0; d < 3; d++) for (const tr of [false, true]) for (let c = 0; c < 4; c++) for (let fmt = 0; fmt < 3; fmt++) {
-  if (v > 0 && fmt > 0) continue;
-  for (let k = 0; k < 25; k++) {
-    const s = { v, d, tr, c, fmt, seed: (k * 97) % MT.VAR };
-    const back = MT.decode(MT.encode(s));
-    if (JSON.stringify(back) !== JSON.stringify(s)) { console.log('Blattnummer falsch', s, back); bad++; }
-    let sh;
-    try { sh = MT.makeSheet(s); } catch (e) { console.log('Fehler beim Erzeugen', JSON.stringify(s), e.message); bad++; continue; }
-    for (const t of sh.tasks) {
-      count++;
-      let cx;
-      try { cx = MT.solveTask(t, tr); } catch (e) { console.log('Fehler beim Lösen', t.tex, e.message); bad++; continue; }
-      const poly = MT.polyOf(t);
-      const roots = t.roots.slice().sort((a, b) => a - b);
-      const got = [...new Set(cx.sols.map(x => Math.round(x * 1e6) / 1e6))].sort((a, b) => a - b);
-      const sameRoots = roots.length === got.length && roots.every((r, i) => Math.abs(r - got[i]) < 1e-6);
-      const probe = cx.sols.every(x => Math.abs(MT.pval(poly, x)) < 1e-6 * (1 + Math.abs(x)) ** 6);
-      if (!sameRoots || !probe) { bad++; if (bad < 15) console.log('FALSCH', t.verf, t.d, t.tex, 'erwartet', roots, 'gefunden', got, '\n' + dump(cx)); }
-    }
-    for (const g of sh.grund) if (g.items.length < 4) { console.log('Grundlagen zu kurz', g.type, d); bad++; }
-  }
+/* Themenverzeichnis: Kennungen eindeutig, fertige Themen haben Seite, Generator und Test */
+const ids = new Set(), slugs = new Set();
+for (const k of THEMEN.klassen) for (const t of k.themen) {
+  if (!Number.isInteger(t.id) || t.id < 1 || t.id > 99) fail(`Kennung ${t.id} bei „${t.titel}“ muss 1 bis 99 sein`);
+  if (ids.has(t.id)) fail(`Kennung ${t.id} doppelt`); ids.add(t.id);
+  const key = k.k + '/' + t.slug; if (slugs.has(key)) fail(`Adresse ${key} doppelt`); slugs.add(key);
+  if (t.fertig) for (const f of [`src/themen/${t.slug}/app.html`, `src/themen/${t.slug}/gen.js`, `test/themen/${t.slug}.js`])
+    if (!fs.existsSync(path.join(__dirname, '..', f))) fail(`„${t.titel}“ ist fertig, aber ${f} fehlt`);
 }
-console.log(`${count} Aufgaben geprüft, ${bad} Fehler`);
+
+/* Blattnummer mit Themen-Kennung */
+const nr = [['1-482193', 1, '482193'], ['#1-482193', 1, '482193'], ['1482193', 1, '482193'], ['12-000042', 12, '000042'],
+  ['12000042', 12, '000042'], ['482193', null, '482193'], [' 1 – 482193 ', 1, '482193']];
+for (const [s, id, code] of nr) { const p = MTC.parseNr(s); count++; if (!p || p.id !== id || p.code !== code) fail(`Blattnummer „${s}“ gelesen als ${JSON.stringify(p)}`); }
+for (const s of ['', '12345', '123-45', 'abc', '123456789']) { count++; if (MTC.parseNr(s)) fail(`„${s}“ dürfte keine Blattnummer sein`); }
+if (MTC.fmtNr(1, '000123') !== '1-000123') fail('fmtNr');
+if (MTC.themaUrl('../../', MTC.thema(1), '1-000123') !== '../../10/gleichungen/?nr=1-000123') fail('themaUrl');
+
+/* Jedes fertige Thema mit seinem eigenen Test */
+for (const k of THEMEN.klassen) for (const t of k.themen) {
+  if (!t.fertig) continue;
+  const r = require(`./themen/${t.slug}.js`)();
+  console.log(`${r.name}: ${r.count} Aufgaben geprüft, ${r.bad} Fehler`);
+  count += r.count; bad += r.bad;
+}
+
+console.log(`Gesamt: ${count} Prüfungen, ${bad} Fehler`);
 process.exit(bad ? 1 : 0);

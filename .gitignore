@@ -6,3 +6,6 @@ latex/*.aux
 latex/*.log
 latex/*.out
 latex/*.synctex.gz
+
+# Pauls Arbeitsblätter (Vorlagen für Generatoren) – nicht veröffentlichen, Repository ist öffentlich
+material/

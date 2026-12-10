@@ -13,6 +13,10 @@ http.createServer((req, res) => {
   if (p.endsWith('/')) p += 'index.html';
   const file = path.normalize(path.join(base, p));
   if (!file.startsWith(base)) { res.writeHead(403); return res.end(); }
+  // Ordner ohne Schrägstrich (z. B. /10/gleichungen) weiterleiten, wie GitHub Pages es macht
+  if (!p.endsWith('/') && fs.existsSync(file) && fs.statSync(file).isDirectory()) {
+    res.writeHead(301, { Location: p + '/' + (req.url.includes('?') ? req.url.slice(req.url.indexOf('?')) : '') }); return res.end();
+  }
   fs.readFile(file, (err, data) => {
     if (err) { res.writeHead(404); return res.end('Nicht gefunden'); }
     res.writeHead(200, { 'Content-Type': types[path.extname(file)] || 'application/octet-stream' });

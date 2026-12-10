@@ -1,6 +1,8 @@
 # mathe-to
 
-Übungsblätter für Mathematik Klasse 10 – zum Thema **Gleichungen lösen**, mit Lösungsblatt, 6-stelliger Blattnummer und Hilfe zu jeder Aufgabe.
+Übungsblätter für Mathematik – mit Lösungsblatt, PDF, Blattnummer (z. B. `#1-482193`) und Hilfe zu jeder Aufgabe. Startseite mit Klassenauswahl und Themenkacheln; fertig ist bisher **Gleichungen lösen** (Klasse 10), weitere Themen folgen.
+
+Online: https://paul-tonak-ctrl.github.io/mathe-to/
 
 ## Vorschau auf dem eigenen Rechner
 

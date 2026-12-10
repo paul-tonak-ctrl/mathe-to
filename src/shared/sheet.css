@@ -1,0 +1,40 @@
+.pg{width:210mm;height:297mm;background:#fff;color:#111;position:relative;overflow:hidden;font-family:KaTeX_Main,"Latin Modern Roman","Times New Roman",serif;font-size:11pt;line-height:1.3;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.pg .hd{position:absolute;left:20mm;right:20mm;top:11mm;display:grid;grid-template-columns:1fr auto 1fr;border-bottom:.6pt solid #111;padding-bottom:1.2mm;font-size:10.5pt}
+.pg .hd span:nth-child(2){text-align:center}.pg .hd span:last-child{text-align:right}
+.pg .ct{position:absolute;left:20mm;right:20mm;top:20mm;height:262mm}
+.pg h1{font-size:20pt;margin:0 0 1mm;font-weight:700;line-height:1.1}
+.pg .info{font-size:9.5pt;margin-bottom:3mm}.pg .info span{margin-right:8mm}
+.pg .box{border:.8pt solid #2d69af;border-radius:1mm;background:#f4f7fc;margin-bottom:3mm}
+.pg .box b.t{display:block;background:#2d69af;color:#fff;padding:.6mm 2.5mm;font-size:10.5pt}
+.pg .box div{padding:1.5mm 2.5mm;font-size:10.5pt}
+.pg .auf{margin:2mm 0 2mm}.pg .auf b{margin-right:3mm}
+.pg .rw{display:flex;justify-content:space-between;margin-bottom:5mm}
+.pg .tk{width:80mm}
+.pg .tq{height:7mm;display:flex;align-items:center}
+.pg .vf{height:9mm;display:flex;align-items:center;gap:2mm}
+.pg .vf i{font-style:normal;display:inline-block;width:56mm;border-bottom:.5pt solid #111;height:5mm;color:#14328c;font-weight:700}
+.pg .fd{position:relative;border:.6pt solid #9a9a9a;background:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 270 270'><path d='M0 0V270M0 0H270M5 0V270M0 5H270M10 0V270M0 10H270M15 0V270M0 15H270M20 0V270M0 20H270M25 0V270M0 25H270M30 0V270M0 30H270M35 0V270M0 35H270M40 0V270M0 40H270M45 0V270M0 45H270M50 0V270M0 50H270M55 0V270M0 55H270M60 0V270M0 60H270M65 0V270M0 65H270M70 0V270M0 70H270M75 0V270M0 75H270M80 0V270M0 80H270M85 0V270M0 85H270M90 0V270M0 90H270M95 0V270M0 95H270M100 0V270M0 100H270M105 0V270M0 105H270M110 0V270M0 110H270M115 0V270M0 115H270M120 0V270M0 120H270M125 0V270M0 125H270M130 0V270M0 130H270M135 0V270M0 135H270M140 0V270M0 140H270M145 0V270M0 145H270M150 0V270M0 150H270M155 0V270M0 155H270M160 0V270M0 160H270M165 0V270M0 165H270M170 0V270M0 170H270M175 0V270M0 175H270M180 0V270M0 180H270M185 0V270M0 185H270M190 0V270M0 190H270M195 0V270M0 195H270M200 0V270M0 200H270M205 0V270M0 205H270M210 0V270M0 210H270M215 0V270M0 215H270M220 0V270M0 220H270M225 0V270M0 225H270M230 0V270M0 230H270M235 0V270M0 235H270M240 0V270M0 240H270M245 0V270M0 245H270M250 0V270M0 250H270M255 0V270M0 255H270M260 0V270M0 260H270M265 0V270M0 265H270M270 0V270M0 270H270' stroke='%23d9d9d9' stroke-width='.25' fill='none'/></svg>") 0 0/270mm 270mm no-repeat border-box}
+/* Karo als EIN Vektorbild (270 mm, Linien alle 5 mm ab der Außenkante), nicht gekachelt: keine Rundung der Kachelgröße, auf jedem Bildschirm und im PDF nur ganze Kästchen (Feldmaße sind Vielfache von 5 mm) */
+.pg .ls{position:absolute;left:3mm;top:2.2mm;right:2mm;color:#0f2a78;font-size:10.5pt;display:none;text-shadow:0 0 .5mm #fff,0 0 .5mm #fff,0 0 .9mm #fff,0 0 .9mm #fff}
+.show-lsg .pg .ls{display:block}
+.pg .ls>div{display:table;background:rgba(255,255,255,.85);padding:0 .8mm;margin:0 0 .8mm -.8mm;border-radius:.6mm}
+.pg .ls .katex{font-size:1.05em}
+.pg .gf .ls{font-size:9.5pt}
+.pg .gr{margin-top:3mm}
+.pg .gr h2{font-size:13pt;color:#2d69af;margin:0;padding-bottom:1mm;border-bottom:.8pt solid #2d69af}
+.pg .g4{display:flex;justify-content:space-between;margin-bottom:3mm}
+.pg .g4>div{width:40mm}
+.pg .g4 .tq{height:10mm}
+.pg table{border-collapse:collapse;margin:2mm auto 3mm}
+.pg td,.pg th{border:.6pt solid #111;height:9.6mm;padding:0 1.2mm;font-size:10.5pt}
+.pg th{font-size:8pt;line-height:1.15;text-align:center;font-weight:700}
+.pg td.nr{width:8mm;text-align:center;font-weight:700}.pg td.eq{width:52mm;line-height:1.1;white-space:nowrap;font-size:10pt}
+.pg td.ck{width:15mm;text-align:center}
+.pg .sq{display:inline-block;width:4.4mm;height:4.4mm;border:.7pt solid #222;position:relative;vertical-align:middle}
+.show-lsg .pg .sq.x::before,.show-lsg .pg .sq.x::after{content:"";position:absolute;left:-.3mm;right:-.3mm;top:50%;height:.45mm;background:#14328c;transform:rotate(45deg)}
+.show-lsg .pg .sq.x::after{transform:rotate(-45deg)}
+.pg .sq.bsp::before,.pg .sq.bsp::after{content:"";position:absolute;left:-.3mm;right:-.3mm;top:50%;height:.45mm;background:#111;transform:rotate(45deg)}.pg .sq.bsp::after{transform:rotate(-45deg)}
+.pg .hn{display:block;font-size:8pt;color:#14328c;visibility:hidden}.show-lsg .pg .hn{visibility:visible}.pg .hn.bsp{visibility:visible;color:#333;font-style:italic}
+.pg .it{display:flow-root}
+.pg .ft{position:absolute;left:20mm;right:20mm;bottom:7mm;font-size:8pt;color:#777;text-align:center}
+@media print{@page{size:A4;margin:0}body{margin:0;background:#fff}.pg{page-break-after:always;break-after:page}}

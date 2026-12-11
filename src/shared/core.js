@@ -42,8 +42,7 @@ function parseNr(s) {
 }
 /* Thema zu einer Kennung aus dem Themenverzeichnis */
 function thema(id) {
-  for (const k of MT_THEMEN.klassen) for (const t of k.themen) if (t.id === id) return Object.assign({ klasse: k.k }, t);
-  return null;
+  return MT_THEMEN.alle().find(t => t.id === id) || null;
 }
 function themaUrl(base, t, nr) { return base + t.klasse + '/' + t.slug + '/' + (nr ? '?nr=' + encodeURIComponent(nr) : ''); }
 

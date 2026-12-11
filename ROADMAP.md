@@ -8,9 +8,9 @@ Zeichen: `[ ]` offen · `[~]` begonnen · `[x]` erledigt · **(P)** = Paul muss 
 - [x] Gleichungen lösen (Klasse 10, Kennung 1)
 - [ ] **Trigonometrische Funktionen** (Kennung 5): **(P)** Material in `material/trig-funktionen/` legen → Steckbrief → Generatoren
 - [ ] **Trigonometrie** (Kennung 4): Material teilweise vorhanden **(P)**; braucht Dreiecksskizzen
-- [ ] **Grundlagen** (Kennung 2): ganze Blätter aus den Generatoren des Grundlagen-Trainings; Inhalte nach der Umfrage unter den Oberstufen-Lehrkräften ausrichten (siehe 6.)
+- [ ] **Terme und Rechenregeln** (Kennung 2, Bereich Grundlagen): ganze Blätter aus den Generatoren des Grundlagen-Trainings
 - [ ] **Exponentialfunktionen** (Kennung 6): **(P)** Material
-- [ ] **Lineare und quadratische Funktionen** (Kennung 3): kein Material, Claude macht einen Vorschlag im mathe-to-Stil **(P)** prüfen
+- [ ] **Lineare und quadratische Funktionen** (Kennung 3, Bereich Grundlagen): kein Material, Claude macht einen Vorschlag im mathe-to-Stil **(P)** prüfen
 - [ ] Grenzwerte und ganzrationale Funktionen: **(P)** als Kachel aufnehmen?
 - [ ] Gleichungen: **indirektes Verfahren** als Generator: Grad 3 (Experte auch Grad 4), Horner-Schema oder Polynomdivision wählbar; in Basis und Standard ist die erste Nullstelle gegeben, in Experte aus den Teilern des Absolutglieds raten. Darstellung wie `latex/mathe-to_Extra-Blatt_Indirekte_Verfahren.tex`
 - [ ] Gleichungen: **(P)** Lösungen wie 3/2 als Bruch oder als 1,5?
@@ -21,6 +21,8 @@ Zeichen: `[ ]` offen · `[~]` begonnen · `[x]` erledigt · **(P)** = Paul muss 
 - [x] Hell/Dunkel-Schalter
 - [x] Handy: ganze Karos, saubere Brüche
 - [x] Startseite mit Klassenauswahl und Themenkacheln
+- [x] Startseite gegliedert in Bereiche; Klassen 11 und 12 mit Analysis, Analytische Geometrie, Stochastik als Platzhalter
+- [ ] **(P)** Gliederung und Platzhalter-Themen für 11/12 prüfen (welche Themen in welcher Klasse, Lehrplan der Schule)
 - [ ] Kleines **Logo/Favicon** (Tab-Symbol fehlt bisher), auch für den Startbildschirm des Handys
 - [x] Gemeinsamer **Koordinatensystem-Baustein** `src/shared/koord.js` (`MTK.draw`): SVG auf dem 5-mm-Karo, ganze Kästchen, π-Achse mit Brüchen, Gradmaß, Polstellen, Asymptoten, Punkte, Lösungsfarbe; Vorschau lokal unter `/vorschau/koord.html`. Feinschliff (Achsenlängen, Beschriftung) nach Pauls Trig-Material
 - [ ] Gemeinsamer **Skizzen-Baustein** für Dreiecke (Trigonometrie)
@@ -36,7 +38,7 @@ Zeichen: `[ ]` offen · `[~]` begonnen · `[x]` erledigt · **(P)** = Paul muss 
 - [ ] **(P)** Bescheid geben, sobald Schüler ein Thema nutzen → `eingefroren: true`
 - [ ] Lader für alte Generator-Versionen (`gen-v<N>.js` nachladen), sobald die erste Version 2 nötig wird
 - [ ] **Offline-Fähigkeit** (Seite lädt nach dem ersten Besuch auch ohne Internet, z. B. bei schlechtem WLAN in der Schule)
-- [ ] Weitere Klassen (Klassenauswahl auf der Startseite ist vorbereitet, Eintrag in `src/themen.js`)
+- [ ] Weitere Klassen (z. B. 5–9; Eintrag mit Bereichen in `src/themen.js`)
 - [ ] Eigene Domain **(P)** (mathe-to oder mathe-tonak)
 - [ ] QR-Codes je Thema bzw. je Blatt für ausgedruckte Arbeitsblätter
 - [ ] Größe der Seiten regelmäßig messen (Startseite 14 KB, Gleichungen 72 KB + KaTeX)
@@ -56,7 +58,7 @@ Zeichen: `[ ]` offen · `[~]` begonnen · `[x]` erledigt · **(P)** = Paul muss 
 ## 6. Grundlagen für die Oberstufe (Idee, Umfrage)
 
 - [ ] **(P)** Kurze Umfrage unter den Oberstufen-Lehrkräften: Welche Grundlagen fehlen am häufigsten?
-- [ ] Auswertung → Inhalte und Reihenfolge des Themas „Grundlagen“ (ggf. eigener Bereich „Fit für die Oberstufe“)
+- [ ] Auswertung → Inhalte des Bereichs „Fit für die Oberstufe“ (Kachel „Oberstufen-Check“ ist angelegt)
 - [ ] Jede Grundlage als eigener Aufgabentyp mit Schwierigkeitsstufen, Hilfe und Lösungsweg
 
 ## 7. Recht, Datenschutz, Barrierefreiheit

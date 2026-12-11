@@ -14,7 +14,7 @@ Statische Web-App für Paul Tonaks Online-Mathematikunterricht Klasse 10 (ab 202
 
 | Pfad | Inhalt |
 | --- | --- |
-| `src/themen.js` | **Themenverzeichnis**: Klassen, Themen, Adresse (`slug`), Themen-Kennung (`id`), `fertig` |
+| `src/themen.js` | **Themenverzeichnis**: Klasse → Bereiche → Themen, Adresse (`slug`), Themen-Kennung (`id`), `fertig`, `version`, `eingefroren` |
 | `src/start/index.html` | Startseite: Klassenauswahl, Themenkacheln, Blatt öffnen (ohne KaTeX) |
 | `src/themen/<slug>/app.html` | Themenseite: Einstellungen, Blattaufbau, Seitenaufteilung, Hilfe |
 | `src/themen/<slug>/gen.js` | Aufgabengeneratoren, Lösungswege, Blattnummer des Themas (läuft im Browser und in Node) |
@@ -31,13 +31,15 @@ Statische Web-App für Paul Tonaks Online-Mathematikunterricht Klasse 10 (ab 202
 | `latex/` | Pauls LaTeX-Vorlagen (Merkblatt, Extra-Blatt, Übungsblätter) im mathe-to-Design |
 | `material/` | Pauls Arbeitsblätter je Thema als Vorlage für neue Generatoren – **nicht im Git** (`.gitignore`, Repository ist öffentlich) |
 
-Adressen: Startseite `…/mathe-to/`, Themen `…/mathe-to/10/gleichungen/`. Die Klasse steht in der Adresse, damit Links und QR-Codes gültig bleiben, wenn weitere Klassen dazukommen.
+Adressen: Startseite `…/mathe-to/`, Themen `…/mathe-to/10/gleichungen/`. Die Klasse steht in der Adresse, damit Links und QR-Codes gültig bleiben, wenn weitere Klassen dazukommen. Der Bereich steht **nicht** in der Adresse, Themen können also den Bereich wechseln.
+
+Gliederung der Startseite (Entwurf, Paul prüft): Klasse 10 mit den Bereichen „Themen der Klasse 10“, „Grundlagen“ (Wiederholung Kl. 7–9: Terme und Rechenregeln, lineare und quadratische Funktionen) und „Fit für die Oberstufe“; Klasse 11 und 12 mit Analysis, Analytische Geometrie, Stochastik (bisher nur Platzhalter).
 
 `docs/**/index.html` wird **nie direkt bearbeitet**, immer `src/` ändern und `node build.js` ausführen.
 
 ### Neues Thema anlegen
 
-1. In `src/themen.js` steht das Thema schon (sonst eintragen, neue `id` nie wiederverwenden).
+1. In `src/themen.js` steht das Thema schon (sonst im passenden Bereich eintragen). Platzhalter haben noch keine `id`: beim Start der Arbeit die nächste freie Kennung vergeben, nie eine wiederverwenden.
 2. `src/themen/<slug>/gen.js` (Generatoren, `encode`/`decode` 6-stellig) und `app.html` nach dem Muster von `gleichungen/` anlegen; gemeinsame Teile nur über `/*@include shared/…*/` und `MTC`/`MTS` nutzen.
 3. `test/themen/<slug>.js` schreiben (jede Lösung prüfen, Blattnummer hin und zurück), Rückgabe `{ name, count, bad }`.
 4. `fertig: true, version: 1, eingefroren: false` setzen – erst dann wird die Seite gebaut und die Kachel klickbar.

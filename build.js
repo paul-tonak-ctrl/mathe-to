@@ -26,10 +26,10 @@ function page(template, out, base, gen) {
 }
 
 page(path.join(src, 'start', 'index.html'), path.join(docs, 'index.html'), '');
-for (const k of THEMEN.klassen) for (const t of k.themen) {
+for (const t of THEMEN.alle()) {
   if (!t.fertig) continue;
   const dir = path.join(src, 'themen', t.slug);
-  page(path.join(dir, 'app.html'), path.join(docs, String(k.k), t.slug, 'index.html'), '../../', path.join(dir, 'gen.js'));
+  page(path.join(dir, 'app.html'), path.join(docs, String(t.klasse), t.slug, 'index.html'), '../../', path.join(dir, 'gen.js'));
 }
 
 /* Vorschauseiten für gemeinsame Bausteine (docs/vorschau/ steht in .gitignore und wird nicht veröffentlicht) */

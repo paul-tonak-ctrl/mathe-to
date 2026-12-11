@@ -13,6 +13,9 @@
 .home h1{font-size:clamp(26px,4vw,34px);line-height:1.15;margin:10px 0 6px;letter-spacing:-.01em}
 .home .lead{color:var(--mut);max-width:62ch;margin:0 0 22px}
 .home h2.lbl{font-size:13px;font-weight:600;color:var(--mut);margin:22px 0 8px}
+.ber{margin-top:26px}
+.ber h2{font-size:21px;margin:0;line-height:1.25}
+.ber>p{color:var(--mut);font-size:15px;margin:2px 0 10px}
 .home .hint{font-size:14px;color:var(--mut);margin:6px 0 0}
 .tiles{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
 .tile{display:flex;flex-direction:column;gap:6px;height:100%;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px;color:inherit;text-decoration:none}
@@ -41,10 +44,8 @@ a.tile .st{background:var(--ak);color:#fff}
 
   <h2 class="lbl" id="kLbl">Klasse</h2>
   <div class="seg" id="sK" role="group" aria-labelledby="kLbl"></div>
-  <p class="hint">Weitere Klassen folgen.</p>
 
-  <h2 class="lbl">Themen</h2>
-  <ul class="tiles" id="tiles"></ul>
+  <div id="bereiche"></div>
 
   <section class="openbox" aria-labelledby="oT">
     <h2 id="oT">Blatt öffnen</h2>
@@ -70,9 +71,10 @@ try{const k=+localStorage.getItem('mathe-to-klasse');const i=KL.findIndex(x=>x.k
 function render(){
   seg('sK',KL.map(k=>k.titel),()=>ki,i=>{ki=i;try{localStorage.setItem('mathe-to-klasse',KL[i].k)}catch(e){}render()});
   const kl=KL[ki];
-  $('tiles').innerHTML=kl.themen.map(t=>t.fertig
+  const tile=t=>t.fertig
     ?`<li><a class="tile" href="${MTC.themaUrl(BASE,Object.assign({klasse:kl.k},t))}"><span class="tt">${esc(t.titel)}</span><span class="tx">${esc(t.text)}</span><span class="st">Übungsblätter</span></a></li>`
-    :`<li><div class="tile off"><span class="tt">${esc(t.titel)}</span><span class="tx">${esc(t.text)}</span><span class="st">in Arbeit</span></div></li>`).join('');
+    :`<li><div class="tile off"><span class="tt">${esc(t.titel)}</span><span class="tx">${esc(t.text)}</span><span class="st">in Arbeit</span></div></li>`;
+  $('bereiche').innerHTML=kl.bereiche.map((b,i)=>`<section class="ber" aria-labelledby="b${i}"><h2 id="b${i}">${esc(b.titel)}</h2><p>${esc(b.text)}</p><ul class="tiles">${b.themen.map(tile).join('')}</ul></section>`).join('');
 }
 
 $('fOpen').onsubmit=e=>{e.preventDefault();

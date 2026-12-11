@@ -13,10 +13,14 @@ const fail = msg => { console.log('FEHLER', msg); bad++; };
 
 /* Themenverzeichnis: Kennungen eindeutig, fertige Themen haben Seite, Generator und Test */
 const ids = new Set(), slugs = new Set();
-for (const k of THEMEN.klassen) for (const t of k.themen) {
-  if (!Number.isInteger(t.id) || t.id < 1 || t.id > 99) fail(`Kennung ${t.id} bei „${t.titel}“ muss 1 bis 99 sein`);
-  if (ids.has(t.id)) fail(`Kennung ${t.id} doppelt`); ids.add(t.id);
-  const key = k.k + '/' + t.slug; if (slugs.has(key)) fail(`Adresse ${key} doppelt`); slugs.add(key);
+for (const t of THEMEN.alle()) {
+  if (t.fertig && t.id === undefined) fail(`„${t.titel}“ ist fertig und braucht eine Kennung (id)`);
+  if (t.id !== undefined) {
+    if (!Number.isInteger(t.id) || t.id < 1 || t.id > 99) fail(`Kennung ${t.id} bei „${t.titel}“ muss 1 bis 99 sein`);
+    if (ids.has(t.id)) fail(`Kennung ${t.id} doppelt`); ids.add(t.id);
+  }
+  if (!/^[a-z0-9-]+$/.test(t.slug || '')) fail(`Adresse „${t.slug}“ bei „${t.titel}“: nur a–z, 0–9, -`);
+  const key = t.klasse + '/' + t.slug; if (slugs.has(key)) fail(`Adresse ${key} doppelt`); slugs.add(key);
   if (t.fertig) for (const f of [`src/themen/${t.slug}/app.html`, `src/themen/${t.slug}/gen.js`, `test/themen/${t.slug}.js`])
     if (!fs.existsSync(path.join(__dirname, '..', f))) fail(`„${t.titel}“ ist fertig, aber ${f} fehlt`);
   if (t.fertig && (!Number.isInteger(t.version) || t.version < 1 || t.version > 26 || typeof t.eingefroren !== 'boolean'))
@@ -41,7 +45,7 @@ for (const f of fs.readdirSync(path.join(__dirname, 'shared'))) {
 }
 
 /* Jedes fertige Thema mit seinem eigenen Test */
-for (const k of THEMEN.klassen) for (const t of k.themen) {
+for (const t of THEMEN.alle()) {
   if (!t.fertig) continue;
   const r = require(`./themen/${t.slug}.js`)();
   console.log(`${r.name}: ${r.count} Aufgaben geprüft, ${r.bad} Fehler`);
@@ -51,7 +55,7 @@ for (const k of THEMEN.klassen) for (const t of k.themen) {
 /* Schnappschuss: Blätter hinter alten Nummern dürfen sich nicht ändern, sobald ein Thema eingefroren ist.
    Stichprobe: jede 997. Nummer, Fingerabdruck des ganzen Blatts (Aufgaben, Lösungen, Grundlagen). */
 const snapDir = path.join(__dirname, 'snapshots');
-for (const k of THEMEN.klassen) for (const t of k.themen) {
+for (const t of THEMEN.alle()) {
   if (!t.fertig) continue;
   const MT = require(`../src/themen/${t.slug}/gen.js`);
   const print = code => crypto.createHash('sha1').update(JSON.stringify(MT.makeSheet(MT.decode(code)))).digest('hex').slice(0, 12);

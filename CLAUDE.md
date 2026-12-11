@@ -100,16 +100,6 @@ code = cfg * 2314 + seed                          // seed 0 … 2313, sechsstell
 
 ## Offene Aufgaben
 
-1. **Indirektes Verfahren** als Generator: Grad 3 (Experte auch Grad 4), Horner-Schema oder Polynomdivision wählbar, in Basis und Standard ist die erste Nullstelle gegeben, in Experte wird aus den Teilern des Absolutglieds geraten. Darstellung wie im Extra-Blatt (`latex/mathe-to_Extra-Blatt_Indirekte_Verfahren.tex`).
-2. Lösungen wie 3/2 aktuell als Dezimalzahl (1,5) – mit Paul klären, ob Bruch gewünscht ist.
-3. GitHub Pages läuft (https://paul-tonak-ctrl.github.io/mathe-to/). Später eigene Domain (mathe-to oder mathe-tonak, noch offen). QR-Code zur Seite für das erste Arbeitsblatt (Links mit `?nr=…` öffnen ein bestimmtes Blatt).
-4. Bekannte Kleinigkeiten: In 3 von über 600 geprüften Blättern (Experte, pq-Formel mit Taschenrechner) ragt eine Zeile bis 3 mm über das Feld; bei sehr langen Blättern bleibt auf der letzten Seite unter dem Grundlagen-Training etwas Platz.
-5. Weitere Themen (Kacheln „in Arbeit“ stehen schon auf der Startseite). Vorgehen je Thema: Paul legt seine Arbeitsblätter in `material/<slug>/` → Claude schreibt einen Steckbrief (Aufgabentypen, Stufen, Notation, Layout) → Paul korrigiert → Generatoren, Test, Seite. Geplante Reihenfolge:
-   1. Trigonometrische Funktionen (Material fertig; zeichnen, ablesen, Rekonstruktion mit Anwendungsbeispielen)
-   2. Trigonometrie (rechtwinklige und allgemeine Dreiecke, Sinus-/Kosinussatz, mit Skizzen; Material teilweise)
-   3. Grundlagen als eigenes Thema (ganze Blätter; Generatoren aus dem Grundlagen-Training wiederverwenden)
-   4. Exponentialfunktionen
-   5. Lineare und quadratische Funktionen (Wiederholung; kein Material vorhanden, Claude schlägt im mathe-to-Stil vor)
-   Noch nicht als Kachel: Grenzwerte und ganzrationale Funktionen.
-6. Später: weitere Klassen (Klassenauswahl auf der Startseite ist vorbereitet, Eintrag in `src/themen.js`).
-7. Optional: `.tex`-Export eines erzeugten Blatts für Paul.
+Die vollständige, nach Bereichen sortierte Liste steht in **`ROADMAP.md`** (Themen, Design, Technik, Funktionen für Schüler und Lehrkräfte, Umfrage Oberstufe, Datenschutz). Erledigtes dort abhaken, Neues dort eintragen.
+
+Vorgehen je neuem Thema: Paul legt seine Arbeitsblätter in `material/<slug>/` → Claude schreibt einen Steckbrief (Aufgabentypen, Stufen, Notation, Layout) → Paul korrigiert → Generatoren, Test, Seite.

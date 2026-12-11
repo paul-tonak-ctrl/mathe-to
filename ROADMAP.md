@@ -32,7 +32,9 @@ Zeichen: `[ ]` offen · `[~]` begonnen · `[x]` erledigt · **(P)** = Paul muss 
 
 - [x] Mehrseitiger Aufbau mit gemeinsamen Teilen, Blattnummer mit Themen-Kennung (`#1-482193`)
 - [ ] **PDF schneller machen**: 4 Seiten dauerten im Test ca. 19 s (Bildauflösung prüfen, Seiten parallel vorbereiten)
-- [ ] **Versionierung der Blattnummer**, bevor Schüler die Seite nutzen (alte Nummern müssen dasselbe Blatt liefern)
+- [x] **Versionierung der Blattnummer**: Buchstabe hinter der Kennung ab Version 2 (`#1b-482193`), `version`/`eingefroren` in `src/themen.js`, Schnappschuss-Test in `test/snapshots/` (CLAUDE.md, Versionen)
+- [ ] **(P)** Bescheid geben, sobald Schüler ein Thema nutzen → `eingefroren: true`
+- [ ] Lader für alte Generator-Versionen (`gen-v<N>.js` nachladen), sobald die erste Version 2 nötig wird
 - [ ] **Offline-Fähigkeit** (Seite lädt nach dem ersten Besuch auch ohne Internet, z. B. bei schlechtem WLAN in der Schule)
 - [ ] Weitere Klassen (Klassenauswahl auf der Startseite ist vorbereitet, Eintrag in `src/themen.js`)
 - [ ] Eigene Domain **(P)** (mathe-to oder mathe-tonak)

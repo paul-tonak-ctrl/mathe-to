@@ -24,16 +24,20 @@ function themeCtl() {
 }
 if (darkMQ) darkMQ.addEventListener('change', themeCtl);
 
-/* Blattnummer mit Themen-Kennung: "1-482193" = Thema 1, Blatt 482193.
-   Erlaubt beim Eintippen auch "1482193", "#1-482193" oder nur "482193" (dann ohne Thema). */
-function fmtNr(themaId, code) { return themaId + '-' + code; }
+/* Blattnummer mit Themen-Kennung: "1-482193" = Thema 1, Blatt 482193 (Generator-Version 1).
+   Ab Version 2 steht ein Buchstabe hinter der Kennung: "1b-482193" = Version 2, "1c-…" = Version 3.
+   Version 1 hat keinen Buchstaben, damit schon gedruckte Nummern gültig bleiben.
+   Erlaubt beim Eintippen auch "1482193", "1b482193", "#1-482193" oder nur "482193" (dann ohne Thema). */
+const verChar = v => v > 1 ? String.fromCharCode(96 + v) : '';
+function fmtNr(themaId, code, ver) { return themaId + verChar(ver || 1) + '-' + code; }
 function parseNr(s) {
   s = String(s || '').trim().replace(/^#/, '');
-  let m = /^(\d{1,2})\s*[-–]\s*(\d{6})$/.exec(s);
-  if (m) return { id: +m[1], code: m[2] };
+  let m = /^(\d{1,2})\s*([a-z])?\s*[-–]?\s*(\d{6})$/i.exec(s);
+  if (m && (m[2] || /[-–]/.test(s))) return { id: +m[1], ver: m[2] ? Math.max(1, m[2].toLowerCase().charCodeAt(0) - 96) : 1, code: m[3] };
+  if (/[a-z]/i.test(s)) return null;
   const d = s.replace(/\D/g, '');
-  if (d.length === 6) return { id: null, code: d };
-  if (d.length === 7 || d.length === 8) return { id: +d.slice(0, d.length - 6), code: d.slice(-6) };
+  if (d.length === 6) return { id: null, ver: 1, code: d };
+  if (d.length === 7 || d.length === 8) return { id: +d.slice(0, d.length - 6), ver: 1, code: d.slice(-6) };
   return null;
 }
 /* Thema zu einer Kennung aus dem Themenverzeichnis */

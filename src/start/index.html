@@ -82,7 +82,7 @@ $('fOpen').onsubmit=e=>{e.preventDefault();
   const t=MTC.thema(p.id);
   if(!t){$('mOpen').textContent='Diese Blattnummer gibt es nicht.';return}
   if(!t.fertig){$('mOpen').textContent=`Das Thema „${t.titel}“ ist noch in Arbeit.`;return}
-  location.href=MTC.themaUrl(BASE,t,MTC.fmtNr(p.id,p.code));
+  location.href=MTC.themaUrl(BASE,t,MTC.fmtNr(p.id,p.code,p.ver));
 };
 
 MTC.themeCtl();render();

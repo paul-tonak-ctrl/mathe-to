@@ -156,13 +156,15 @@ button,input{font:inherit;color:inherit}
 <script>
 /* mathe-to · Themenverzeichnis (Startseite, Blattnummern, Build)
    id: Themen-Kennung in der Blattnummer (vor dem Bindestrich), nie ändern oder neu vergeben.
-   fertig: false = Kachel „in Arbeit“, es wird noch keine Seite gebaut. */
+   fertig: false = Kachel „in Arbeit“, es wird noch keine Seite gebaut.
+   version: Generator-Version (ab 2 mit Buchstabe in der Blattnummer, #1b-482193); nur bei fertigen Themen.
+   eingefroren: true, sobald Schüler das Thema nutzen – dann meldet der Test jede Änderung an alten Blättern (siehe CLAUDE.md). */
 var MT_THEMEN = {
   klassen: [
     { k: 10, titel: 'Klasse 10', themen: [
       { id: 2, slug: 'grundlagen',      titel: 'Grundlagen',                          text: 'Bruchterme, Klammern, binomische Formeln, Potenzgesetze, Terme zusammenfassen', fertig: false },
       { id: 3, slug: 'funktionen',      titel: 'Lineare und quadratische Funktionen', text: 'Wiederholung: Steigung, Scheitelpunkt, Nullstellen, Funktionsgleichungen', fertig: false },
-      { id: 1, slug: 'gleichungen',     titel: 'Gleichungen lösen',                   text: 'Nullprodukt, Umstellen, Ausklammern, pq-Formel, Substitution', fertig: true },
+      { id: 1, slug: 'gleichungen',     titel: 'Gleichungen lösen',                   text: 'Nullprodukt, Umstellen, Ausklammern, pq-Formel, Substitution', fertig: true, version: 1, eingefroren: false },
       { id: 4, slug: 'trigonometrie',   titel: 'Trigonometrie',                       text: 'Rechtwinklige und allgemeine Dreiecke, Sinus- und Kosinussatz', fertig: false },
       { id: 5, slug: 'trig-funktionen', titel: 'Trigonometrische Funktionen',         text: 'Zeichnen, ablesen, Rekonstruktion, Anwendungen', fertig: false },
       { id: 6, slug: 'exponential',     titel: 'Exponentialfunktionen',               text: 'Wachstum und Zerfall, Gleichungen, Anwendungen', fertig: false }
@@ -196,16 +198,20 @@ function themeCtl() {
 }
 if (darkMQ) darkMQ.addEventListener('change', themeCtl);
 
-/* Blattnummer mit Themen-Kennung: "1-482193" = Thema 1, Blatt 482193.
-   Erlaubt beim Eintippen auch "1482193", "#1-482193" oder nur "482193" (dann ohne Thema). */
-function fmtNr(themaId, code) { return themaId + '-' + code; }
+/* Blattnummer mit Themen-Kennung: "1-482193" = Thema 1, Blatt 482193 (Generator-Version 1).
+   Ab Version 2 steht ein Buchstabe hinter der Kennung: "1b-482193" = Version 2, "1c-…" = Version 3.
+   Version 1 hat keinen Buchstaben, damit schon gedruckte Nummern gültig bleiben.
+   Erlaubt beim Eintippen auch "1482193", "1b482193", "#1-482193" oder nur "482193" (dann ohne Thema). */
+const verChar = v => v > 1 ? String.fromCharCode(96 + v) : '';
+function fmtNr(themaId, code, ver) { return themaId + verChar(ver || 1) + '-' + code; }
 function parseNr(s) {
   s = String(s || '').trim().replace(/^#/, '');
-  let m = /^(\d{1,2})\s*[-–]\s*(\d{6})$/.exec(s);
-  if (m) return { id: +m[1], code: m[2] };
+  let m = /^(\d{1,2})\s*([a-z])?\s*[-–]?\s*(\d{6})$/i.exec(s);
+  if (m && (m[2] || /[-–]/.test(s))) return { id: +m[1], ver: m[2] ? Math.max(1, m[2].toLowerCase().charCodeAt(0) - 96) : 1, code: m[3] };
+  if (/[a-z]/i.test(s)) return null;
   const d = s.replace(/\D/g, '');
-  if (d.length === 6) return { id: null, code: d };
-  if (d.length === 7 || d.length === 8) return { id: +d.slice(0, d.length - 6), code: d.slice(-6) };
+  if (d.length === 6) return { id: null, ver: 1, code: d };
+  if (d.length === 7 || d.length === 8) return { id: +d.slice(0, d.length - 6), ver: 1, code: d.slice(-6) };
   return null;
 }
 /* Thema zu einer Kennung aus dem Themenverzeichnis */
@@ -865,7 +871,8 @@ if (typeof module !== 'undefined') module.exports = MT;
 {
 const {$,esc,seg}=MTC;
 const THEMA=1, BASE='../../';                 // Themen-Kennung in der Blattnummer (src/themen.js)
-const NR=()=>MTC.fmtNr(THEMA,sheet.code);      // z. B. 1-482193
+const VER=MTC.thema(THEMA).version;            // Generator-Version (1 = ohne Buchstaben)
+const NR=()=>MTC.fmtNr(THEMA,sheet.code,VER);  // z. B. 1-482193
 const K=(t)=>{try{return katex.renderToString(t,{throwOnError:false})}catch(e){return esc(t)}};
 const KM=s=>s.split(/\$([^$]+)\$/).map((p,i)=>i%2?K(p):esc(p)).join('');
 const NAMES=MT.NAMES, VERF=MT.VERF;
@@ -1069,8 +1076,9 @@ function openNr(raw){
   const p=MTC.parseNr(raw);
   if(!p)return 'Bitte die Blattnummer eingeben, z. B. 1-482193.';
   if(p.id!==null&&p.id!==THEMA){const t=MTC.thema(p.id);
-    if(t&&t.fertig){location.href=MTC.themaUrl(BASE,t,MTC.fmtNr(p.id,p.code));return ''}
+    if(t&&t.fertig){location.href=MTC.themaUrl(BASE,t,MTC.fmtNr(p.id,p.code,p.ver));return ''}
     return t?`Das Thema „${t.titel}“ ist noch in Arbeit.`:'Diese Blattnummer gibt es nicht.'}
+  if(p.ver!==VER)return 'Diese Blattnummer gibt es nicht.';   // ältere Versionen: alten Generator nachladen (CLAUDE.md, Versionen)
   const s=MT.decode(p.code);if(!s)return 'Diese Blattnummer gibt es nicht.';
   st=s;controls();build();return 'Blatt #'+NR()+' geöffnet.';
 }

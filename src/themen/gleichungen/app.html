@@ -67,7 +67,8 @@
 {
 const {$,esc,seg}=MTC;
 const THEMA=1, BASE='%BASE%';                 // Themen-Kennung in der Blattnummer (src/themen.js)
-const NR=()=>MTC.fmtNr(THEMA,sheet.code);      // z. B. 1-482193
+const VER=MTC.thema(THEMA).version;            // Generator-Version (1 = ohne Buchstaben)
+const NR=()=>MTC.fmtNr(THEMA,sheet.code,VER);  // z. B. 1-482193
 const K=(t)=>{try{return katex.renderToString(t,{throwOnError:false})}catch(e){return esc(t)}};
 const KM=s=>s.split(/\$([^$]+)\$/).map((p,i)=>i%2?K(p):esc(p)).join('');
 const NAMES=MT.NAMES, VERF=MT.VERF;
@@ -271,8 +272,9 @@ function openNr(raw){
   const p=MTC.parseNr(raw);
   if(!p)return 'Bitte die Blattnummer eingeben, z. B. 1-482193.';
   if(p.id!==null&&p.id!==THEMA){const t=MTC.thema(p.id);
-    if(t&&t.fertig){location.href=MTC.themaUrl(BASE,t,MTC.fmtNr(p.id,p.code));return ''}
+    if(t&&t.fertig){location.href=MTC.themaUrl(BASE,t,MTC.fmtNr(p.id,p.code,p.ver));return ''}
     return t?`Das Thema „${t.titel}“ ist noch in Arbeit.`:'Diese Blattnummer gibt es nicht.'}
+  if(p.ver!==VER)return 'Diese Blattnummer gibt es nicht.';   // ältere Versionen: alten Generator nachladen (CLAUDE.md, Versionen)
   const s=MT.decode(p.code);if(!s)return 'Diese Blattnummer gibt es nicht.';
   st=s;controls();build();return 'Blatt #'+NR()+' geöffnet.';
 }

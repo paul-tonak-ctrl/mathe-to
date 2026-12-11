@@ -26,7 +26,7 @@ Statische Web-App für Paul Tonaks Online-Mathematikunterricht Klasse 10 (ab 202
 | `src/vorschau/` | Vorschauseiten der Bausteine, gebaut nach `docs/vorschau/` (nur lokal, in `.gitignore`) |
 | `build.js` | Baut `docs/index.html` und `docs/<klasse>/<slug>/index.html` für jedes fertige Thema; setzt `/*@include …*/`, `/*GEN*/`, `%BASE%`, `%PDF%` ein |
 | `docs/` | Fertige Website, dazu gemeinsam `katex/` (KaTeX 0.16.47 + Schriften) und `lib/` (html-to-image, pdf-lib) |
-| `test/test.js` | Prüft Themenverzeichnis, Blattnummern mit Kennung, die Bausteine (`test/shared/*.js`) und ruft `test/themen/<slug>.js` jedes fertigen Themas auf |
+| `test/test.js` | Prüft Themenverzeichnis, Blattnummern mit Kennung und Version, die Bausteine (`test/shared/*.js`), ruft `test/themen/<slug>.js` jedes fertigen Themas auf und vergleicht mit `test/snapshots/` |
 | `serve.js` | Lokale Vorschau ohne Zusatzpakete |
 | `latex/` | Pauls LaTeX-Vorlagen (Merkblatt, Extra-Blatt, Übungsblätter) im mathe-to-Design |
 | `material/` | Pauls Arbeitsblätter je Thema als Vorlage für neue Generatoren – **nicht im Git** (`.gitignore`, Repository ist öffentlich) |
@@ -40,7 +40,7 @@ Adressen: Startseite `…/mathe-to/`, Themen `…/mathe-to/10/gleichungen/`. Die
 1. In `src/themen.js` steht das Thema schon (sonst eintragen, neue `id` nie wiederverwenden).
 2. `src/themen/<slug>/gen.js` (Generatoren, `encode`/`decode` 6-stellig) und `app.html` nach dem Muster von `gleichungen/` anlegen; gemeinsame Teile nur über `/*@include shared/…*/` und `MTC`/`MTS` nutzen.
 3. `test/themen/<slug>.js` schreiben (jede Lösung prüfen, Blattnummer hin und zurück), Rückgabe `{ name, count, bad }`.
-4. `fertig: true` setzen – erst dann wird die Seite gebaut und die Kachel klickbar.
+4. `fertig: true, version: 1, eingefroren: false` setzen – erst dann wird die Seite gebaut und die Kachel klickbar.
 
 ## Befehle
 
@@ -68,7 +68,17 @@ cfg  = ((((v*3 + d)*2 + tr)*4 + c)*3 + fmt)      // 0 … 431
 code = cfg * 2314 + seed                          // seed 0 … 2313, sechsstellig mit führenden Nullen
 ```
 
-**Achtung:** Jede Änderung an einem Generator oder an der Kodierung verändert die Blätter hinter alten Nummern. Sobald Schüler die App nutzen, braucht es eine Versionierung (z. B. Generator-Version in der Nummer oder alte Generatoren behalten). Jedes Thema hat seine eigene 6-stellige Kodierung.
+Jedes Thema hat seine eigene 6-stellige Kodierung.
+
+### Versionen (alte Nummern liefern immer dasselbe Blatt)
+
+Jede Änderung an einem Generator oder an der Kodierung verändert die Blätter hinter alten Nummern. Deshalb hat jedes fertige Thema in `src/themen.js` eine **`version`** und **`eingefroren`**:
+
+- **Version in der Nummer:** Version 1 hat keinen Buchstaben (`#1-482193`), ab Version 2 steht ein Buchstabe hinter der Kennung: `#1b-482193` = Version 2, `#1c-…` = Version 3. Gedruckte Nummern bleiben so für immer gültig.
+- **`eingefroren: false`** (noch keine Schüler): Generatoren dürfen frei geändert werden. `node test/test.js` legt den Schnappschuss `test/snapshots/<slug>-v<version>.json` an bzw. aktualisiert ihn (Fingerabdruck jeder 997. Nummer).
+- **`eingefroren: true`** setzen, sobald Paul sagt, dass Schüler das Thema nutzen. Danach meldet der Test jede Änderung an Blättern der aktuellen Version als Fehler.
+- **Generator ändern, wenn eingefroren:** 1. `gen.js` unverändert als `gen-v<N>.js` aufbewahren (mit Schnappschuss), 2. `version` um 1 erhöhen, 3. die Themenseite lädt `gen-v<N>.js` erst nach, wenn jemand eine alte Nummer öffnet (Seite bleibt schnell; dieser Lader wird mit der ersten Version 2 gebaut), 4. Eingabefelder für die Blattnummer auf `inputmode="text"` umstellen (Buchstabe), 5. Test prüft weiter jede aufbewahrte Version gegen ihren Schnappschuss.
+- Nur das Aussehen oder der Lösungsweg ändern sich, die Aufgaben bleiben gleich? Dann ist keine neue Version nötig (der Fingerabdruck umfasst das erzeugte Blatt aus `makeSheet`, nicht die Darstellung).
 
 ## Didaktische Regeln (Gleichungen)
 

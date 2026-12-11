@@ -10,7 +10,9 @@ Zeichen: `[ ]` offen · `[~]` begonnen · `[x]` erledigt · **(P)** = Paul muss 
 - [ ] **Trigonometrie** (Kennung 4): Material teilweise vorhanden **(P)**; braucht Dreiecksskizzen
 - [ ] **Terme und Rechenregeln** (Kennung 2, Bereich Grundlagen): ganze Blätter aus den Generatoren des Grundlagen-Trainings
 - [ ] **Exponentialfunktionen** (Kennung 6): **(P)** Material
-- [ ] **Lineare und quadratische Funktionen** (Kennung 3, Bereich Grundlagen): Steckbrief als Vorschlag geschrieben (Claude-Dokument „mathe-to – Steckbrief Lineare und quadratische Funktionen“, 11.12.2026) **(P)** prüfen, offene Fragen dort beantworten → Generatoren
+- [x] **Lineare Funktionen** (Kennung 3, Bereich Grundlagen, Seite `/10/funktionen/`): Typen L1–L12 nach dem Steckbrief (Claude-Dokument „mathe-to – Steckbrief Lineare und quadratische Funktionen“), Koordinatensysteme mit `MTK`, Test rechnet jede Lösung nach und setzt jede Formel mit KaTeX
+- [ ] **(P)** Lineare Funktionen ansehen: Aufgabenauswahl je Stufe, Aussehen der Zeichen- und Ableseaufgaben, Texte der Anwendungsaufgaben
+- [ ] **Quadratische Funktionen** Q1–Q10 im selben Thema; dann Funktionsart „Gemischt“ und „Quadratisch“ freischalten (Blattnummern dafür sind schon reserviert)
 - [ ] **(P)** Blattnummer: bei `#Thema-Nummer` bleiben oder Klasse in die Nummer (z. B. `#10.3-482193`)? Vor dem Einsatz entscheiden
 - [ ] Grenzwerte und ganzrationale Funktionen: **(P)** als Kachel aufnehmen?
 - [ ] Gleichungen: **indirektes Verfahren** als Generator: Grad 3 (Experte auch Grad 4), Horner-Schema oder Polynomdivision wählbar; in Basis und Standard ist die erste Nullstelle gegeben, in Experte aus den Teilern des Absolutglieds raten. Darstellung wie `latex/mathe-to_Extra-Blatt_Indirekte_Verfahren.tex`

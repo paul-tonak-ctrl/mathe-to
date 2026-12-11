@@ -1,6 +1,6 @@
 # mathe-to – Übungsblatt-Generator Mathematik
 
-Statische Web-App für Paul Tonaks Online-Mathematikunterricht Klasse 10 (ab 2027). Schülerinnen und Schüler erzeugen sich selbst Übungsblätter mit Lösungsblatt, drucken sie aus oder nutzen sie digital als PDF. Die Website hat eine **Startseite** (Klasse wählen, Themenkacheln) und je Thema eine eigene Seite. Fertig: **Gleichungen lösen**. Ziel: zum Schuljahr 2027/28 alle Themen der Klasse 10 fertig, später weitere Klassen. Sprache der App, der Blätter und der Kommunikation: **Deutsch**.
+Statische Web-App für Paul Tonaks Online-Mathematikunterricht Klasse 10 (ab 2027). Schülerinnen und Schüler erzeugen sich selbst Übungsblätter mit Lösungsblatt, drucken sie aus oder nutzen sie digital als PDF. Die Website hat eine **Startseite** (Klasse wählen, Themenkacheln) und je Thema eine eigene Seite. Fertig: **Gleichungen lösen**, **Lineare Funktionen** (Teil von „Lineare und quadratische Funktionen“, die quadratischen folgen). Ziel: zum Schuljahr 2027/28 alle Themen der Klasse 10 fertig, später weitere Klassen. Sprache der App, der Blätter und der Kommunikation: **Deutsch**.
 
 ## Grundsätze (nicht verhandelbar)
 
@@ -70,7 +70,7 @@ cfg  = ((((v*3 + d)*2 + tr)*4 + c)*3 + fmt)      // 0 … 431
 code = cfg * 2314 + seed                          // seed 0 … 2313, sechsstellig mit führenden Nullen
 ```
 
-Jedes Thema hat seine eigene 6-stellige Kodierung.
+Jedes Thema hat seine eigene 6-stellige Kodierung (Lineare und quadratische Funktionen: siehe Kopf von `encode` in `src/themen/funktionen/gen.js`; dort gibt es zusätzlich Blätter mit nur einem Aufgabentyp für die Hilfe „Ganzes Arbeitsblatt“).
 
 ### Versionen (alte Nummern liefern immer dasselbe Blatt)
 
@@ -94,7 +94,7 @@ Jede Änderung an einem Generator oder an der Kodierung verändert die Blätter 
 - **Grundlagen-Spirale:** jedes Blatt endet mit „Grundlagen-Training“ (20–30 %): Bruchterme, Klammern auflösen, binomische Formeln, Potenzgesetze, Terme zusammenfassen; je Aufgabe 4 Teilaufgaben a)–d).
 - **Hilfe zu einer Aufgabe:** Aufgabe wählen → Typ anzeigen → „Erklären lassen“, „Zweites Beispiel“ (mit Lösungsweg), „Ganzes Arbeitsblatt“ (nur dieser Typ).
 
-## Didaktische Regeln (Lineare und quadratische Funktionen, in Arbeit)
+## Didaktische Regeln (Lineare und quadratische Funktionen; linear fertig, quadratisch in Arbeit)
 
 Vollständiger Steckbrief (Aufgabentypen L1–L12, Q1–Q10, Stufen, Layout): Claude-Dokument „mathe-to – Steckbrief Lineare und quadratische Funktionen“ (https://claude.ai/artifact/AudaC35XrYRrYyhgCpGrfL). Pauls Festlegungen vom 11.12.2026:
 

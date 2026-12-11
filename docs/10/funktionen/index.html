@@ -1,0 +1,1270 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lineare und quadratische Funktionen · Klasse 10 · mathe-to</title>
+<link rel="icon" href="data:,">
+<meta name="claude:search" content="Übungsblatt-Generator für Mathematik Klasse 10 zu linearen Funktionen: Steigung und y-Achsenabschnitt, Graph zeichnen mit Wertetabelle, Funktionsgleichung ablesen und aufstellen, Nullstelle, Punktprobe, Schnittpunkt, Parallele und Normale, Steigung in Prozent, Steigungswinkel. Druckbare A4-Arbeitsblätter mit Lösungsblatt und Blattnummer.">
+<link rel="stylesheet" href="../../katex/katex.min.css">
+<style>
+/* mathe-to · gemeinsame Oberfläche (alle Seiten) */
+/* VOICE: ruhig, sachlich, wie ein gutes Schulheft – das Blatt ist der Star.
+   IDEA: ein Arbeitsblatt-Stapel auf dem Schreibtisch; links die Einstellungen wie ein Karteikarten-Reiter.
+   PICTURE: das echte A4-Blatt, live erzeugt, groß in der Mitte.
+   COLOUR and TYPE: Papierweiß, Tinte, ein Akzentblau (#2d69af) wie auf den Blättern; Lösungen Dunkelblau. Source Sans 3 für die Bedienung, KaTeX/Computer Modern auf dem Blatt.
+   LAYOUT: Einstellungen links (unter 900px oben), Blattvorschau rechts, Hilfe unter dem Blatt. */
+:root{color-scheme:light dark;--bg:light-dark(#eef1f5,#14171d);--panel:light-dark(#ffffff,#1d2129);--ink:light-dark(#14171f,#e9ecf2);--mut:light-dark(#5b6475,#9aa3b5);--line:light-dark(#d8dde6,#323846);--ak:#2d69af;--ak2:light-dark(#e8f0fa,#1f2d42);--lsg:#14328c}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+button,input{font:inherit;color:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.top{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;padding:18px max(4vw,16px) 6px}
+.top .lg{font-weight:700;font-size:26px;letter-spacing:-.01em}.top .lg span{color:var(--ak)}
+.top .sub{color:var(--mut);font-size:16px}
+.top .thm{margin-left:auto;align-self:center}.top .thm button{min-height:36px;padding:4px 12px;font-size:14px}
+.wrap{display:grid;grid-template-columns:330px minmax(0,1fr);gap:22px;padding:10px max(4vw,16px) 40px;align-items:start}
+@media(max-width:900px){.wrap{grid-template-columns:minmax(0,1fr)}}
+.pan{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px;position:sticky;top:12px}
+@media(max-width:900px){.pan{position:static}}
+.pan h3{margin:14px 0 6px;font-size:13px;font-weight:600;color:var(--mut)}
+.pan h3:first-child{margin-top:0}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{border:1px solid var(--line);background:transparent;border-radius:8px;min-height:40px;padding:6px 11px;cursor:pointer;font-size:15px}
+.seg button[aria-pressed=true]{background:var(--ak);border-color:var(--ak);color:#fff;font-weight:600}
+.seg button:disabled{opacity:.4;cursor:not-allowed}
+.seg button:focus-visible,.btn:focus-visible,input:focus-visible{outline:3px solid var(--ak);outline-offset:2px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:8px 14px;border-radius:8px;border:1px solid var(--ak);background:var(--ak);color:#fff;font-weight:600;cursor:pointer;font-size:15px}
+.btn.o{background:transparent;color:var(--ak)}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.code{display:flex;gap:6px;margin-top:4px}
+.code input{width:100%;min-height:44px;border:1px solid var(--line);border-radius:8px;padding:6px 10px;font-size:18px;letter-spacing:.08em;background:transparent}
+.chk{display:flex;gap:8px;align-items:center;margin-top:10px;font-size:15px}.chk input{width:20px;height:20px;accent-color:var(--ak)}
+.msg{font-size:14px;color:var(--mut);margin-top:8px;min-height:1.2em}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-bottom:12px}
+.bar .nr{font-size:20px;font-weight:700}.bar .nr span{color:var(--mut);font-weight:400;font-size:15px;margin-left:6px}
+.view{display:flex;gap:6px;flex-wrap:wrap}
+.pages{display:flex;flex-direction:column;align-items:center;gap:18px;transform-origin:0 0}
+.pages .pg{box-shadow:0 1px 3px rgba(0,0,0,.18),0 8px 24px rgba(0,0,0,.08);flex:none}
+.pgwrap{width:100%;overflow:hidden;overflow:clip}
+.note{font-size:14px;color:var(--mut);margin:6px 0 0}
+.help{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px;margin-top:22px}
+.help h2{margin:0 0 4px;font-size:22px}
+.help p{margin:4px 0}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.chips button{border:1px solid var(--line);background:transparent;border-radius:8px;min-height:40px;padding:4px 10px;cursor:pointer;font-size:15px}
+.chips button[aria-pressed=true]{border-color:var(--ak);background:var(--ak2);font-weight:600}
+.card{border-top:1px solid var(--line);margin-top:10px;padding-top:12px}
+.card .typ{display:inline-block;background:var(--ak2);color:var(--ink);border-radius:6px;padding:2px 8px;font-size:14px;margin:4px 0 8px}
+.out{margin-top:12px;background:#fff;color:#111;border-radius:8px;padding:12px 14px;border:1px solid var(--line);overflow-x:auto}
+.out .sol{color:var(--lsg)}.out .sol>div{margin:4px 0}
+.out h4{margin:10px 0 4px;font-size:16px}.out h4:first-child{margin-top:0}
+.out ol{margin:4px 0;padding-left:22px}
+/* Kopfzeile: Logo führt zur Startseite, Brotkrume zum Thema */
+.top a{color:inherit;text-decoration:none}
+.top a.lg:hover span,.top a.lg:focus-visible span{text-decoration:underline}
+.top .sub a{color:var(--ak);font-weight:600}
+.top .sub a:hover{text-decoration:underline}
+.top a:focus-visible{outline:3px solid var(--ak);outline-offset:2px;border-radius:4px}
+</style>
+<script>/* Hell/Dunkel vor dem ersten Zeichnen setzen, damit nichts aufblitzt */try{var t=localStorage.getItem('mathe-to-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
+<style id="sheetcss">
+.pg{width:210mm;height:297mm;background:#fff;color:#111;position:relative;overflow:hidden;font-family:KaTeX_Main,"Latin Modern Roman","Times New Roman",serif;font-size:11pt;line-height:1.3;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.pg .hd{position:absolute;left:20mm;right:20mm;top:11mm;display:grid;grid-template-columns:1fr auto 1fr;border-bottom:.6pt solid #111;padding-bottom:1.2mm;font-size:10.5pt}
+.pg .hd span:nth-child(2){text-align:center}.pg .hd span:last-child{text-align:right}
+.pg .ct{position:absolute;left:20mm;right:20mm;top:20mm;height:262mm}
+.pg h1{font-size:20pt;margin:0 0 1mm;font-weight:700;line-height:1.1}
+.pg .info{font-size:9.5pt;margin-bottom:3mm}.pg .info span{margin-right:8mm}
+.pg .box{border:.8pt solid #2d69af;border-radius:1mm;background:#f4f7fc;margin-bottom:3mm}
+.pg .box b.t{display:block;background:#2d69af;color:#fff;padding:.6mm 2.5mm;font-size:10.5pt}
+.pg .box div{padding:1.5mm 2.5mm;font-size:10.5pt}
+.pg .auf{margin:2mm 0 2mm}.pg .auf b{margin-right:3mm}
+.pg .rw{display:flex;justify-content:space-between;margin-bottom:5mm}
+.pg .tk{width:80mm}
+.pg .tq{height:7mm;display:flex;align-items:center}
+.pg .vf{height:9mm;display:flex;align-items:center;gap:2mm}
+.pg .vf i{font-style:normal;display:inline-block;width:56mm;border-bottom:.5pt solid #111;height:5mm;color:#14328c;font-weight:700}
+.pg .fd{position:relative;border:.6pt solid #9a9a9a;background:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 270 270'><path d='M0 0V270M0 0H270M5 0V270M0 5H270M10 0V270M0 10H270M15 0V270M0 15H270M20 0V270M0 20H270M25 0V270M0 25H270M30 0V270M0 30H270M35 0V270M0 35H270M40 0V270M0 40H270M45 0V270M0 45H270M50 0V270M0 50H270M55 0V270M0 55H270M60 0V270M0 60H270M65 0V270M0 65H270M70 0V270M0 70H270M75 0V270M0 75H270M80 0V270M0 80H270M85 0V270M0 85H270M90 0V270M0 90H270M95 0V270M0 95H270M100 0V270M0 100H270M105 0V270M0 105H270M110 0V270M0 110H270M115 0V270M0 115H270M120 0V270M0 120H270M125 0V270M0 125H270M130 0V270M0 130H270M135 0V270M0 135H270M140 0V270M0 140H270M145 0V270M0 145H270M150 0V270M0 150H270M155 0V270M0 155H270M160 0V270M0 160H270M165 0V270M0 165H270M170 0V270M0 170H270M175 0V270M0 175H270M180 0V270M0 180H270M185 0V270M0 185H270M190 0V270M0 190H270M195 0V270M0 195H270M200 0V270M0 200H270M205 0V270M0 205H270M210 0V270M0 210H270M215 0V270M0 215H270M220 0V270M0 220H270M225 0V270M0 225H270M230 0V270M0 230H270M235 0V270M0 235H270M240 0V270M0 240H270M245 0V270M0 245H270M250 0V270M0 250H270M255 0V270M0 255H270M260 0V270M0 260H270M265 0V270M0 265H270M270 0V270M0 270H270' stroke='%23d9d9d9' stroke-width='.25' fill='none'/></svg>") 0 0/270mm 270mm no-repeat border-box}
+/* Karo als EIN Vektorbild (270 mm, Linien alle 5 mm ab der Außenkante), nicht gekachelt: keine Rundung der Kachelgröße, auf jedem Bildschirm und im PDF nur ganze Kästchen (Feldmaße sind Vielfache von 5 mm) */
+.pg .ls{position:absolute;left:3mm;top:2.2mm;right:2mm;color:#0f2a78;font-size:10.5pt;display:none;text-shadow:0 0 .5mm #fff,0 0 .5mm #fff,0 0 .9mm #fff,0 0 .9mm #fff}
+.show-lsg .pg .ls{display:block}
+.pg .ls>div{display:table;background:rgba(255,255,255,.85);padding:0 .8mm;margin:0 0 .8mm -.8mm;border-radius:.6mm}
+.pg .ls .katex{font-size:1.05em}
+.pg .gf .ls{font-size:9.5pt}
+.pg .gr{margin-top:3mm}
+.pg .gr h2{font-size:13pt;color:#2d69af;margin:0;padding-bottom:1mm;border-bottom:.8pt solid #2d69af}
+.pg .g4{display:flex;justify-content:space-between;margin-bottom:3mm}
+.pg .g4>div{width:40mm}
+.pg .g4 .tq{height:10mm}
+.pg table{border-collapse:collapse;margin:2mm auto 3mm}
+.pg td,.pg th{border:.6pt solid #111;height:9.6mm;padding:0 1.2mm;font-size:10.5pt}
+.pg th{font-size:8pt;line-height:1.15;text-align:center;font-weight:700}
+.pg td.nr{width:8mm;text-align:center;font-weight:700}.pg td.eq{width:52mm;line-height:1.1;white-space:nowrap;font-size:10pt}
+.pg td.ck{width:15mm;text-align:center}
+.pg .sq{display:inline-block;width:4.4mm;height:4.4mm;border:.7pt solid #222;position:relative;vertical-align:middle}
+.show-lsg .pg .sq.x::before,.show-lsg .pg .sq.x::after{content:"";position:absolute;left:-.3mm;right:-.3mm;top:50%;height:.45mm;background:#14328c;transform:rotate(45deg)}
+.show-lsg .pg .sq.x::after{transform:rotate(-45deg)}
+.pg .sq.bsp::before,.pg .sq.bsp::after{content:"";position:absolute;left:-.3mm;right:-.3mm;top:50%;height:.45mm;background:#111;transform:rotate(45deg)}.pg .sq.bsp::after{transform:rotate(-45deg)}
+.pg .hn{display:block;font-size:8pt;color:#14328c;visibility:hidden}.show-lsg .pg .hn{visibility:visible}.pg .hn.bsp{visibility:visible;color:#333;font-style:italic}
+.pg .it{display:flow-root}
+.pg svg.ks{display:block}
+.pg .ft{position:absolute;left:20mm;right:20mm;bottom:7mm;font-size:8pt;color:#777;text-align:center}
+@media print{@page{size:A4;margin:0}body{margin:0;background:#fff}.pg{page-break-after:always;break-after:page}}
+.pg .rw{align-items:stretch}
+.pg .tk{display:flex;flex-direction:column}
+.pg .tq.tx{height:auto;min-height:7mm;display:block;flex:1 0 auto;padding:.8mm 0 1.6mm;line-height:1.35}
+.pg table.wt{margin:0 0 2mm;border-collapse:collapse}
+.pg table.wt td{height:6.4mm;min-width:7.4mm;padding:0 1mm;text-align:center;font-size:10pt;border:.6pt solid #111}
+.pg table.wt td:first-child{font-weight:700;min-width:5mm}
+.pg .wt .lv{visibility:hidden;color:#0f2a78}.show-lsg .pg .wt .lv{visibility:visible}
+.pg .ks2 .kl{display:none}.show-lsg .pg .ks2 .kl{display:block}.show-lsg .pg .ks2 .ka{display:none}
+.pg .ks2{margin-bottom:2mm}
+</style>
+</head>
+<body>
+
+<header class="top"><a class="lg" href="../../" aria-label="mathe-to Startseite">mathe<span>-to</span></a><div class="sub"><a href="../../">Klasse 10</a> · Lineare und quadratische Funktionen · Übungsblätter mit Lösung</div><div class="seg thm" id="sTheme" role="group" aria-label="Darstellung"></div></header>
+
+<div class="wrap">
+<aside class="pan" aria-label="Einstellungen">
+  <h3>Funktionsart</h3><div class="seg" id="sArt"></div>
+  <p class="msg" style="margin:4px 0 0">Quadratische Funktionen folgen.</p>
+  <h3>Schwerpunkt</h3><div class="seg" id="sSp"></div>
+  <h3>Schwierigkeit</h3><div class="seg" id="sD"></div>
+  <h3>Hilfsmittel</h3><div class="seg" id="sT"></div>
+  <h3>Anzahl Aufgaben</h3><div class="seg" id="sC"></div>
+  <label class="chk"><input type="checkbox" id="anl" checked> Kasten „So gehst du vor“</label>
+  <div class="row"><button class="btn" id="neu">Neues Blatt erzeugen</button></div>
+  <h3>Blatt öffnen</h3>
+  <form class="code" id="fOpen"><input id="iCode" inputmode="numeric" maxlength="10" placeholder="#3-482193" aria-label="Blattnummer"><button class="btn o" type="submit">Öffnen</button></form>
+  <div class="msg" id="mOpen"></div>
+</aside>
+
+<main>
+<div class="bar">
+  <div class="nr" id="nr">#000000</div>
+  <div class="view">
+    <div class="seg" id="sA"></div>
+    <button class="btn o" id="dlA">Aufgabenblatt als PDF</button>
+    <button class="btn o" id="dlL">Lösungsblatt als PDF</button>
+  </div>
+</div>
+<p class="note" id="dlNote"></p>
+<div class="pgwrap" id="pgwrap"><div class="pages" id="pages"></div></div>
+
+<section class="help" aria-labelledby="hT">
+  <h2 id="hT">Hilfe zu einer Aufgabe</h2>
+  <p>Du kommst bei einer Aufgabe nicht weiter? Wähle sie aus. Mit der Blattnummer oben kannst du auch ein älteres Blatt öffnen.</p>
+  <div class="chips" id="chips"></div>
+  <div id="card"></div>
+</section>
+</main>
+</div>
+
+<script src="../../katex/katex.min.js"></script>
+<script>
+/* mathe-to · Themenverzeichnis (Startseite, Blattnummern, Build)
+   Aufbau: Klasse → Bereiche (Überschriften auf der Startseite) → Themen (Kacheln, je eine Seite).
+   Die Adresse enthält nur Klasse und slug (…/10/gleichungen/), nicht den Bereich: Themen dürfen also
+   später in einen anderen Bereich wandern, ohne dass Links und QR-Codes kaputtgehen.
+   id: Themen-Kennung in der Blattnummer (vor dem Bindestrich), nie ändern oder neu vergeben. Wird erst
+       vergeben, wenn die Arbeit am Thema beginnt (Platzhalter ohne id verbrauchen keine Kennung).
+   fertig: false = Kachel „in Arbeit“, es wird noch keine Seite gebaut.
+   version: Generator-Version (ab 2 mit Buchstabe in der Blattnummer, #1b-482193); nur bei fertigen Themen.
+   eingefroren: true, sobald Schüler das Thema nutzen – dann meldet der Test jede Änderung an alten Blättern (siehe CLAUDE.md). */
+var MT_THEMEN = {
+  klassen: [
+    { k: 10, titel: 'Klasse 10', bereiche: [
+      { titel: 'Themen der Klasse 10', text: 'Der Stoff dieses Schuljahres', themen: [
+        { id: 1, slug: 'gleichungen',     titel: 'Gleichungen lösen',           text: 'Nullprodukt, Umstellen, Ausklammern, pq-Formel, Substitution', fertig: true, version: 1, eingefroren: false },
+        { id: 4, slug: 'trigonometrie',   titel: 'Trigonometrie',               text: 'Rechtwinklige und allgemeine Dreiecke, Sinus- und Kosinussatz', fertig: false },
+        { id: 5, slug: 'trig-funktionen', titel: 'Trigonometrische Funktionen', text: 'Zeichnen, ablesen, Rekonstruktion, Anwendungen', fertig: false },
+        { id: 6, slug: 'exponential',     titel: 'Exponentialfunktionen',       text: 'Wachstum und Zerfall, Gleichungen, Anwendungen', fertig: false }
+      ] },
+      { titel: 'Grundlagen', text: 'Wiederholung aus den Klassen 7 bis 9 – das brauchst du in jedem Thema', themen: [
+        { id: 2, slug: 'terme',      titel: 'Terme und Rechenregeln',              text: 'Bruchterme, Klammern, binomische Formeln, Potenzgesetze, Terme zusammenfassen', fertig: false },
+        { id: 3, slug: 'funktionen', titel: 'Lineare und quadratische Funktionen', text: 'Steigung, Scheitelpunkt, Nullstellen, Funktionsgleichungen aufstellen', fertig: true, version: 1, eingefroren: false }
+      ] },
+      { titel: 'Fit für die Oberstufe', text: 'Gezielt vorbereiten auf Klasse 11', themen: [
+        { slug: 'oberstufe', titel: 'Oberstufen-Check', text: 'Gemischte Blätter zu dem, was in der Oberstufe am häufigsten fehlt (nach einer Umfrage unter Oberstufen-Lehrkräften)', fertig: false }
+      ] }
+    ] },
+    { k: 11, titel: 'Klasse 11', bereiche: [
+      { titel: 'Analysis', text: 'Funktionen und Ableitungen', themen: [
+        { slug: 'ableitungen',  titel: 'Ableitungen',           text: 'Änderungsrate, Ableitungsregeln, Tangenten', fertig: false },
+        { slug: 'kurven',       titel: 'Funktionsuntersuchung', text: 'Ganzrationale Funktionen, Extrem- und Wendepunkte, Monotonie', fertig: false }
+      ] },
+      { titel: 'Analytische Geometrie', text: 'Rechnen im Raum', themen: [
+        { slug: 'vektoren',     titel: 'Vektoren',              text: 'Punkte im Raum, Rechnen mit Vektoren, Länge', fertig: false },
+        { slug: 'geraden',      titel: 'Geraden',               text: 'Geradengleichungen, Punktprobe, Lagebeziehungen', fertig: false }
+      ] },
+      { titel: 'Stochastik', text: 'Wahrscheinlichkeiten', themen: [
+        { slug: 'wahrscheinlichkeit', titel: 'Wahrscheinlichkeiten', text: 'Baumdiagramme, Pfadregeln, Vierfeldertafel', fertig: false },
+        { slug: 'bedingt',      titel: 'Bedingte Wahrscheinlichkeit', text: 'Abhängigkeit, Unabhängigkeit, umgekehrte Baumdiagramme', fertig: false }
+      ] }
+    ] },
+    { k: 12, titel: 'Klasse 12', bereiche: [
+      { titel: 'Analysis', text: 'Integrale und Exponentialfunktionen', themen: [
+        { slug: 'integrale',    titel: 'Integralrechnung',      text: 'Stammfunktionen, Flächen, Hauptsatz', fertig: false },
+        { slug: 'e-funktion',   titel: 'e-Funktion',            text: 'Ableiten, Untersuchen, Wachstumsmodelle', fertig: false }
+      ] },
+      { titel: 'Analytische Geometrie', text: 'Ebenen, Abstände, Winkel', themen: [
+        { slug: 'ebenen',       titel: 'Ebenen',                text: 'Parameter- und Koordinatenform, Lagebeziehungen', fertig: false },
+        { slug: 'abstaende',    titel: 'Abstände und Winkel',   text: 'Punkt–Ebene, Gerade–Gerade, Schnittwinkel', fertig: false }
+      ] },
+      { titel: 'Stochastik', text: 'Verteilungen und Tests', themen: [
+        { slug: 'binomial',     titel: 'Binomialverteilung',    text: 'Bernoulli-Ketten, Erwartungswert, Sigma-Regeln', fertig: false },
+        { slug: 'tests',        titel: 'Hypothesentests',       text: 'Ein- und zweiseitige Tests, Fehler 1. und 2. Art', fertig: false }
+      ] }
+    ] }
+  ]
+};
+/* Alle Themen als flache Liste, jeweils mit klasse und bereich */
+MT_THEMEN.alle = function () {
+  var out = [];
+  MT_THEMEN.klassen.forEach(function (k) { k.bereiche.forEach(function (b) { b.themen.forEach(function (t) { out.push(Object.assign({ klasse: k.k, bereich: b.titel }, t)); }); }); });
+  return out;
+};
+if (typeof module !== 'undefined') module.exports = MT_THEMEN;
+/* mathe-to · gemeinsame Helfer für alle Seiten (Startseite und Themen) */
+var MTC = (function () {
+'use strict';
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* Knopfgruppe (aria-pressed); set(i) wird beim Klick aufgerufen */
+function seg(id, opts, get, set, dis) {
+  const el = $(id);
+  el.innerHTML = opts.map((o, i) => `<button type="button" data-i="${i}" aria-pressed="${get() === i}" ${dis && dis(i) ? 'disabled' : ''}>${esc(o)}</button>`).join('');
+  el.onclick = e => { const b = e.target.closest('button'); if (!b || b.disabled) return; set(+b.dataset.i); };
+}
+
+/* Hell/Dunkel: ohne gespeicherte Wahl gilt die Einstellung des Geräts */
+const darkMQ = typeof matchMedia !== 'undefined' ? matchMedia('(prefers-color-scheme: dark)') : null;   // null in Node (Tests)
+function themeNow() { return document.documentElement.dataset.theme || (darkMQ && darkMQ.matches ? 'dark' : 'light'); }
+function themeCtl() {
+  if (!$('sTheme')) return;
+  seg('sTheme', ['Hell', 'Dunkel'], () => themeNow() === 'dark' ? 1 : 0, i => {
+    const t = i ? 'dark' : 'light'; document.documentElement.dataset.theme = t;
+    try { localStorage.setItem('mathe-to-theme', t); } catch (e) {}
+    themeCtl();
+  });
+}
+if (darkMQ) darkMQ.addEventListener('change', themeCtl);
+
+/* Blattnummer mit Themen-Kennung: "1-482193" = Thema 1, Blatt 482193 (Generator-Version 1).
+   Ab Version 2 steht ein Buchstabe hinter der Kennung: "1b-482193" = Version 2, "1c-…" = Version 3.
+   Version 1 hat keinen Buchstaben, damit schon gedruckte Nummern gültig bleiben.
+   Erlaubt beim Eintippen auch "1482193", "1b482193", "#1-482193" oder nur "482193" (dann ohne Thema). */
+const verChar = v => v > 1 ? String.fromCharCode(96 + v) : '';
+function fmtNr(themaId, code, ver) { return themaId + verChar(ver || 1) + '-' + code; }
+function parseNr(s) {
+  s = String(s || '').trim().replace(/^#/, '');
+  let m = /^(\d{1,2})\s*([a-z])?\s*[-–]?\s*(\d{6})$/i.exec(s);
+  if (m && (m[2] || /[-–]/.test(s))) return { id: +m[1], ver: m[2] ? Math.max(1, m[2].toLowerCase().charCodeAt(0) - 96) : 1, code: m[3] };
+  if (/[a-z]/i.test(s)) return null;
+  const d = s.replace(/\D/g, '');
+  if (d.length === 6) return { id: null, ver: 1, code: d };
+  if (d.length === 7 || d.length === 8) return { id: +d.slice(0, d.length - 6), ver: 1, code: d.slice(-6) };
+  return null;
+}
+/* Thema zu einer Kennung aus dem Themenverzeichnis */
+function thema(id) {
+  return MT_THEMEN.alle().find(t => t.id === id) || null;
+}
+function themaUrl(base, t, nr) { return base + t.klasse + '/' + t.slug + '/' + (nr ? '?nr=' + encodeURIComponent(nr) : ''); }
+
+return { $, esc, seg, themeCtl, fmtNr, parseNr, thema, themaUrl };
+})();
+if (typeof module !== 'undefined') module.exports = MTC;
+/* mathe-to · gemeinsame Blatt-Werkzeuge für alle Themenseiten: Verkleinern auf schmalen Bildschirmen, PDF */
+var MTS = (function () {
+'use strict';
+const $ = id => document.getElementById(id);
+
+/* Schmale Bildschirme: Blatt in voller Größe setzen und nur optisch verkleinern (transform statt zoom).
+   So bleibt das Layout identisch mit Desktop und PDF; Handy-Browser vergrößern keine winzigen Schriften
+   (Mindestschriftgröße) und runden Karos/Bruchstriche nicht auf halbe Pixel. */
+function fitPages(wrapId, pagesId) {
+  const wrap = $(wrapId), pg = $(pagesId);
+  function fit() {
+    const w = wrap.clientWidth, pw = 210 * 96 / 25.4, z = Math.min(1, (w - 4) / pw);
+    if (z < 1) { pg.style.width = (w / z) + 'px'; pg.style.transform = 'scale(' + z + ')'; const h = Math.ceil(pg.offsetHeight * z) + 'px'; if (wrap.style.height !== h) wrap.style.height = h; }
+    else { pg.style.width = ''; pg.style.transform = ''; wrap.style.height = ''; }
+  }
+  const obs = new ResizeObserver(() => requestAnimationFrame(fit)); obs.observe(wrap); obs.observe(pg);
+  return fit;
+}
+
+/* PDF: Bibliotheken erst beim ersten Klick laden (Seite bleibt schnell) */
+const loadJS = src => new Promise((ok, no) => { const e = document.createElement('script'); e.src = src; e.onload = ok; e.onerror = () => no(new Error(src)); document.head.appendChild(e); });
+let fontCSS = null;
+async function fontEmbed(base) {
+  if (fontCSS) return fontCSS;
+  const css = await (await fetch(base + 'katex/katex.min.css')).text();
+  const faces = css.match(/@font-face\{[^}]*\}/g) || [];
+  const out = [];
+  for (const f of faces) {
+    const m = /url\((fonts\/[^)]+\.woff2)\)/.exec(f); if (!m) continue;
+    const buf = await (await fetch(base + 'katex/' + m[1])).arrayBuffer(); let bin = ''; const u = new Uint8Array(buf);
+    for (let i = 0; i < u.length; i += 8192) bin += String.fromCharCode.apply(null, u.subarray(i, i + 8192));
+    out.push(f.replace(/src:[^;}]*/, 'src:url(data:font/woff2;base64,' + btoa(bin) + ') format("woff2")'));
+  }
+  return fontCSS = out.join('\n');
+}
+/* html: innerHTML der Blätter; mode 'A' Aufgaben / 'L' Lösung; progress(i, n) für die Anzeige */
+async function makePDF(base, html, mode, title, progress) {
+  if (!window.htmlToImage) await loadJS(base + 'lib/html-to-image.js');
+  if (!window.PDFLib) await loadJS(base + 'lib/pdf-lib.min.js');
+  const stage = document.createElement('div'); stage.className = mode === 'L' ? 'show-lsg' : ''; stage.style.cssText = 'position:fixed;left:-12000px;top:0'; stage.innerHTML = html; document.body.appendChild(stage);
+  try {
+    const fe = await fontEmbed(base); const doc = await PDFLib.PDFDocument.create();
+    doc.setTitle(title); doc.setAuthor('mathe-to');
+    const pgs = [...stage.querySelectorAll('.pg')];
+    for (let i = 0; i < pgs.length; i++) {
+      if (progress) progress(i, pgs.length);
+      const url = await htmlToImage.toJpeg(pgs[i], { pixelRatio: 3, quality: .9, backgroundColor: '#ffffff', fontEmbedCSS: fe, cacheBust: false });
+      const bin = atob(url.split(',')[1]), u8 = new Uint8Array(bin.length); for (let k = 0; k < bin.length; k++) u8[k] = bin.charCodeAt(k);
+      const img = await doc.embedJpg(u8);
+      const p = doc.addPage([595.28, 841.89]); p.drawImage(img, { x: 0, y: 0, width: 595.28, height: 841.89 });
+    }
+    return await doc.save();
+  } finally { stage.remove(); }
+}
+/* Druckdatei (nur für die claude.ai-Vorschau ohne echtes PDF) */
+function sheetDoc(base, html, mode, title) {
+  return `<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><title>${title}</title><link rel="stylesheet" href="${base}katex/katex.min.css"><style>${$('sheetcss').textContent} body{margin:0;background:#888}@media screen{.pg{margin:10px auto}}</style></head><body><div class="${mode === 'L' ? 'show-lsg' : ''}">${html}</div><script>addEventListener('load',function(){setTimeout(function(){print()},600)})<\/script></body></html>`;
+}
+
+return { fitPages, makePDF, sheetDoc };
+})();
+/* mathe-to · Koordinatensystem als SVG (Funktionen, trigonometrische Funktionen, Exponentialfunktionen)
+   Läuft im Browser und in Node (liefert nur Text, braucht kein KaTeX).
+   Maße im SVG in 0,1 mm (ein Kästchen = 5 mm = 50). Das Bild ist immer ganze Kästchen groß und der
+   Ursprung liegt auf einer Karolinie; Ränder wachsen von selbst, wenn Beschriftungen Platz brauchen.
+
+   MTK.draw({
+     x: { min: 0, max: 2*Math.PI, pi: 2, box: 3 },      // Schritt π/2, ein Schritt = 3 Kästchen, Beschriftung ½π, π, 3/2π … (π hinter dem Bruch)
+     y: { min: -1.5, max: 1.5, step: .5, box: 1, every: 2 },   // Schritt 0,5 = 1 Kästchen, nur jede 2. Marke beschriften
+     graphs: [{ f: Math.sin, label: 'f', at: [2, 1.1] }],
+     points: [{ x: Math.PI/2, y: 1, label: 'H' }],
+     lines:  [{ y: -1, dash: true }],                   // auch { x: … } oder { x1, y1, x2, y2 }
+     lsg: true                                          // Lösungsfarbe (dunkelblau) für Graphen, Punkte, Linien
+   })  ->  { svg, w, h }   (w, h in mm)
+
+   Achse: min, max, step (Abstand der Marken), box (Kästchen je Schritt), every (jede n-te Marke beschriften),
+          pi (Schritt = π/pi, Beschriftung in Vielfachen von π), deg (Beschriftung mit °), labels (false = keine Zahlen),
+          name ('x', 'y', 't' …).
+   Weitere: pad (Kästchen Rand, Standard 1), grid (false = ohne eigenes Karo),
+            zero (true/false: „0“ am Ursprung; Standard: nur wenn beschriftete Marken auf beiden Achsen mind. 1 cm auseinander),
+            texts: [{ x, y, t, anchor, it }] */
+var MTK = (function () {
+'use strict';
+const B = 50, INK = '#111', LSG = '#0f2a78', GRID = '#d9d9d9', FRAME = '#9a9a9a';
+const FS = 32, FF = 25;                                   // Schrift der Beschriftung bzw. der Bruchteile (0,1 mm ≈ 9 pt / 7 pt)
+const MAIN = 'KaTeX_Main,"Times New Roman",serif', MATH = 'KaTeX_Math,"Times New Roman",serif';
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const r1 = v => Math.round(v * 10) / 10;
+const gcd = (a, b) => b ? gcd(b, a % b) : Math.abs(a);
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+const dflt = (v, d) => v === undefined || v === null ? d : v;
+
+/* Zahl mit Dezimalkomma, höchstens 4 Nachkommastellen (ohne Vorzeichen, das setzt lab()) */
+function num(v) { return String(+Math.abs(v).toFixed(4)).replace('.', ','); }
+
+/* Beschriftung der k-ten Marke: { neg, n, d, s } – d > 0 heißt Bruch n/d, s steht dahinter (π) */
+function tick(a, k) {
+  if (a.pi) {
+    const g = gcd(k, a.pi), n = k / g, d = a.pi / g;
+    if (d === 1) return { neg: n < 0, n: (Math.abs(n) === 1 ? '' : Math.abs(n)) + 'π', d: 0 };
+    return { neg: n < 0, n: String(Math.abs(n)), d: d, s: 'π' };                  // ½π, 3/2π: π hinter dem Bruch
+  }
+  const v = k * a.step;
+  return { neg: v < 0 && Math.abs(v) > 1e-9, n: num(v) + (a.deg ? '°' : ''), d: 0 };
+}
+
+/* Breite eines Textes (Schätzung nach den KaTeX-Zeichenbreiten), für Ränder und Bruchstriche */
+const CW = { '−': .778, ',': .278, '°': .5, 'π': .57, ' ': .25, '1': .5 };
+const tw = (s, fs) => [...String(s)].reduce((w, c) => w + (CW[c] || .5), 0) * fs;
+
+function axis(a, name) {
+  a = Object.assign({ min: -1, max: 1, step: 1, box: 1, every: 1, pi: 0, deg: false, labels: true, name: name }, a);
+  if (a.pi) a.step = Math.PI / a.pi;
+  if (!(a.max > a.min) || !(a.step > 0) || !(a.box > 0)) throw new Error('Achse ' + name + ': min < max, step > 0, box > 0');
+  return a;
+}
+
+function draw(spec) {
+  const ax = axis(spec.x, 'x'), ay = axis(spec.y, 'y'), col = spec.lsg ? LSG : INK;
+  const sx = ax.box * B / ax.step, sy = ay.box * B / ay.step;           // SVG-Einheiten je Einheit
+  const X = v => r1(v * sx), Y = v => r1(-v * sy);
+  const x0 = X(ax.min), x1 = X(ax.max), y0 = Y(ay.max), y1 = Y(ay.min);  // Datenbereich, y0 oben
+  const ox = clamp(0, ax.min, ax.max), oy = clamp(0, ay.min, ay.max);   // dort kreuzen sich die Achsen
+  const cx = X(ox), cy = Y(oy);
+  const bb = [x0, x1, y0, y1];
+  const ext = (a, b, c, d) => { bb[0] = Math.min(bb[0], a); bb[1] = Math.max(bb[1], b); bb[2] = Math.min(bb[2], c); bb[3] = Math.max(bb[3], d); };
+
+  /* Text; π immer kursiv wie in LaTeX. Weißer Rand, damit Zahlen auf dem Karo lesbar bleiben */
+  function T(x, y, s, anchor, o) {
+    o = o || {};
+    const fs = o.fs || FS, w = tw(s, fs), l = anchor === 'end' ? x - w : anchor === 'middle' ? x - w / 2 : x;
+    ext(l, l + w, y - .72 * fs, y + .22 * fs);
+    const body = esc(s).replace(/π/g, `<tspan font-family='${MATH}' font-style="italic">π</tspan>`).replace(/°/g, '<tspan dx="-3">°</tspan>');
+    return `<text x="${r1(x)}" y="${r1(y)}"${anchor ? ` text-anchor="${anchor}"` : ''}${fs !== FS ? ` font-size="${fs}"` : ''}${o.it ? ` font-family='${MATH}' font-style="italic"` : ''}${o.col ? ` fill="${o.col}"` : ''}>${body}</text>`;
+  }
+  const fw = l => Math.max(tw(l.n, FF), tw(l.d, FF)) + 6;                                     // Breite des Bruchs
+  const lw = l => l.d ? fw(l) + (l.s ? tw(l.s, FS) + 2 : 0) : tw(l.n, FS);                  // Breite ohne Minus
+  /* Marken-Beschriftung, ym = senkrechte Mitte; 'middle': Zahl mittig (Minus hängt links davor), 'end': rechtsbündig */
+  function lab(l, x, ym, anchor) {
+    const bw = lw(l);
+    const left = anchor === 'end' ? x - bw : x - bw / 2, c = left + bw / 2;
+    let o = l.neg ? T(left - 1, ym + (l.d ? 8 : 11), '−', 'end') : '';
+    if (!l.d) return o + T(c, ym + 11, l.n, 'middle');
+    const w = fw(l), fc = left + w / 2, ml = l.neg ? 27 : 0;                    // weiße Fläche: Linien (z. B. Polstellen) laufen nicht durch den Bruch
+    return `<rect x="${r1(left - ml - 1)}" y="${r1(ym - 23)}" width="${r1(bw + ml + 2)}" height="50" fill="#fff"/>` + o + T(fc, ym - 5, l.n, 'middle', { fs: FF }) + `<path d="M${r1(left + 1)} ${r1(ym)}H${r1(left + w - 1)}" stroke="${INK}" stroke-width="2"/>` + T(fc, ym + 22, l.d, 'middle', { fs: FF })
+      + (l.s ? T(left + w + 2, ym + 8, l.s, 'start') : '');
+  }
+  const marks = a => { const k = []; for (let i = Math.ceil(a.min / a.step - 1e-9); i <= Math.floor(a.max / a.step + 1e-9); i++) k.push(i); return k; };
+
+  /* Achsen mit Pfeil, Marken und Beschriftung */
+  let labs = '', axes = '';
+  const km = Math.floor(ax.max / ax.step + 1e-9), lm = ax.labels && km % ax.every === 0 && Math.abs(km * ax.step - ax.max) < 1e-9 && Math.abs(ax.max - ox) > 1e-9;
+  const xs = cx === x0 ? x0 : x0 - 20, xt = x1 + (lm ? Math.max(40, Math.ceil(lw(tick(ax, km)) / 2) + 30) : 40), ys = cy === y1 ? y1 : y1 + 20, yt = y0 - 40;
+  axes += `<path d="M${xs} ${cy}H${xt - 20}M${cx} ${ys}V${yt + 20}"/>`;
+  axes += `<path d="M${xt} ${cy}l-24 -8v16zM${cx} ${yt}l-8 24h16z" fill="${INK}" stroke="none"/>`;
+  let tk = '';
+  for (const k of marks(ax)) {
+    const v = k * ax.step; if (Math.abs(v - ox) < 1e-9) continue;
+    const px = X(v); tk += `M${px} ${cy - 10}v20`;
+    if (ax.labels && k % ax.every === 0) { const l = tick(ax, k); labs += lab(l, px, cy + (l.d ? 34 : 25), 'middle'); }
+  }
+  for (const k of marks(ay)) {
+    const v = k * ay.step; if (Math.abs(v - oy) < 1e-9) continue;
+    const py = Y(v); tk += `M${cx - 10} ${py}h20`;
+    if (ay.labels && k % ay.every === 0) labs += lab(tick(ay, k), cx - 13, py, 'end');
+  }
+  if (tk) axes += `<path d="${tk}"/>`;
+  const roomy = ax.box * ax.every >= 2 && ay.box * ay.every >= 2;                    // bei 5 mm je Einheit wird es am Ursprung zu eng
+  if (dflt(spec.zero, roomy) && ax.labels && ay.labels && ox === 0 && oy === 0) labs += T(cx - 8, cy + 36, '0', 'end');
+  labs += T(xt, cy - 13, ax.name, 'end', { it: true }) + T(cx + 14, yt + 22, ay.name, 'start', { it: true });
+
+  /* Graphen und Linien auf den Datenbereich zugeschnitten; darüber Achsen, Beschriftung (weißer Rand), Punkte */
+  let clip = '', top = '';
+  for (const g of spec.graphs || []) {
+    const a = Math.max(dflt(g.from, ax.min), ax.min), b = Math.min(dflt(g.to, ax.max), ax.max);
+    const n = Math.max(2, Math.ceil((b - a) * sx / 5)), far = (y1 - y0) * 3;
+    let d = '', prev = null;
+    for (let i = 0; i <= n; i++) {
+      const xv = a + (b - a) * i / n, yv = g.f(xv), py = -yv * sy;
+      if (!isFinite(py)) { prev = null; continue; }
+      const jump = prev !== null && Math.abs(py - prev) > y1 - y0;            // Polstelle (z. B. tan): nicht verbinden
+      d += (prev === null || jump ? 'M' : 'L') + r1(xv * sx) + ' ' + r1(clamp(py, y0 - far, y1 + far));
+      prev = py;
+    }
+    const c = g.col || col;
+    if (d) clip += `<path d="${d}" fill="none" stroke="${c}" stroke-width="${g.w || 4}"${g.dash ? ' stroke-dasharray="14 9"' : ''}/>`;
+    if (g.label) top += T(X(g.at[0]), Y(g.at[1]), g.label, g.anchor || 'start', { it: /^[a-zA-Z]$/.test(g.label), col: c });
+  }
+  for (const l of spec.lines || []) {
+    const p = l.x !== undefined ? [l.x, ay.min, l.x, ay.max] : l.y !== undefined ? [ax.min, l.y, ax.max, l.y] : [l.x1, l.y1, l.x2, l.y2];
+    clip += `<path d="M${X(p[0])} ${Y(p[1])}L${X(p[2])} ${Y(p[3])}" stroke="${l.col || col}" stroke-width="${l.w || 3}"${l.dash ? ' stroke-dasharray="12 8"' : ''}/>`;
+  }
+  const OFF = { r: [14, 11, 'start'], l: [-14, 11, 'end'], o: [0, -14, 'middle'], u: [0, 36, 'middle'],
+    ro: [12, -10, 'start'], lo: [-12, -10, 'end'], ru: [12, 32, 'start'], lu: [-12, 32, 'end'] };
+  for (const p of spec.points || []) {
+    const px = X(p.x), py = Y(p.y), c = p.col || col;
+    top += p.mark === 'x' ? `<path d="M${px - 9} ${py - 9}l18 18m0 -18l-18 18" stroke="${c}" stroke-width="4"/>` : `<circle cx="${px}" cy="${py}" r="9" fill="${c}" stroke="#fff" stroke-width="2"/>`;
+    if (p.label) { const o = OFF[p.pos || 'ro']; top += T(px + o[0], py + o[1], p.label, o[2], { col: c }); }
+  }
+  for (const t of spec.texts || []) top += T(X(t.x), Y(t.y), t.t, t.anchor || 'start', { it: t.it, col: t.col || col });
+
+  /* Größe in ganzen Kästchen: Datenbereich + Rand, mindestens so groß, dass alle Beschriftungen hineinpassen */
+  const pad = dflt(spec.pad, 1), m = 4;
+  const L = Math.min(Math.floor(x0 / B + 1e-9) - pad, Math.floor((bb[0] - m) / B));
+  const R = Math.max(Math.ceil(x1 / B - 1e-9) + pad, Math.ceil((bb[1] + m) / B));
+  const U = Math.min(Math.floor(y0 / B + 1e-9) - pad, Math.floor((bb[2] - m) / B));
+  const D = Math.max(Math.ceil(y1 / B - 1e-9) + pad, Math.ceil((bb[3] + m) / B));
+  const w = (R - L) * B, h = (D - U) * B;
+
+  let grid = '';
+  if (spec.grid !== false) {
+    let g = ''; for (let i = L; i <= R; i++) g += `M${i * B} ${U * B}V${D * B}`; for (let j = U; j <= D; j++) g += `M${L * B} ${j * B}H${R * B}`;
+    grid = `<path d="${g}" stroke="${GRID}" stroke-width="2.5"/><rect x="${L * B}" y="${U * B}" width="${w}" height="${h}" fill="none" stroke="${FRAME}" stroke-width="4.2"/>`;
+  }
+  const cw = x1 - x0 + 8, ch = y1 - y0 + 8;
+  const svg = `<svg class="ks" xmlns="http://www.w3.org/2000/svg" viewBox="${L * B} ${U * B} ${w} ${h}" style="width:${w / 10}mm;height:${h / 10}mm" role="img" aria-label="Koordinatensystem">`
+    + grid
+    + `<svg x="${x0 - 4}" y="${y0 - 4}" width="${cw}" height="${ch}" viewBox="${x0 - 4} ${y0 - 4} ${cw} ${ch}" stroke-linecap="round" stroke-linejoin="round">${clip}</svg>`
+    + `<g stroke="${INK}" stroke-width="3" fill="none">${axes}</g>`
+    + `<g font-family='${MAIN}' font-size="${FS}" fill="${INK}" stroke="#fff" stroke-width="5" stroke-linejoin="round" paint-order="stroke">${labs}</g>`
+    + (top ? `<g font-family='${MAIN}' font-size="${FS}" stroke-linejoin="round" paint-order="stroke">${top.replace(/<text /g, '<text stroke="#fff" stroke-width="6" ')}</g>` : '')
+    + '</svg>';
+  return { svg, w: w / 10, h: h / 10, L, R, U, D };
+}
+
+return { draw, svg: spec => draw(spec).svg, tick, num };
+})();
+if (typeof module !== 'undefined') module.exports = MTK;
+</script>
+<script>
+/* mathe-to · Lineare und quadratische Funktionen · Aufgabengeneratoren mit Lösungswegen
+   Stand: lineare Funktionen L1–L12 (Steckbrief, Festlegungen vom 11.12.2026); die quadratischen Q1–Q10 folgen.
+   Läuft im Browser und in Node. Aufgaben werden rückwärts konstruiert: erst Steigung, Achsenabschnitt,
+   Punkte wählen, dann die Aufgabe bauen. Notation: y = f(x) = mx + n, Punkte P(2|5), Dezimalkomma. */
+var MT = (function () {
+'use strict';
+
+/* ---------- Zufall (reproduzierbar über die Blattnummer, wie bei Gleichungen) ---------- */
+function makeRng(seed) {
+  var a = (Math.imul(seed + 1, 2654435761) ^ 0x5bd1e995) >>> 0;
+  function f() {
+    a = (a + 0x6D2B79F5) | 0;
+    var t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  }
+  var R = {
+    f: f,
+    int: function (lo, hi) { return lo + Math.floor(f() * (hi - lo + 1)); },
+    pick: function (arr) { return arr[Math.floor(f() * arr.length)]; },
+    sign: function () { return f() < 0.5 ? -1 : 1; },
+    nz: function (lo, hi) { var v; do { v = R.int(lo, hi); } while (v === 0); return v; },
+    shuffle: function (arr) { var b = arr.slice(); for (var i = b.length - 1; i > 0; i--) { var j = Math.floor(f() * (i + 1)); var t = b[i]; b[i] = b[j]; b[j] = t; } return b; }
+  };
+  return R;
+}
+
+/* ---------- Brüche ---------- */
+function gcd(a, b) { a = Math.abs(a); b = Math.abs(b); while (b) { var t = a % b; a = b; b = t; } return a || 1; }
+function F(n, d) {
+  if (!(this instanceof F)) return new F(n, d);
+  if (d === undefined) d = 1;
+  if (d < 0) { n = -n; d = -d; }
+  var g = gcd(n, d); this.n = n / g; this.d = d / g;
+}
+F.of = function (x) { return x instanceof F ? x : new F(x, 1); };
+F.prototype.add = function (o) { o = F.of(o); return new F(this.n * o.d + o.n * this.d, this.d * o.d); };
+F.prototype.sub = function (o) { return this.add(F.of(o).neg()); };
+F.prototype.mul = function (o) { o = F.of(o); return new F(this.n * o.n, this.d * o.d); };
+F.prototype.div = function (o) { o = F.of(o); return new F(this.n * o.d, this.d * o.n); };
+F.prototype.neg = function () { return new F(-this.n, this.d); };
+F.prototype.abs = function () { return new F(Math.abs(this.n), this.d); };
+F.prototype.v = function () { return this.n / this.d; };
+F.prototype.isInt = function () { return this.d === 1; };
+F.prototype.isZero = function () { return this.n === 0; };
+F.prototype.sgn = function () { return Math.sign(this.n); };
+F.prototype.eq = function (o) { o = F.of(o); return this.n === o.n && this.d === o.d; };
+
+/* ---------- Zahlen als LaTeX ---------- */
+function terminating(f) { var d = f.d; while (d % 2 === 0) d /= 2; while (d % 5 === 0) d /= 5; return d === 1 && f.d <= 1000; }
+function decStr(x, places) {
+  var s = places === undefined ? String(Math.round(x * 1e6) / 1e6) : x.toFixed(places);
+  if (/^-0(\.0*)?$/.test(s)) s = s.slice(1);
+  return s.replace('.', '{,}');
+}
+/* st 'f': Bruch · st 'd': Dezimalzahl, wenn sie abbricht (sonst Bruch) */
+function T(f, st) {
+  f = F.of(f);
+  if (f.isInt()) return String(f.n);
+  if (st === 'd' && terminating(f)) return decStr(f.v());
+  return (f.n < 0 ? '-' : '') + '\\frac{' + Math.abs(f.n) + '}{' + f.d + '}';
+}
+function PT(f, st) { var t = T(f, st); return t.charAt(0) !== '-' ? t : t.indexOf('frac') >= 0 ? '\\left(' + t + '\\right)' : '(' + t + ')'; }
+/* Ergebnis: exakt, mit TR gerundet auf 2 Nachkommastellen, wenn die Zahl nicht abbricht */
+function exact(f) { f = F.of(f); return f.isInt() || terminating(f); }
+function res(f, tr, st) { f = F.of(f); return tr && !exact(f) ? decStr(f.v(), 2) : T(f, st || 'd'); }
+function rel(f, tr) { return tr && !exact(f) ? '\\approx' : '='; }
+function pt(name, x, y, tr, st) { return name + '(' + res(x, tr, st) + '|' + res(y, tr, st) + ')'; }
+
+/* mx + n als LaTeX; nFirst: "4 - 0,5x" */
+function mxTex(m, st) { m = F.of(m); return m.eq(1) ? 'x' : m.eq(-1) ? '-x' : T(m, st) + 'x'; }
+function linTex(m, n, st, nFirst) {
+  m = F.of(m); n = F.of(n);
+  if (m.isZero()) return T(n, st);
+  if (n.isZero()) return mxTex(m, st);
+  if (nFirst) return T(n, st) + (m.sgn() > 0 ? ' + ' : ' - ') + mxTex(m.abs(), st);
+  return mxTex(m, st) + (n.sgn() > 0 ? ' + ' : ' - ') + T(n.abs(), st);
+}
+function fnTex(name, m, n, st, nFirst) { return 'y = ' + name + '(x) = ' + linTex(m, n, st, nFirst); }
+/* m · x0 + n ausgeschrieben (zum Einsetzen) */
+function substTex(m, n, x0, st) {
+  m = F.of(m); n = F.of(n);
+  var a = m.eq(1) ? PT(x0, st) : m.eq(-1) ? '-' + PT(x0, st) : T(m, st) + ' \\cdot ' + PT(x0, st);
+  return n.isZero() ? a : a + (n.sgn() > 0 ? ' + ' : ' - ') + T(n.abs(), st);
+}
+/* Rechenzeichen rechts vom Strich */
+function opSub(v, st) { v = F.of(v); return v.sgn() > 0 ? '-' + T(v, st) : '+' + T(v.neg(), st); }
+function opSubX(m, st) { m = F.of(m); return m.sgn() > 0 ? '-' + mxTex(m, st) : '+' + mxTex(m.neg(), st); }
+function divOp(a, st) {
+  a = F.of(a);
+  if (a.n === 1 && a.d > 1) return '\\cdot ' + a.d;
+  if (a.n === -1 && a.d > 1) return '\\cdot (-' + a.d + ')';
+  if (a.isInt()) return a.n < 0 ? '{:}\\,(' + a.n + ')' : '{:}\\,' + a.n;
+  if (st === 'd' && terminating(a)) return '{:}\\,' + PT(a, 'd');
+  return '\\cdot ' + PT(F(1).div(a), 'f');
+}
+
+/* ---------- Lösungsweg: Zeilen wie bei Gleichungen ---------- */
+// {t:'row', l, r, op, rel} untereinander am = ausgerichtet · {t:'line', parts:[['m', tex] | ['t', text]]}
+function Ctx() { this.rows = []; }
+Ctx.prototype.row = function (l, r, op, rl) { this.rows.push({ t: 'row', l: l, r: r, op: op || '', rel: rl || '=' }); };
+Ctx.prototype.line = function () { this.rows.push({ t: 'line', parts: Array.prototype.slice.call(arguments) }); };
+
+/* y0 = m·x0 + n nach n auflösen (Punkt einsetzen) */
+function insertN(c, m, x0, y0, st) {
+  m = F.of(m); x0 = F.of(x0); y0 = F.of(y0);
+  c.row('y', 'mx + n');
+  if (x0.isZero()) { c.row(T(y0, st), T(m, st) + ' \\cdot 0 + n'); c.row('n', T(y0, st)); return y0; }
+  c.row(T(y0, st), substTex(m, 0, x0, st) + ' + n');
+  var mx = m.mul(x0);
+  c.row(T(y0, st), T(mx, st) + ' + n', opSub(mx, st));
+  var n = y0.sub(mx); c.row('n', T(n, st));
+  return n;
+}
+
+/* ---------- Koordinatensystem passend zur Geraden (1 Einheit = 1 cm) ---------- */
+var INK = '#111';
+function yRange(fn, xmin, xmax, need) {
+  var a = fn(xmin), b = fn(xmax), lo = Math.max(-4, Math.min(-1, Math.floor(Math.min(a, b)))), hi = Math.min(4, Math.max(1, Math.ceil(Math.max(a, b))));
+  (need || []).forEach(function (y) { lo = Math.min(lo, Math.floor(y)); hi = Math.max(hi, Math.ceil(y)); });
+  return [lo, hi];
+}
+function ksBase(xr, yr) { return { x: { min: xr[0], max: xr[1], box: 2 }, y: { min: yr[0], max: yr[1], box: 2 } }; }
+/* Steigungsdreieck ab (x0|y0): q nach rechts, p nach oben/unten (blau, mit Zahlen) */
+function triangle(x0, y0, m) {
+  var p = m.n, q = m.d, x1 = x0 + q, y1 = y0 + p;
+  return { lines: [{ x1: x0, y1: y0, x2: x1, y2: y0, w: 3 }, { x1: x1, y1: y0, x2: x1, y2: y1, w: 3 }],
+    texts: [{ x: x0 + q / 2, y: p > 0 ? y0 - 0.42 : y0 + 0.14, t: String(q), anchor: 'middle' },
+      { x: x1 + 0.14, y: y0 + p / 2 - 0.12, t: String(p).replace('-', '−'), anchor: 'start' }] };
+}
+/* Startpunkt fürs Steigungsdreieck: ganzzahlig auf der Geraden und ganz im Bild, (0|n) bevorzugt */
+function triStart(m, n, xr, yr) {
+  var c = [0, -1, 1, -2, 2, -3, 3];
+  for (var i = 0; i < c.length; i++) {
+    var x0 = c[i] * m.d, y0 = m.mul(x0).add(n);
+    if (!y0.isInt()) continue;
+    var x1 = x0 + m.d, y1 = y0.v() + m.n;
+    if (x0 >= xr[0] && x1 <= xr[1] && Math.min(y0.v(), y1) >= yr[0] && Math.max(y0.v(), y1) <= yr[1]) return [x0, y0.v()];
+  }
+  return null;
+}
+
+/* ---------- Steigungen nach Schwierigkeit ---------- */
+function fracSlope(R, dens, maxAbs) {
+  var q, p;
+  do { q = R.pick(dens); p = R.nz(-maxAbs * q, maxAbs * q); } while (gcd(p, q) !== 1 || p % q === 0);
+  return F(p, q);
+}
+
+/* ---------- Aufgabentypen ---------- */
+// kind: calc = Rechenfeld · draw = Wertetabelle + leeres Koordinatensystem · read = Koordinatensystem mit Graph + Rechenfeld
+// tx: Aufgabe ist Text (darf umbrechen)
+var TYPES = [
+  { id: 'L1', name: 'Steigung und y-Achsenabschnitt', kind: 'calc', txt: 'Gib die Steigung $m$ und den y-Achsenabschnitt $n$ an.' },
+  { id: 'L2', name: 'Graph zeichnen', kind: 'draw', txt: 'Lege eine Wertetabelle an und zeichne den Graphen.' },
+  { id: 'L3', name: 'Funktionsgleichung ablesen', kind: 'read', txt: 'Gib die Funktionsgleichung der Geraden an.' },
+  { id: 'L4', name: 'Gerade aus Punkt und Steigung', kind: 'calc', txt: 'Bestimme die Funktionsgleichung der Geraden mit der Steigung $m$ durch den Punkt $P$.' },
+  { id: 'L5', name: 'Gerade durch zwei Punkte', kind: 'calc', txt: 'Bestimme die Funktionsgleichung der Geraden durch die Punkte $A$ und $B$.' },
+  { id: 'L6', name: 'Nullstelle', kind: 'calc', txt: 'Berechne die Nullstelle der Funktion.' },
+  { id: 'L7', name: 'Punktprobe', kind: 'calc', txt: 'Prüfe, ob der Punkt $P$ auf dem Graphen von $f$ liegt.' },
+  { id: 'L8', name: 'Schnittpunkt zweier Geraden', kind: 'calc', txt: 'Berechne den Schnittpunkt der Geraden $f$ und $g$.', tx: true },
+  { id: 'L9p', name: 'Parallele Gerade', kind: 'calc', txt: 'Bestimme die Gleichung der Geraden $g$, die parallel zu $f$ ist und durch den Punkt $P$ verläuft.', tx: true },
+  { id: 'L9n', name: 'Normale', kind: 'calc', txt: 'Bestimme die Gleichung der Normalen $g$ zu $f$ durch den Punkt $P$. Die Normale steht senkrecht auf $f$: $m_f \\cdot m_g = -1$.', tx: true },
+  { id: 'L10', name: 'Steigung in Prozent', kind: 'calc', txt: 'Rechne mit der Steigung in Prozent: $12\\,\\%$ Steigung heißt $m = 0{,}12$.', tx: true },
+  { id: 'L11', name: 'Steigungswinkel', kind: 'calc', txt: 'Berechne den Steigungswinkel $\\alpha$ bzw. die Steigung $m$. Es gilt $\\tan \\alpha = m$.', tx: true },
+  { id: 'L12', name: 'Anwendung', kind: 'calc', txt: 'Löse die Anwendungsaufgabe.', tx: true }
+];
+var TIDX = {}; TYPES.forEach(function (t, i) { TIDX[t.id] = i; });
+
+var GEN = {};
+
+GEN.L1 = function (R, d) {
+  var m, n, st = 'f', nFirst = false;
+  if (d === 0) { m = F(R.nz(-5, 5)); n = F(R.int(-9, 9)); }
+  else if (d === 1) {
+    if (R.f() < 0.6) { m = fracSlope(R, [2, 3, 4, 5], 2); n = F(R.int(-9, 9)); }
+    else { m = F(R.nz(-5, 5)); n = F(R.nz(-9, 9)); nFirst = true; }
+  } else { m = F(R.pick([-15, -5, -3, 3, 5, 15, 25, -25]), 10); n = F(R.nz(-19, 19), 2); st = 'd'; nFirst = R.f() < 0.5; }
+  var c = new Ctx(); c.line(['m', 'm = ' + T(m, st) + ', \\quad n = ' + T(n, st)]);
+  return { q: '$' + fnTex('f', m, n, st, nFirst) + '$', sol: c.rows, giv: { m: m.v(), n: n.v() }, ans: { m: m.v(), n: n.v() } };
+};
+
+GEN.L2 = function (R, d, tr) {
+  var m, n, st = 'f', nFirst = false;
+  if (d === 0) { m = F(R.nz(-2, 2)); n = F(R.int(-2, 2)); }
+  else if (d === 1 || R.f() < 0.5) { var q = R.pick([2, 3]); m = F(R.pick(q === 2 ? [1, -1, 3, -3] : [1, -1, 2, -2]), q); n = F(R.int(-2, 2)); }
+  else { m = F(R.pick([1, -1, 3, -3]), 2); n = F(R.nz(-2, 3)); st = 'd'; nFirst = true; }
+  var fn = function (x) { return m.v() * x + n.v(); }, xr = [-3, 3];
+  var xs = (m.d === 3 ? [-3, 0, 3] : [-3, -2, -1, 0, 1, 2, 3]).filter(function (x) { return Math.abs(fn(x)) <= 4; });
+  var ys = xs.map(function (x) { return m.mul(x).add(n); });
+  var yr = yRange(fn, -3, 3, ys.map(function (y) { return y.v(); }));
+  var base = ksBase(xr, yr), sl = Object.assign({}, base, { lsg: true, graphs: [{ f: fn, label: 'f', at: labelAt(fn, xr, yr) }],
+    points: [], lines: [], texts: [] });
+  xs.forEach(function (x, i) { var y = ys[i].v(); if (y >= yr[0] && y <= yr[1]) sl.points.push({ x: x, y: y }); });
+  var s0 = triStart(m, n, xr, yr); if (s0) { var tri = triangle(s0[0], s0[1], m); sl.lines = tri.lines; sl.texts = tri.texts; }
+  return { q: '$' + fnTex('f', m, n, st, nFirst) + '$', sol: [], tab: { xs: xs.map(String), ys: ys.map(function (y) { return (rel(y, tr) === '=' ? '' : '\\approx ') + res(y, tr, 'd'); }) },
+    ks: { a: base, l: sl }, giv: { m: m.v(), n: n.v(), xs: xs }, ans: { ys: ys.map(function (y) { return y.v(); }) } };
+};
+/* Platz für den Namen des Graphen: rechts oben am Rand des sichtbaren Teils */
+function labelAt(fn, xr, yr) {
+  for (var x = xr[1] - 0.4; x > xr[0]; x -= 0.25) { var y = fn(x); if (y > yr[0] + 0.5 && y < yr[1] - 0.5) return [x + 0.15, y + 0.25]; }
+  return [xr[0] + 0.2, yr[1] - 0.4];
+}
+
+GEN.L3 = function (R, d, tr) {
+  var m, n, A, B, q, p;
+  if (d < 2) {
+    if (d === 0) m = F(R.pick([1, -1, 2, -2, 3, -3])); else { q = R.pick([2, 3]); m = F(R.pick(q === 2 ? [1, -1, 3, -3] : [1, -1, 2, -2]), q); }
+    n = F(R.int(-2, 2)); A = [F(0), n]; B = [F(m.d), n.add(m.n)];
+  } else {
+    do { q = R.pick([2, 3]); p = R.pick(q === 2 ? [1, -1, 3, -3] : [1, -1, 2, -2]); m = F(p, q); var x1 = R.pick([-3, -2, -1, 1]); var y1 = F(R.int(-2, 2)); n = y1.sub(m.mul(x1)); A = [F(x1), y1]; B = [F(x1 + q), y1.add(p)]; }
+    while (n.isInt() || B[0].v() > 3 || B[0].v() === 0 || Math.abs(n.v()) > 3.5 || Math.abs(B[1].v()) > 4);
+  }
+  var fn = function (x) { return m.v() * x + n.v(); }, xr = [-3, 3];
+  var ys = [A[1].v(), B[1].v(), 0], yr = [Math.floor(Math.min.apply(null, ys)) - 1, Math.ceil(Math.max.apply(null, ys)) + 1];   // nur so hoch wie nötig
+  var base = ksBase(xr, yr), ga = Object.assign({}, base, { graphs: [{ f: fn }] });
+  var gl = Object.assign({}, base, { lsg: true, graphs: [{ f: fn, col: INK }], points: [{ x: A[0].v(), y: A[1].v() }, { x: B[0].v(), y: B[1].v() }] });
+  var tri = triangle(A[0].v(), A[1].v(), m); gl.lines = tri.lines; gl.texts = tri.texts;
+  var c = new Ctx(), dy = B[1].sub(A[1]), dx = B[0].sub(A[0]);
+  if (d < 2) {
+    c.line(['t', 'Schnittpunkt mit der y-Achse: '], ['m', 'n = ' + T(n)]);
+    var fr = '\\frac{' + T(dy) + '}{' + T(dx) + '}';
+    c.row('m', '\\frac{\\Delta y}{\\Delta x} = ' + fr + (T(m) !== fr ? ' = ' + T(m) : ''));
+  } else {
+    c.line(['t', 'Zwei Gitterpunkte ablesen: '], ['m', pt('A', A[0], A[1]) + ', \\; ' + pt('B', B[0], B[1])]);
+    c.row('m', '\\frac{' + T(B[1]) + ' - ' + PT(A[1]) + '}{' + T(B[0]) + ' - ' + PT(A[0]) + '} = ' + T(m));
+    insertN(c, m, A[0], A[1], 'f');
+  }
+  c.line(['m', fnTex('f', m, n, 'f')]);
+  return { q: '', sol: c.rows, ks: { a: ga, l: gl }, giv: { A: [A[0].v(), A[1].v()], B: [B[0].v(), B[1].v()] }, ans: { m: m.v(), n: n.v() } };
+};
+
+GEN.L4 = function (R, d) {
+  var m, x0, y0, st = 'f';
+  if (d === 0) { m = F(R.nz(-5, 5)); x0 = F(R.nz(-4, 4)); y0 = m.mul(x0).add(R.int(-8, 8)); }
+  else if (d === 1) { m = fracSlope(R, [2, 3, 4], 2); x0 = F(m.d * R.nz(-2, 2)); y0 = m.mul(x0).add(R.int(-6, 6)); }
+  else if (R.f() < 0.5) { do { m = fracSlope(R, [2, 3, 4, 5], 2); x0 = F(R.nz(-4, 4)); } while (x0.n % m.d === 0); y0 = F(R.int(-5, 5)); }
+  else { m = F(R.pick([-3, -1, 1, 3]), 2); x0 = F(R.pick([-7, -5, -3, -1, 1, 3, 5, 7]), 2); y0 = F(R.int(-5, 5)); st = 'd'; }
+  var c = new Ctx(), n = insertN(c, m, x0, y0, st);
+  c.line(['m', fnTex('f', m, n, st)]);
+  return { q: '$m = ' + T(m, st) + ', \\; ' + pt('P', x0, y0, false, st) + '$', sol: c.rows, giv: { m: m.v(), P: [x0.v(), y0.v()] }, ans: { m: m.v(), n: n.v() } };
+};
+
+GEN.L5 = function (R, d) {
+  var m, x1, x2, y1, y2, st = 'f', j;
+  if (d === 0) { m = F(R.nz(-4, 4)); x1 = F(R.int(-4, 4)); do { x2 = x1.add(R.nz(-3, 3)); } while (Math.abs(x2.v()) > 6); var n0 = R.int(-6, 6); y1 = m.mul(x1).add(n0); y2 = m.mul(x2).add(n0); }
+  else {
+    m = fracSlope(R, d === 1 ? [2, 3, 4] : [2, 3, 4, 5], 2); j = R.pick([1, 2, -1]);
+    x1 = d === 1 ? F(R.int(-4, 4)) : F(R.pick([-7, -5, -3, -1, 1, 3, 5]), 2); y1 = F(R.int(-5, 5));
+    if (d === 2 && R.f() < 0.5) y1 = F(R.pick([-7, -5, -3, -1, 1, 3, 5, 7]), 2);
+    x2 = x1.add(m.d * j); y2 = y1.add(m.n * j); if (d === 2) st = 'd';
+  }
+  var c = new Ctx(), dy = y2.sub(y1), dx = x2.sub(x1), steps = [];
+  c.row('m', '\\frac{y_2 - y_1}{x_2 - x_1}');
+  steps.push('\\frac{' + T(y2, st) + ' - ' + PT(y1, st) + '}{' + T(x2, st) + ' - ' + PT(x1, st) + '}');
+  steps.push('\\frac{' + T(dy, st) + '}{' + T(dx, st) + '}');
+  steps.push(T(m, st));
+  steps.filter(function (s, i) { return i === 0 || s !== steps[i - 1]; }).forEach(function (s) { c.row('', s); });
+  var n = insertN(c, m, x1, y1, st);
+  c.line(['m', fnTex('f', m, n, st)]);
+  return { q: '$' + pt('A', x1, y1, false, st) + ', \\; ' + pt('B', x2, y2, false, st) + '$', sol: c.rows, giv: { A: [x1.v(), y1.v()], B: [x2.v(), y2.v()] }, ans: { m: m.v(), n: n.v() } };
+};
+
+GEN.L6 = function (R, d, tr) {
+  var m, x0, st = 'd';
+  if (d === 0) { m = F(R.nz(-5, 5)); x0 = F(R.nz(-6, 6)); }
+  else if (d === 1) {
+    if (R.f() < 0.5) { m = F(R.pick([2, 4, -2, -4, 5, -5])); x0 = F(R.pick([-9, -7, -5, -3, -1, 1, 3, 5, 7, 9]), 2); }
+    else { m = fracSlope(R, [2, 3, 4], 2); x0 = F(m.d * R.nz(-3, 3)); st = 'f'; }
+  } else { m = fracSlope(R, [2, 3, 4, 5], 2); do { x0 = F(R.nz(-9, 9), R.pick([2, 3, 4, 5])); } while (x0.isInt()); st = 'f'; }
+  var n = m.mul(x0).neg(), c = new Ctx();
+  if (st === 'd' && !(terminating(n) && terminating(m))) st = 'f';
+  if (n.isZero()) { c.row('0', mxTex(m, st), divOp(m, st)); c.row('x', '0'); }
+  else {
+    c.row('0', linTex(m, n, st), opSub(n, st));
+    if (m.eq(1)) c.row('x', T(n.neg(), st));
+    else { c.row(T(n.neg(), st), mxTex(m, st), divOp(m, st)); c.row('x', res(x0, tr, st), '', rel(x0, tr)); }
+  }
+  c.line(['m', pt('N', x0, 0, tr, st)]);
+  return { q: '$' + fnTex('f', m, n, st) + '$', sol: c.rows, giv: { m: m.v(), n: n.v() }, ans: { x0: x0.v() } };
+};
+
+GEN.L7 = function (R, d) {
+  var m, n, x0, st = 'f';
+  if (d === 0) { m = F(R.nz(-4, 4)); x0 = F(R.nz(-5, 5)); }
+  else if (R.f() < 0.6) { m = fracSlope(R, [2, 3, 4], 2); x0 = F(m.d * R.nz(-2, 2)); }
+  else { m = F(R.pick([-15, -5, 5, 15, 25]), 10); x0 = F(R.nz(-6, 6)); st = 'd'; }
+  n = F(R.int(-6, 6));
+  var on = R.f() < 0.5, fx = m.mul(x0).add(n), y0 = on ? fx : fx.add(R.nz(-3, 3)), c = new Ctx();
+  c.row('f(' + T(x0, st) + ')', substTex(m, n, x0, st));
+  c.row('', T(fx, st));
+  if (on) c.line(['m', T(fx, st) + ' = ' + T(y0, st) + ' \\;\\Rightarrow'], ['t', ' P liegt auf dem Graphen.']);
+  else c.line(['m', T(fx, st) + ' \\neq ' + T(y0, st) + ' \\;\\Rightarrow'], ['t', ' P liegt nicht auf dem Graphen.']);
+  return { q: '$' + fnTex('f', m, n, st) + ', \\; ' + pt('P', x0, y0, false, st) + '$', sol: c.rows, giv: { m: m.v(), n: n.v(), P: [x0.v(), y0.v()] }, ans: { on: on } };
+};
+
+GEN.L8 = function (R, d, tr) {
+  var m1, m2, n1, n2, xs, ys, st = 'f', par = false;
+  if (d < 2) { xs = F(R.int(-4, 4)); ys = F(R.int(-5, 5)); m1 = F(R.nz(-4, 4)); do { m2 = F(R.nz(-4, 4)); } while (m2.eq(m1)); }
+  else if (R.f() < 0.2) { par = true; m1 = m2 = fracSlope(R, [2, 3], 2); n1 = F(R.int(-6, 6)); do { n2 = F(R.int(-6, 6)); } while (n2.eq(n1)); }
+  else { m1 = F(R.nz(-4, 4)); do { m2 = fracSlope(R, [2, 3, 4], 2); } while (m2.eq(m1)); xs = F(R.nz(-4, 4) * m2.d); if (R.f() < 0.4) xs = F(R.nz(-9, 9), 2); ys = F(R.int(-5, 5)); }
+  if (!par) { n1 = ys.sub(m1.mul(xs)); n2 = ys.sub(m2.mul(xs)); }
+  var c = new Ctx();
+  c.line(['m', 'f(x) = g(x)']);
+  c.row(linTex(m1, n1, st), linTex(m2, n2, st), opSubX(m2, st));
+  var dm = m1.sub(m2);
+  if (par) {
+    c.row(T(n1, st), T(n2, st));
+    c.line(['t', 'Widerspruch: gleiche Steigung, verschiedene y-Achsenabschnitte. Die Geraden sind parallel, es gibt keinen Schnittpunkt.']);
+    return { q: '$f(x) = ' + linTex(m1, n1, st) + '$ und $g(x) = ' + linTex(m2, n2, st) + '$', sol: c.rows, giv: { m1: m1.v(), n1: n1.v(), m2: m2.v(), n2: n2.v() }, ans: { par: true } };
+  }
+  var rhs = n2.sub(n1);
+  if (!n1.isZero()) c.row(linTex(dm, n1, st), T(n2, st), opSub(n1, st));
+  if (!dm.eq(1)) c.row(mxTex(dm, st), T(rhs, st), divOp(dm, st));
+  c.row('x', res(xs, tr), '', rel(xs, tr));
+  c.row('f(' + res(xs, tr) + ')', substTex(m1, n1, xs, st));
+  c.row('', res(ys, tr), '', rel(ys, tr));
+  c.line(['m', pt('S', xs, ys, tr)]);
+  return { q: '$f(x) = ' + linTex(m1, n1, st) + '$ und $g(x) = ' + linTex(m2, n2, st) + '$', sol: c.rows, giv: { m1: m1.v(), n1: n1.v(), m2: m2.v(), n2: n2.v() }, ans: { par: false, S: [xs.v(), ys.v()] } };
+};
+
+GEN.L9p = function (R, d) {
+  var m = d === 0 ? F(R.nz(-4, 4)) : fracSlope(R, [2, 3, 4], 2), nf = F(R.int(-6, 6)), x0 = F(m.d * R.nz(-2, 2)), y0;
+  do { y0 = m.mul(x0).add(R.int(-6, 6)); } while (y0.eq(m.mul(x0).add(nf)));
+  var c = new Ctx();
+  c.line(['t', 'parallel '], ['m', '\\Rightarrow m_g = m_f = ' + T(m)]);
+  var n = insertN(c, m, x0, y0, 'f');
+  c.line(['m', fnTex('g', m, n, 'f')]);
+  return { q: '$' + fnTex('f', m, nf, 'f') + ', \\; ' + pt('P', x0, y0) + '$', sol: c.rows, giv: { mf: m.v(), nf: nf.v(), P: [x0.v(), y0.v()] }, ans: { m: m.v(), n: n.v() } };
+};
+
+GEN.L9n = function (R, d) {
+  var mf = R.pick([F(2), F(-2), F(3), F(-3), F(4), F(-4), F(1, 2), F(-1, 2), F(1, 3), F(-1, 3), F(2, 3), F(-2, 3), F(3, 2), F(-3, 2), F(1), F(-1), F(1, 4), F(-3, 4)]);
+  var mg = F(-1).div(mf), nf = F(R.int(-6, 6)), x0 = F(mg.d * R.nz(-2, 2)), y0 = mg.mul(x0).add(R.int(-5, 5));
+  var c = new Ctx();
+  c.row('m_f \\cdot m_g', '-1');
+  c.row(T(mf) + ' \\cdot m_g', '-1', divOp(mf));
+  c.row('m_g', T(mg));
+  var n = insertN(c, mg, x0, y0, 'f');
+  c.line(['m', fnTex('g', mg, n, 'f')]);
+  return { q: '$' + fnTex('f', mf, nf, 'f') + ', \\; ' + pt('P', x0, y0) + '$', sol: c.rows, giv: { mf: mf.v(), nf: nf.v(), P: [x0.v(), y0.v()] }, ans: { m: mg.v(), n: n.v() } };
+};
+
+GEN.L10 = function (R, d) {
+  var v = R.int(0, d === 2 ? 2 : 1), c = new Ctx(), p, L, h, m, q;
+  if (v === 0) {
+    p = R.pick([3, 4, 5, 6, 8, 10, 12, 15, 20]); L = R.pick([100, 200, 250, 300, 400, 500, 800, 1000, 1200, 1500]); m = F(p, 100); h = m.mul(L);
+    q = 'Ein Verkehrsschild zeigt $' + p + '\\,\\%$ Steigung. Berechne den Höhenunterschied auf $' + L + '\\text{ m}$ waagerechter Strecke.';
+    c.row('m', p + '\\,\\% = ' + T(m, 'd'));
+    c.row('\\Delta y', 'm \\cdot \\Delta x = ' + T(m, 'd') + ' \\cdot ' + L + ' = ' + T(h, 'd'));
+    c.line(['t', 'Höhenunterschied: '], ['m', T(h, 'd') + '\\text{ m}']);
+  } else if (v === 1) {
+    if (R.f() < 0.5) { p = R.pick([4, 5, 6, 8, 10, 12, 15]); L = R.pick([200, 250, 400, 500, 800, 1000]); }
+    else { p = R.pick([5, 6, 8, 10, 12]); L = R.pick([2, 4, 5, 8, 10]); }
+    m = F(p, 100); h = m.mul(L);
+    q = (L < 100 ? 'Eine Rampe' : 'Eine Straße') + ' steigt auf $' + L + '\\text{ m}$ waagerechter Strecke um $' + T(h, 'd') + '\\text{ m}$. Berechne die Steigung in Prozent.';
+    c.row('m', '\\frac{\\Delta y}{\\Delta x} = \\frac{' + T(h, 'd') + '}{' + L + '} = ' + T(m, 'd'));
+    c.line(['m', 'm = ' + T(m, 'd') + ' = ' + p + '\\,\\%']);
+  } else {
+    p = R.pick([4, 5, 8, 10, 12, 16, 20, 25]); m = F(p, 100); L = R.pick([50, 100, 150, 200, 250, 300, 400, 500, 600]); h = m.mul(L);
+    q = 'Eine Straße hat $' + p + '\\,\\%$ Steigung und überwindet $' + T(h, 'd') + '\\text{ m}$ Höhe. Wie lang ist die waagerechte Strecke?';
+    c.row('m', p + '\\,\\% = ' + T(m, 'd'));
+    c.row('\\Delta x', '\\frac{\\Delta y}{m} = \\frac{' + T(h, 'd') + '}{' + T(m, 'd') + '} = ' + L);
+    c.line(['t', 'Waagerechte Strecke: '], ['m', L + '\\text{ m}']);
+  }
+  return { q: q, sol: c.rows, giv: { v: v, p: p, L: L, h: h.v() }, ans: { v: v, p: p, L: L, h: h.v() } };
+};
+
+var DEG = Math.PI / 180;
+GEN.L11 = function (R) {
+  var v = R.int(0, 2), c = new Ctx(), q, giv, ans;
+  if (v === 0) {
+    var m = R.pick([F(1, 5), F(1, 4), F(2, 5), F(1, 2), F(3, 4), F(4, 5), F(6, 5), F(3, 2), F(2), F(5, 2), F(3)]), n = F(R.int(-5, 5));
+    var a = Math.atan(m.v()) / DEG;
+    q = '$' + fnTex('f', m, n, 'd') + '$';
+    c.row('\\tan \\alpha', 'm = ' + T(m, 'd'));
+    c.row('\\alpha', '\\tan^{-1}(' + T(m, 'd') + ') \\approx ' + decStr(a, 2) + '^\\circ');
+    giv = { m: m.v() }; ans = { a: +a.toFixed(2) };
+  } else if (v === 1) {
+    var al = R.pick([10, 15, 20, 25, 30, 35, 40, 50, 55, 60, 70]), mv = Math.tan(al * DEG);
+    q = 'Eine Gerade hat den Steigungswinkel $\\alpha = ' + al + '^\\circ$. Berechne die Steigung $m$.';
+    c.row('m', '\\tan(' + al + '^\\circ) \\approx ' + decStr(mv, 2));
+    giv = { a: al }; ans = { m: +mv.toFixed(2) };
+  } else {
+    var p = R.pick([5, 6, 8, 10, 12, 15, 20, 25]), a2 = Math.atan(p / 100) / DEG;
+    q = 'Eine Straße hat $' + p + '\\,\\%$ Steigung. Berechne den Steigungswinkel $\\alpha$.';
+    c.row('m', p + '\\,\\% = ' + T(F(p, 100), 'd'));
+    c.row('\\alpha', '\\tan^{-1}(' + T(F(p, 100), 'd') + ') \\approx ' + decStr(a2, 2) + '^\\circ');
+    giv = { p: p }; ans = { a: +a2.toFixed(2) };
+  }
+  giv.v = v;
+  return { q: q, sol: c.rows, giv: giv, ans: ans };
+};
+
+GEN.L12 = function (R) {
+  var v = R.int(0, 2), c = new Ctx(), q, giv, ans;
+  if (v === 0) {
+    var g = F(R.pick([499, 799, 999, 1299]), 100), k = F(R.pick([5, 7, 9, 12]), 100), x = R.pick([60, 90, 120, 150, 200]), y = k.mul(x).add(g);
+    q = 'Ein Handytarif kostet $' + T(g, 'd') + '$ € im Monat und $' + T(k, 'd') + '$ € pro Minute. Stelle die Funktionsgleichung auf ($x$: Minuten, $y$: Kosten in €) und berechne die Kosten für $' + x + '$ Minuten.';
+    c.line(['m', fnTex('f', k, g, 'd')]);
+    c.row('f(' + x + ')', substTex(k, g, x, 'd') + ' = ' + T(y, 'd'));
+    c.line(['t', 'Kosten: '], ['m', T(y, 'd')], ['t', ' €']);
+    giv = { v: 0, g: g.v(), k: k.v(), x: x }; ans = { y: y.v() };
+  } else if (v === 1) {
+    var g1 = F(R.pick([35, 40, 45]), 10), k1 = F(R.pick([18, 20, 22, 25]), 10), km = R.int(5, 20), P = k1.mul(km).add(g1);
+    q = 'Ein Taxi kostet $' + T(g1, 'd') + '$ € Grundpreis und $' + T(k1, 'd') + '$ € pro Kilometer. Stelle die Funktionsgleichung auf ($x$: Kilometer, $y$: Preis in €) und berechne, wie weit man für $' + T(P, 'd') + '$ € fahren kann.';
+    c.line(['m', fnTex('f', k1, g1, 'd')]);
+    c.row(T(P, 'd'), linTex(k1, g1, 'd'), opSub(g1, 'd'));
+    c.row(T(P.sub(g1), 'd'), mxTex(k1, 'd'), divOp(k1, 'd'));
+    c.row('x', String(km));
+    c.line(['t', 'Strecke: '], ['m', String(km)], ['t', ' km']);
+    giv = { v: 1, g: g1.v(), k: k1.v(), P: P.v() }; ans = { x: km };
+  } else {
+    var pr = R.pick([[24, 15], [30, 25], [20, 25], [24, 20], [30, 15], [20, 20], [18, 15], [27, 15]]), h0 = F(pr[0]), r = F(pr[1], 10), t = h0.div(r);
+    q = 'Eine Kerze ist $' + pr[0] + '\\text{ cm}$ hoch und brennt pro Stunde $' + T(r, 'd') + '\\text{ cm}$ ab. Stelle die Funktionsgleichung auf ($x$: Stunden, $y$: Höhe in cm) und berechne, wann die Kerze abgebrannt ist.';
+    c.line(['m', fnTex('f', r.neg(), h0, 'd')]);
+    c.row('0', linTex(r.neg(), h0, 'd'), opSub(h0, 'd'));
+    c.row(T(h0.neg(), 'd'), mxTex(r.neg(), 'd'), divOp(r.neg(), 'd'));
+    c.row('x', T(t, 'd'));
+    c.line(['t', 'Abgebrannt nach '], ['m', T(t, 'd')], ['t', ' Stunden']);
+    giv = { v: 2, h0: h0.v(), r: r.v() }; ans = { x: t.v() };
+  }
+  return { q: q, sol: c.rows, giv: giv, ans: ans };
+};
+
+/* ---------- Grundlagen-Training (passend zu linearen Funktionen) ---------- */
+function bruchItem(R, d) {
+  if (d === 0) { var a = R.nz(-6, 6), b = R.int(2, 9), k = R.int(2, 4); if (gcd(a, b) !== 1) return null; return { q: '\\frac{' + a * k + '}{' + b * k + '}', s: ['= ' + T(F(a, b))] }; }
+  var x1 = R.int(-6, 6), x2 = R.int(-6, 6), y1 = R.int(-9, 9), y2 = R.int(-9, 9);
+  if (x1 === x2 || y1 === y2) return null;
+  var st = 'f';
+  if (d === 2) { x1 = F(x1, 2); x2 = F(x2, 2); y1 = F(y1); y2 = F(y2); st = 'd'; } else { x1 = F(x1); x2 = F(x2); y1 = F(y1); y2 = F(y2); }
+  var dy = y2.sub(y1), dx = x2.sub(x1), s = ['= \\frac{' + T(dy, st) + '}{' + T(dx, st) + '}', '= ' + T(dy.div(dx))];
+  if (s[0] === s[1]) s = [s[1]];
+  return { q: '\\frac{' + T(y2, st) + ' - ' + PT(y1, st) + '}{' + T(x2, st) + ' - ' + PT(x1, st) + '}', s: s };
+}
+function gleichungItem(R, d) {
+  var x = F(R.int(-9, 9)), a, b, c, e;
+  if (d === 0) { a = F(R.int(2, 9)); b = F(R.nz(-9, 9)); c = a.mul(x).add(b); return { q: linTex(a, b) + ' = ' + T(c), s: [mxTex(a) + ' = ' + T(c.sub(b)), 'x = ' + T(x)] }; }
+  if (d === 1) { a = F(R.nz(-6, 6)); do { c = F(R.nz(-6, 6)); } while (c.eq(a)); b = F(R.nz(-9, 9)); e = a.sub(c).mul(x).add(b);
+    return { q: linTex(a, b) + ' = ' + linTex(c, e), s: [linTex(a.sub(c), b) + ' = ' + T(e), mxTex(a.sub(c)) + ' = ' + T(e.sub(b)), 'x = ' + T(x)].filter(function (l, i, arr) { return i === 0 || l !== arr[i - 1]; }) }; }
+  a = fracSlope(R, [2, 3, 4], 2); b = F(R.nz(-9, 9)); x = F(a.d * R.nz(-3, 3)); c = a.mul(x).add(b);
+  return { q: linTex(a, b) + ' = ' + T(c), s: [mxTex(a) + ' = ' + T(c.sub(b)), 'x = ' + T(x)] };
+}
+function einsetzenItem(R, d) {
+  var m = d === 0 ? F(R.nz(-5, 5)) : d === 1 ? fracSlope(R, [2, 3, 4], 2) : F(R.pick([-15, -5, 5, 15, 25]), 10), n = F(R.int(-9, 9)), st = d === 2 ? 'd' : 'f';
+  var x0 = d === 1 ? F(m.d * R.nz(-3, 3)) : F(R.nz(-6, 6)), y = m.mul(x0).add(n);
+  return { q: 'f(x) = ' + linTex(m, n, st) + ';\\; f(' + T(x0) + ')', s: ['= ' + substTex(m, n, x0, st), '= ' + T(y, st)] };
+}
+var GRUND = {
+  bruch: { title: 'Berechne und kürze.', f: bruchItem },
+  gleichung: { title: 'Löse die Gleichung.', f: gleichungItem },
+  einsetzen: { title: 'Berechne den Funktionswert.', f: einsetzenItem, wide: true }   // Aufgabe ist breit: zwei nebeneinander
+};
+function makeGrund(R, type, d) {
+  var items = [], seen = {};
+  for (var i = 0; items.length < 4 && i < 80; i++) { var it = GRUND[type].f(R, d); if (it && !seen[it.q]) { seen[it.q] = 1; items.push(it); } }
+  return { type: type, title: GRUND[type].title, wide: !!GRUND[type].wide, items: items };
+}
+
+/* ---------- Welche Typen bei welcher Einstellung ---------- */
+// sp: 0 alles · 1 Zeichnen und Ablesen · 2 Rechnen
+var BY_D = [
+  ['L1', 'L2', 'L3', 'L4', 'L5', 'L6', 'L7'],
+  ['L1', 'L2', 'L3', 'L4', 'L5', 'L6', 'L7', 'L8', 'L9p', 'L10'],
+  ['L2', 'L3', 'L4', 'L5', 'L6', 'L8', 'L9n', 'L10', 'L11']
+];
+var DRAW = { L1: 1, L2: 1, L3: 1 };
+function available(sp, d, tr) {
+  return BY_D[d].filter(function (id) { return (sp === 0 || (sp === 1) === !!DRAW[id]) && (id !== 'L11' || tr); });
+}
+
+/* ---------- Blattnummer: 6 Stellen = Einstellungen + Variante ----------
+   art: 0 gemischt, 1 linear, 2 quadratisch (bisher nur linear gebaut) · sp: Schwerpunkt · d · tr · c: Index in CNT
+   ty: 0 = nach Einstellungen, 1 … 24 = nur ein Aufgabentyp (Hilfe: „Ganzes Arbeitsblatt“)
+   cfg = ty ? 216 + ((ty-1)*3 + d)*2 + tr)*4 + c : (((art*3 + sp)*3 + d)*2 + tr)*4 + c   →   792 Einstellungen
+   code = cfg * VAR + seed (sechsstellig) */
+var CNT = [4, 6, 8, 12], MAXTY = 24, NCFG = 216 + MAXTY * 24, VAR = Math.floor(1000000 / NCFG);
+function cfgOf(s) {
+  var tr = s.tr ? 1 : 0;
+  return s.ty ? 216 + (((s.ty - 1) * 3 + s.d) * 2 + tr) * 4 + s.c : (((s.art * 3 + s.sp) * 3 + s.d) * 2 + tr) * 4 + s.c;
+}
+function encode(s) { return String(cfgOf(s) * VAR + s.seed).padStart(6, '0'); }
+function decode(code) {
+  var n = parseInt(String(code).replace(/\D/g, ''), 10); if (isNaN(n) || n < 0 || n > 999999) return null;
+  var cfg = Math.floor(n / VAR), seed = n % VAR; if (cfg >= NCFG) return null;
+  var s = { art: 1, sp: 0, d: 0, tr: false, c: 0, ty: 0, seed: seed };
+  if (cfg >= 216) { var r = cfg - 216; s.c = r % 4; r = Math.floor(r / 4); s.tr = r % 2 === 1; r = Math.floor(r / 2); s.d = r % 3; s.ty = Math.floor(r / 3) + 1; if (s.ty > TYPES.length) return null; }
+  else { s.c = cfg % 4; cfg = Math.floor(cfg / 4); s.tr = cfg % 2 === 1; cfg = Math.floor(cfg / 2); s.d = cfg % 3; cfg = Math.floor(cfg / 3); s.sp = cfg % 3; s.art = Math.floor(cfg / 3); }
+  if (s.art !== 1) return null;            // gemischt und quadratisch: erst mit den Typen Q1–Q10
+  return s;
+}
+
+/* ---------- Ein ganzes Blatt ---------- */
+function makeTask(R, id, d, tr) { var t = GEN[id](R, d, tr); t.typ = id; t.d = d; return t; }
+function makeSheet(s) {
+  var code = encode(s), R = makeRng(s.seed * 7919 + parseInt(code, 10)), n = CNT[s.c], pairs = n / 2, i;
+  var sheet = { code: code, s: s, groups: [], grund: [] };
+  var list = [];
+  if (s.ty) { for (i = 0; i < pairs; i++) list.push(TYPES[s.ty - 1].id); }
+  else {
+    var av = available(s.sp, s.d, s.tr), pool = [];
+    var withApp = s.d === 2 && s.sp !== 1 && pairs >= 3 && R.f() < 0.5;      // Anwendung selten: nur Experte, nicht auf jedem Blatt
+    if (withApp) { pairs--; list.push('L12'); }
+    while (pool.length < pairs) pool = pool.concat(R.shuffle(av));
+    list = list.concat(pool.slice(0, pairs));
+  }
+  list.sort(function (a, b) { return TIDX[a] - TIDX[b]; });
+  var seen = {};
+  list.forEach(function (id) {
+    var g = sheet.groups.length && sheet.groups[sheet.groups.length - 1].typ === id ? sheet.groups[sheet.groups.length - 1] : null;
+    if (!g) { g = { typ: id, txt: TYPES[TIDX[id]].txt, items: [] }; sheet.groups.push(g); }
+    for (var k = 0; k < 2; k++) {
+      var t, key, tries = 0;
+      do { t = makeTask(R, id, s.d, s.tr || id === 'L11'); key = t.q + JSON.stringify(t.giv); tries++; } while (seen[key] && tries < 30);
+      seen[key] = 1; g.items.push(t);
+    }
+  });
+  var gn = { 4: 1, 6: 2, 8: 2, 12: 3 }[n], types = R.shuffle(['bruch', 'gleichung', 'einsetzen']);
+  for (i = 0; i < gn; i++) sheet.grund.push(makeGrund(R, types[i], s.d));
+  return sheet;
+}
+
+/* Ein einzelnes Beispiel desselben Typs (Hilfe) */
+function oneTask(id, d, tr, seed) { return makeTask(makeRng(seed), id, d, tr || id === 'L11'); }
+
+return { makeSheet: makeSheet, encode: encode, decode: decode, oneTask: oneTask, available: available,
+  TYPES: TYPES, TIDX: TIDX, CNT: CNT, VAR: VAR, NCFG: NCFG, F: F, makeRng: makeRng };
+})();
+if (typeof module !== 'undefined') module.exports = MT;
+
+</script>
+<script>
+{
+const {$,esc,seg}=MTC;
+const THEMA=3, BASE='../../';                 // Themen-Kennung in der Blattnummer (src/themen.js)
+const VER=MTC.thema(THEMA).version;            // Generator-Version (1 = ohne Buchstaben)
+const NR=()=>MTC.fmtNr(THEMA,sheet.code,VER);  // z. B. 3-482193
+const K=(t)=>{try{return katex.renderToString(t,{throwOnError:false})}catch(e){return esc(t)}};
+const KM=s=>s.split(/\$([^$]+)\$/).map((p,i)=>i%2?K(p):esc(p)).join('');
+const TY=id=>MT.TYPES[MT.TIDX[id]];
+const DIFF=['Basis','Standard','Experte'], SP=['Alles','Zeichnen und Ablesen','Rechnen'];
+const ABC='abcdefghijklmnop';
+
+let st={art:1,sp:0,d:1,tr:false,c:1,ty:0,seed:Math.floor(Math.random()*MT.VAR)};
+let anl=true, view='A', sheet=null, tasksIdx=[], sel=null;
+try{const sv=JSON.parse(localStorage.getItem('mathe-to-fu')||'null');if(sv&&typeof sv.sp==='number'){st=Object.assign(st,sv,{art:1,ty:0,seed:Math.floor(Math.random()*MT.VAR)});anl=sv.anl!==false}}catch(e){}
+
+/* ---------- Bedienelemente ---------- */
+function controls(){
+  seg('sArt',['Gemischt','Linear','Quadratisch'],()=>st.art,()=>{},i=>i!==1);
+  seg('sSp',SP,()=>st.ty?-1:st.sp,i=>{st.sp=i;st.ty=0;regen()});
+  seg('sD',DIFF,()=>st.d,i=>{st.d=i;st.ty=0;regen()});
+  seg('sT',['ohne Taschenrechner','mit Taschenrechner'],()=>st.tr?1:0,i=>{st.tr=i===1;regen()});
+  seg('sC',MT.CNT.map(String),()=>st.c,i=>{st.c=i;regen()});
+  seg('sA',['Aufgabenblatt','Lösungsblatt'],()=>view==='A'?0:1,i=>{view=i?'L':'A';controls();applyView()});
+  $('anl').checked=anl;
+}
+function save(){try{localStorage.setItem('mathe-to-fu',JSON.stringify(Object.assign({},st,{anl,ty:0})))}catch(e){}}
+function regen(newSeed){if(newSeed)st.seed=Math.floor(Math.random()*MT.VAR);save();controls();build()}
+
+/* ---------- Lösungsweg als HTML ---------- */
+function solHTML(rows){
+  const out=[];let grp=[];
+  const flush=()=>{if(!grp.length)return;
+    const body=grp.map(r=>`${r.l} &${r.rel} ${r.r}`+(r.op?` &\\quad& \\mid ${r.op}`:' &&')).join(' \\\\ ');
+    out.push('<div>'+K('\\begin{alignedat}{2}'+body+'\\end{alignedat}')+'</div>');grp=[]};
+  rows.forEach(r=>{ if(r.t==='row')grp.push(r); else {flush();out.push('<div>'+r.parts.map(p=>p[0]==='m'?K(p[1]):esc(p[1])).join('')+'</div>')} });
+  flush();return out.join('');
+}
+/* Wertetabelle (y-Zeile nur auf dem Lösungsblatt ausgefüllt) und Koordinatensysteme */
+const tabHTML=t=>`<table class="wt"><tr><td>${K('x')}</td>${t.tab.xs.map(x=>`<td>${K(x)}</td>`).join('')}</tr><tr><td>${K('y')}</td>${t.tab.ys.map(y=>`<td><span class="lv">${K(y)}</span></td>`).join('')}</tr></table>`;
+function ksDraw(t){if(!t.kA){t.kA=MTK.draw(t.ks.a);t.kL=MTK.draw(t.ks.l)}return Math.max(t.kA.h,t.kL.h)}
+const ksHTML=(t,h)=>{ksDraw(t);return `<div class="ks2"${h?` style="height:${h}mm"`:''}><div class="ka">${t.kA.svg}</div><div class="kl">${t.kL.svg}</div></div>`};   // h: gleiche Höhe in einer Zeile
+const qHTML=t=>t.q?KM(t.q):'';
+
+/* ---------- Blatt bauen ---------- */
+const PXMM=96/25.4, CAP=258;
+const meas=document.createElement('div');meas.className='show-lsg';meas.style.cssText='position:absolute;left:-9999px;top:0;visibility:hidden';
+meas.innerHTML='<div class="pg" style="height:auto"><div class="fd" id="mF" style="height:auto"><div class="ls" id="mL" style="position:static;padding:2.2mm 2mm 2mm 3mm"></div></div><div class="ct" id="mC" style="position:static;width:170mm;height:auto"></div></div>';
+document.body.appendChild(meas);
+function measure(html,wmm,gl){const f=$('mF'),l=$('mL');f.style.width=wmm+'mm';f.classList.toggle('gf',!!gl);l.innerHTML=html;return {h:l.offsetHeight/PXMM,w:l.scrollWidth/PXMM}}
+const c5=x=>Math.ceil(x/5)*5;
+function build(){
+  sheet=MT.makeSheet(st);
+  $('nr').innerHTML=`#${NR()}<span>${st.ty?'nur: '+esc(MT.TYPES[st.ty-1].name):'Linear · '+SP[st.sp]} · ${DIFF[st.d]} · ${st.tr?'mit':'ohne'} TR</span>`;
+  $('iCode').value='';
+  const items=[];let an=1;
+  sheet.groups.forEach(g=>{
+    const n=an++, kind=TY(g.typ).kind;
+    g.items.forEach((t,i)=>{t.label=n+ABC[i];t.kind=kind;t.html=solHTML(t.sol);t.need=t.sol.length?c5(measure(t.html,80).h+3):0});
+    for(let i=0;i<g.items.length;i+=2){const r=g.items.slice(i,i+2);
+      const min=kind==='draw'?0:Math.max(kind==='read'?20:35,...r.map(t=>t.need));
+      const kh=kind==='calc'?0:Math.max(...r.map(ksDraw));
+      items.push({k:'row',g,n,r,kind,first:i===0,min,kh})}
+  });
+  const gb=sheet.grund.map(g=>{g.items.forEach(x=>{x.html=x.s.map(l=>'<div>'+K(l)+'</div>').join('')});
+    const wide=g.wide||g.items.some(x=>measure(x.html,40,1).w>39.5);const w=wide?80:40;
+    return {g,w,need:Math.max(20,c5(Math.max(...g.items.map(x=>measure(x.html,w,1).h))+2))}});
+  const gItems=gb.map((x,i)=>({k:'gr',x,first:i===0,n:an+i}));
+  const head=headHTML();
+  // echte Höhen messen
+  const mc=$('mC');mc.innerHTML='<div class="it">'+head+'</div>'+items.concat(gItems).map(it=>'<div class="it">'+itemHTML(it)+'</div>').join('');
+  const hs=[...mc.children].map(e=>e.offsetHeight/PXMM);mc.innerHTML='';
+  const headH=hs[0];items.concat(gItems).forEach((it,i)=>it.h=hs[i+1]);
+  function paginate(gis){
+    const pages=[{items:[],used:headH}];
+    items.concat(gis).forEach(it=>{let cur=pages[pages.length-1];if(cur.used+it.h>CAP&&cur.items.length){cur={items:[],used:0};pages.push(cur)}
+      if(!cur.items.length&&it.k==='row'&&!it.first){it.first=true;it.cont=true;it.h+=7}
+      cur.items.push(it);cur.used+=it.h});
+    return pages;
+  }
+  let gis=gItems.slice(),pages=paginate(gis);
+  while(gis.length>1){const L=pages[pages.length-1];if(pages.length>1&&L.items.every(i=>i.k==='gr')&&L.used<0.5*CAP){gis.pop();pages=paginate(gis)}else break}
+  $('pages').innerHTML=pages.map((p,pi)=>`<div class="pg"><div class="hd"><span>Mathematik Klasse 10</span><span>Lineare Funktionen</span><span></span></div><div class="ct">${pi===0?head:''}${p.items.map(itemHTML).join('')}</div></div>`).join('');
+  applyView();fit();fill();chips();
+}
+function headHTML(){
+  const has=id=>sheet.groups.some(g=>g.typ===id);
+  let h=`<h1>${st.ty?'Übung: '+esc(MT.TYPES[st.ty-1].name):'Lineare Funktionen'}</h1>`;
+  h+=`<div class="info"><span>Schwierigkeit: ${DIFF[st.d]}</span><span>Hilfsmittel: ${st.tr?'mit':'ohne'} Taschenrechner</span></div>`;
+  if(anl){const L=[];
+    L.push('Lineare Funktion: '+K('y = f(x) = mx + n')+' mit Steigung '+K('m')+' und y-Achsenabschnitt '+K('n')+'.');
+    if(has('L4')||has('L5')||has('L9p')||has('L9n')||has('L3')&&st.d===2)L.push('Steigung aus zwei Punkten: '+K('m = \\frac{y_2 - y_1}{x_2 - x_1}')+'. Danach einen Punkt einsetzen und nach '+K('n')+' auflösen.');
+    if(has('L2'))L.push('Zeichnen: Wertetabelle anlegen (Tipp: Taschenrechner-Modus „Table“), Punkte eintragen, mit dem Lineal verbinden.');
+    if(has('L3'))L.push('Ablesen: '+K('n')+' an der y-Achse, '+K('m')+' mit dem Steigungsdreieck (nur Gitterpunkte benutzen).');
+    if(has('L6')||has('L8'))L.push('Nullstelle: '+K('f(x) = 0')+' setzen. Schnittpunkt: '+K('f(x) = g(x)')+' setzen.');
+    h+=`<div class="box"><b class="t">So gehst du vor</b><div>${L.map((l,i)=>'<b>'+(i+1)+'.</b> '+l).join('<br>')}</div></div>`}
+  return h;
+}
+function itemHTML(it){
+  let h='';
+  if(it.k==='row'){
+    if(it.first)h+=`<div class="auf"><b>Aufgabe ${it.n}</b>${it.cont?'(Fortsetzung)':KM(it.g.txt)}</div>`;
+    return h+'<div class="rw">'+it.r.map(t=>{
+      const tx=TY(t.typ).tx;
+      let c=`<div class="tk"><div class="tq${tx?' tx':''}">${t.label.slice(-1)})&nbsp;${qHTML(t)}</div>`;
+      if(t.kind==='draw')c+=tabHTML(t)+ksHTML(t,it.kh);
+      else{if(t.kind==='read')c+=ksHTML(t,it.kh);c+=`<div class="fd" data-min="${it.min}" style="width:80mm;height:${it.min}mm"><div class="ls">${t.html}</div></div>`}
+      return c+'</div>'}).join('')+'</div>';
+  }
+  const {g,w,need}=it.x;
+  if(it.first)h+='<div class="gr"><h2>Grundlagen-Training</h2></div>';
+  h+=`<div class="auf"><b>Aufgabe ${it.n}</b>${esc(g.title)}</div><div class="g4" style="flex-wrap:wrap;row-gap:3mm">`;
+  h+=g.items.map((x,i)=>`<div style="width:${w}mm"><div class="tq">${ABC[i]})&nbsp;${K(x.q)}</div><div class="fd gf" data-min="${need}" style="width:${w}mm;height:${need}mm"><div class="ls">${x.html}</div></div></div>`).join('');
+  return h+'</div>';
+}
+/* freien Platz jeder Seite auf die Rechenfelder verteilen (nur ganze Kästchen) */
+function fill(){
+  $('pages').querySelectorAll('.pg').forEach(pg=>{
+    const ct=pg.querySelector('.ct'),r=ct.getBoundingClientRect(),kids=[...ct.children];if(!kids.length)return;
+    const bottom=Math.max(...kids.map(k=>k.getBoundingClientRect().bottom)),k=262/r.height;
+    const free=(r.bottom-bottom)*k-3;
+    let fds=[...ct.querySelectorAll('.rw .fd')];const rows=new Set(fds.map(f=>f.closest('.rw')));
+    let n=rows.size,cap=400;
+    if(!n){fds=[...ct.querySelectorAll('.fd.gf')];n=new Set(fds.map(f=>Math.round(f.getBoundingClientRect().top))).size;cap=20}
+    if(!fds.length||free<5)return;
+    const unit=Math.min(cap,Math.floor(free/n/5)*5);if(unit<5)return;
+    fds.forEach(f=>f.style.height=(+f.dataset.min+unit)+'mm');
+  });
+}
+function applyView(){
+  $('pages').classList.toggle('show-lsg',view==='L');
+  $('pages').querySelectorAll('.hd span:last-child').forEach(el=>el.innerHTML=(view==='L'?'Lösung · ':'')+'<b>mathe-to</b>: #'+NR());
+}
+const fit=MTS.fitPages('pgwrap','pages');
+
+/* ---------- PDF erzeugen ---------- */
+let dl=null;
+const pdfTitle=mode=>`mathe-to #${NR()} ${mode==='L'?'Lösung':'Aufgaben'}`;
+function sheetHTML(mode){const prev=view;view=mode;applyView();const html=$('pages').innerHTML;view=prev;applyView();return html}
+const makePDF=mode=>MTS.makePDF(BASE,sheetHTML(mode),mode,pdfTitle(mode),(i,n)=>$('dlNote').textContent=`PDF wird erstellt … Seite ${i+1} von ${n}`);
+const PDF_MODE=true;   // eigene Website: echtes PDF · claude.ai-Vorschau: Druckdatei
+const sheetDoc=mode=>MTS.sheetDoc(BASE,sheetHTML(mode),mode,pdfTitle(mode));
+async function doPDF(mode,btn){
+  if(!PDF_MODE){const name=`mathe-to_${NR()}_${mode==='L'?'Loesung':'Aufgaben'}.html`;
+    if(!dl){$('dlNote').textContent='In dieser Vorschau ist Speichern nicht möglich.';return}
+    try{await dl.save({filename:name,data:sheetDoc(mode)});$('dlNote').textContent='Vorschau-Version: Die Datei öffnet beim Öffnen den Druckdialog. Auf der eigenen Website gibt es stattdessen direkt ein PDF.'}
+    catch(e){$('dlNote').textContent=e&&e.code==='declined'?'Abgebrochen.':'Speichern ging hier nicht.'}return}
+  const name=`mathe-to_${NR()}_${mode==='L'?'Loesung':'Aufgaben'}.pdf`;
+  btn.disabled=true;
+  try{
+    const bytes=await makePDF(mode);
+    if(dl){await dl.save({filename:name,data:bytes});$('dlNote').textContent='PDF gespeichert: '+name;}
+    else{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([bytes],{type:'application/pdf'}));a.download=name;document.body.appendChild(a);a.click();a.remove();$('dlNote').textContent='PDF erstellt: '+name;}
+  }catch(e){$('dlNote').textContent=e&&e.code==='declined'?'Abgebrochen.':'Das PDF konnte nicht erstellt werden.';}
+  finally{btn.disabled=false}
+}
+$('dlA').onclick=e=>doPDF('A',e.currentTarget);$('dlL').onclick=e=>doPDF('L',e.currentTarget);
+
+/* ---------- Hilfe ---------- */
+const EXPL={
+ L1:{e:'Die Gleichung steht in der Form $y = mx + n$.',s:['$m$ ist die Zahl vor dem $x$ (Steigung).','$n$ ist die Zahl ohne $x$ (y-Achsenabschnitt).','Vorzeichen mitnehmen. Steht nichts vor dem $x$, ist $m = 1$.'],a:'Bei $y = 4 - 0{,}5x$ ist $m = -0{,}5$ und $n = 4$. Die Reihenfolge spielt keine Rolle.'},
+ L2:{e:'Du sollst den Graphen der Geraden zeichnen.',s:['Wertetabelle: $x$-Werte einsetzen und $y$ ausrechnen. Tipp: Taschenrechner-Modus „Table“.','Die Punkte ins Koordinatensystem eintragen.','Mit dem Lineal durch die Punkte zeichnen und mit dem Steigungsdreieck kontrollieren.'],a:'Alle Punkte müssen auf einer Geraden liegen. Sonst hast du dich verrechnet.'},
+ L3:{e:'Der Graph einer Geraden ist gezeichnet.',s:['$n$ am Schnittpunkt mit der y-Achse ablesen.','Steigungsdreieck einzeichnen: $m = \\frac{\\Delta y}{\\Delta x}$ (nach oben positiv, nach unten negativ).','Gleichung aufschreiben: $y = f(x) = mx + n$.'],a:'Nur an Gitterpunkten ablesen. Liegt $n$ nicht auf einem Gitterpunkt, zwei Punkte ablesen und wie bei „Gerade durch zwei Punkte“ rechnen.'},
+ L4:{e:'Gegeben sind die Steigung $m$ und ein Punkt $P$.',s:['$m$ in $y = mx + n$ einsetzen.','Die Koordinaten von $P$ für $x$ und $y$ einsetzen.','Nach $n$ auflösen und die Gleichung aufschreiben.'],a:'Erst $x$, dann $y$: $P(2|5)$ heißt $x = 2$ und $y = 5$.'},
+ L5:{e:'Gegeben sind zwei Punkte der Geraden.',s:['Steigung: $m = \\frac{y_2 - y_1}{x_2 - x_1}$.','Einen Punkt und $m$ in $y = mx + n$ einsetzen.','Nach $n$ auflösen.'],a:'Oben und unten in derselben Reihenfolge subtrahieren. Negative Zahlen in Klammern.'},
+ L6:{e:'Gesucht ist die Stelle, an der der Graph die x-Achse schneidet.',s:['$f(x) = 0$ setzen.','Nach $x$ umstellen.','Nullstelle als Punkt angeben: $N(x|0)$.'],a:'An der Nullstelle ist $y = 0$, nicht $x = 0$.'},
+ L7:{e:'Liegt der Punkt auf dem Graphen?',s:['Die x-Koordinate von $P$ in $f(x)$ einsetzen.','Ausrechnen.','Mit der y-Koordinate von $P$ vergleichen.'],a:'Gleich ⇒ $P$ liegt auf dem Graphen. Ungleich ⇒ $P$ liegt nicht darauf.'},
+ L8:{e:'Gesucht ist der Punkt, in dem sich zwei Geraden schneiden.',s:['$f(x) = g(x)$ gleichsetzen.','Nach $x$ auflösen.','$x$ in $f$ einsetzen, um $y$ zu berechnen: $S(x|y)$.'],a:'Gleiche Steigung und verschiedenes $n$ ⇒ die Geraden sind parallel, es gibt keinen Schnittpunkt.'},
+ L9p:{e:'Parallele Geraden haben dieselbe Steigung.',s:['$m_g = m_f$.','$m$ und $P$ in $y = mx + n$ einsetzen.','Nach $n$ auflösen.'],a:'Nur $n$ ändert sich, die Steigung bleibt gleich.'},
+ L9n:{e:'Die Normale steht senkrecht auf $f$. Sie ist das Gegenstück zur Tangente.',s:['$m_f \\cdot m_g = -1$, also $m_g = -\\frac{1}{m_f}$.','$m_g$ und $P$ in $y = mx + n$ einsetzen.','Nach $n$ auflösen.'],a:'Kehrwert bilden und Vorzeichen wechseln: aus $2$ wird $-\\frac{1}{2}$.'},
+ L10:{e:'Verkehrsschilder geben die Steigung in Prozent an.',s:['Prozent als Dezimalzahl: $12\\,\\% = 0{,}12 = m$.','$m = \\frac{\\text{Höhenunterschied}}{\\text{waagerechte Strecke}}$.','Nach der gesuchten Größe umstellen.'],a:'$100\\,\\%$ Steigung heißt $45^\\circ$, nicht senkrecht.'},
+ L11:{e:'Der Steigungswinkel ist der Winkel zwischen Gerade und x-Achse.',s:['Es gilt $\\tan \\alpha = m$.','Winkel gesucht: $\\alpha = \\tan^{-1}(m)$ (Taschenrechner: SHIFT tan).','Steigung gesucht: $m = \\tan \\alpha$.'],a:'Der Taschenrechner muss auf Grad (DEG) stehen.'},
+ L12:{e:'Eine Sachaufgabe mit einem festen Betrag und einem Betrag pro Einheit.',s:['Fester Betrag (Grundpreis, Anfangshöhe) $= n$.','Betrag pro Einheit $= m$. Nimmt etwas ab, ist $m$ negativ.','Gleichung aufstellen, dann einsetzen oder nach $x$ umstellen.'],a:'Im Ergebnis die Einheit angeben.'}
+};
+function chips(){
+  const items=[];sheet.groups.forEach(g=>g.items.forEach(t=>items.push({lab:t.label,t})));
+  tasksIdx=items;sel=null;
+  $('chips').innerHTML=items.map((x,i)=>`<button type="button" data-i="${i}" aria-pressed="false">${esc(x.lab)}</button>`).join('');
+  $('card').innerHTML='';
+}
+$('chips').onclick=e=>{const b=e.target.closest('button');if(!b)return;sel=tasksIdx[+b.dataset.i];
+  $('chips').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));card(null)};
+function exampleHTML(t){
+  let h=`<h4>Neues Beispiel</h4><p>${KM(TY(t.typ).txt)}</p>${t.q?'<p>'+qHTML(t)+'</p>':''}`;
+  if(t.tab)h+=`<div class="show-lsg"><div class="pg" style="width:auto;height:auto;background:none">${tabHTML(t)}</div></div>`;
+  if(t.ks)h+=`<div>${MTK.draw(t.ks.l).svg}</div>`;
+  return h+(t.sol.length?`<div class="sol">${solHTML(t.sol)}</div>`:'');
+}
+function card(mode){
+  const x=sel;if(!x)return;const t=x.t,id=t.typ;
+  let h=`<div class="card"><div><b>Aufgabe ${esc(t.label)}:</b> ${KM(TY(id).txt)}${t.q?'<br>'+qHTML(t):''}</div>`;
+  h+=`<span class="typ">${esc(TY(id).name)} · ${DIFF[st.d]}</span>`;
+  h+=`<div class="row"><button class="btn o" data-m="e">Erklären lassen</button><button class="btn o" data-m="b">Zweites Beispiel</button><button class="btn o" data-m="w">Ganzes Arbeitsblatt</button></div>`;
+  if(mode==='e'){const E=EXPL[id];h+=`<div class="out"><h4>Worum geht es?</h4><p>${KM(E.e)}</p><h4>So gehst du vor</h4><ol>${E.s.map(s=>'<li>'+KM(s)+'</li>').join('')}</ol><h4>Achtung</h4><p>${KM(E.a)}</p></div>`}
+  if(mode==='b'){const e=MT.oneTask(id,st.d,st.tr,Math.floor(Math.random()*1e6));
+    h+=`<div class="out">${exampleHTML(e)}<div class="row"><button class="btn o" data-m="b">Noch ein Beispiel</button></div></div>`}
+  h+='</div>';$('card').innerHTML=h;
+}
+$('card').onclick=e=>{const b=e.target.closest('button[data-m]');if(!b)return;const m=b.dataset.m;
+  if(m==='w'){st.ty=MT.TIDX[sel.t.typ]+1;st.c=1;st.seed=Math.floor(Math.random()*MT.VAR);controls();build();window.scrollTo({top:0,behavior:'smooth'});return}
+  card(m)};
+
+/* ---------- Ereignisse ---------- */
+$('neu').onclick=()=>regen(true);
+$('anl').onchange=e=>{anl=e.target.checked;save();build()};
+/* Blatt öffnen: "3-482193" (oder nur "482193" für dieses Thema); Nummern anderer Themen führen zu deren Seite */
+function openNr(raw){
+  const p=MTC.parseNr(raw);
+  if(!p)return 'Bitte die Blattnummer eingeben, z. B. 3-482193.';
+  if(p.id!==null&&p.id!==THEMA){const t=MTC.thema(p.id);
+    if(t&&t.fertig){location.href=MTC.themaUrl(BASE,t,MTC.fmtNr(p.id,p.code,p.ver));return ''}
+    return t?`Das Thema „${t.titel}“ ist noch in Arbeit.`:'Diese Blattnummer gibt es nicht.'}
+  if(p.ver!==VER)return 'Diese Blattnummer gibt es nicht.';   // ältere Versionen: alten Generator nachladen (CLAUDE.md, Versionen)
+  const s=MT.decode(p.code);if(!s)return 'Diese Blattnummer gibt es nicht.';
+  st=s;controls();build();return 'Blatt #'+NR()+' geöffnet.';
+}
+$('fOpen').onsubmit=e=>{e.preventDefault();$('mOpen').textContent=openNr($('iCode').value)};
+window.__mt={pdf:async m=>{const b=await makePDF(m);let s='';for(let i=0;i<b.length;i+=8192)s+=String.fromCharCode.apply(null,b.subarray(i,i+8192));return btoa(s)},set:o=>{st=Object.assign(st,o);controls();build()},view:m=>{view=m;controls();applyView()},st:()=>st};
+MTC.themeCtl();controls();
+/* Link mit Blattnummer (z. B. aus der Startseite oder einem QR-Code): ?nr=3-482193 öffnet genau dieses Blatt */
+{const q=new URLSearchParams(location.search).get('nr');if(q){$('mOpen').textContent=openNr(q);history.replaceState(null,'',location.pathname)}}
+if(!sheet)build();
+(async()=>{try{if(window.claude&&claude.use){dl=await claude.use('downloads');}}catch(e){dl=null}
+})();
+}
+</script>
+</body>
+</html>

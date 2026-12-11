@@ -4,7 +4,7 @@
    Ursprung liegt auf einer Karolinie; Ränder wachsen von selbst, wenn Beschriftungen Platz brauchen.
 
    MTK.draw({
-     x: { min: 0, max: 2*Math.PI, pi: 2, box: 3 },      // Schritt π/2, ein Schritt = 3 Kästchen, Beschriftung π/2, π, 3π/2 …
+     x: { min: 0, max: 2*Math.PI, pi: 2, box: 3 },      // Schritt π/2, ein Schritt = 3 Kästchen, Beschriftung ½π, π, 3/2π … (π hinter dem Bruch)
      y: { min: -1.5, max: 1.5, step: .5, box: 1, every: 2 },   // Schritt 0,5 = 1 Kästchen, nur jede 2. Marke beschriften
      graphs: [{ f: Math.sin, label: 'f', at: [2, 1.1] }],
      points: [{ x: Math.PI/2, y: 1, label: 'H' }],
@@ -15,7 +15,8 @@
    Achse: min, max, step (Abstand der Marken), box (Kästchen je Schritt), every (jede n-te Marke beschriften),
           pi (Schritt = π/pi, Beschriftung in Vielfachen von π), deg (Beschriftung mit °), labels (false = keine Zahlen),
           name ('x', 'y', 't' …).
-   Weitere: pad (Kästchen Rand, Standard 1), grid (false = ohne eigenes Karo), zero (false = ohne „0“ am Ursprung),
+   Weitere: pad (Kästchen Rand, Standard 1), grid (false = ohne eigenes Karo),
+            zero (true/false: „0“ am Ursprung; Standard: nur wenn beschriftete Marken auf beiden Achsen mind. 1 cm auseinander),
             texts: [{ x, y, t, anchor, it }] */
 var MTK = (function () {
 'use strict';
@@ -31,11 +32,12 @@ const dflt = (v, d) => v === undefined || v === null ? d : v;
 /* Zahl mit Dezimalkomma, höchstens 4 Nachkommastellen (ohne Vorzeichen, das setzt lab()) */
 function num(v) { return String(+Math.abs(v).toFixed(4)).replace('.', ','); }
 
-/* Beschriftung der k-ten Marke: { neg, n, d } – d > 0 heißt Bruch n/d */
+/* Beschriftung der k-ten Marke: { neg, n, d, s } – d > 0 heißt Bruch n/d, s steht dahinter (π) */
 function tick(a, k) {
   if (a.pi) {
     const g = gcd(k, a.pi), n = k / g, d = a.pi / g;
-    return { neg: n < 0, n: (Math.abs(n) === 1 ? '' : Math.abs(n)) + 'π', d: d === 1 ? 0 : d };
+    if (d === 1) return { neg: n < 0, n: (Math.abs(n) === 1 ? '' : Math.abs(n)) + 'π', d: 0 };
+    return { neg: n < 0, n: String(Math.abs(n)), d: d, s: 'π' };                  // ½π, 3/2π: π hinter dem Bruch
   }
   const v = k * a.step;
   return { neg: v < 0 && Math.abs(v) > 1e-9, n: num(v) + (a.deg ? '°' : ''), d: 0 };
@@ -70,14 +72,17 @@ function draw(spec) {
     const body = esc(s).replace(/π/g, `<tspan font-family='${MATH}' font-style="italic">π</tspan>`).replace(/°/g, '<tspan dx="-3">°</tspan>');
     return `<text x="${r1(x)}" y="${r1(y)}"${anchor ? ` text-anchor="${anchor}"` : ''}${fs !== FS ? ` font-size="${fs}"` : ''}${o.it ? ` font-family='${MATH}' font-style="italic"` : ''}${o.col ? ` fill="${o.col}"` : ''}>${body}</text>`;
   }
-  const lw = l => l.d ? Math.max(tw(l.n, FF), tw(l.d, FF)) + 6 : tw(l.n, FS);   // Breite ohne Minus
+  const fw = l => Math.max(tw(l.n, FF), tw(l.d, FF)) + 6;                                     // Breite des Bruchs
+  const lw = l => l.d ? fw(l) + (l.s ? tw(l.s, FS) + 2 : 0) : tw(l.n, FS);                  // Breite ohne Minus
   /* Marken-Beschriftung, ym = senkrechte Mitte; 'middle': Zahl mittig (Minus hängt links davor), 'end': rechtsbündig */
   function lab(l, x, ym, anchor) {
     const bw = lw(l);
     const left = anchor === 'end' ? x - bw : x - bw / 2, c = left + bw / 2;
     let o = l.neg ? T(left - 1, ym + (l.d ? 8 : 11), '−', 'end') : '';
     if (!l.d) return o + T(c, ym + 11, l.n, 'middle');
-    return o + T(c, ym - 5, l.n, 'middle', { fs: FF }) + `<path d="M${r1(left + 1)} ${r1(ym)}H${r1(left + bw - 1)}" stroke="${INK}" stroke-width="2"/>` + T(c, ym + 22, l.d, 'middle', { fs: FF });
+    const w = fw(l), fc = left + w / 2, ml = l.neg ? 27 : 0;                    // weiße Fläche: Linien (z. B. Polstellen) laufen nicht durch den Bruch
+    return `<rect x="${r1(left - ml - 1)}" y="${r1(ym - 23)}" width="${r1(bw + ml + 2)}" height="50" fill="#fff"/>` + o + T(fc, ym - 5, l.n, 'middle', { fs: FF }) + `<path d="M${r1(left + 1)} ${r1(ym)}H${r1(left + w - 1)}" stroke="${INK}" stroke-width="2"/>` + T(fc, ym + 22, l.d, 'middle', { fs: FF })
+      + (l.s ? T(left + w + 2, ym + 8, l.s, 'start') : '');
   }
   const marks = a => { const k = []; for (let i = Math.ceil(a.min / a.step - 1e-9); i <= Math.floor(a.max / a.step + 1e-9); i++) k.push(i); return k; };
 
@@ -99,7 +104,8 @@ function draw(spec) {
     if (ay.labels && k % ay.every === 0) labs += lab(tick(ay, k), cx - 13, py, 'end');
   }
   if (tk) axes += `<path d="${tk}"/>`;
-  if (spec.zero !== false && ax.labels && ay.labels && ox === 0 && oy === 0) labs += T(cx - 8, cy + 36, '0', 'end');
+  const roomy = ax.box * ax.every >= 2 && ay.box * ay.every >= 2;                    // bei 5 mm je Einheit wird es am Ursprung zu eng
+  if (dflt(spec.zero, roomy) && ax.labels && ay.labels && ox === 0 && oy === 0) labs += T(cx - 8, cy + 36, '0', 'end');
   labs += T(xt, cy - 13, ax.name, 'end', { it: true }) + T(cx + 14, yt + 22, ay.name, 'start', { it: true });
 
   /* Graphen und Linien auf den Datenbereich zugeschnitten; darüber Achsen, Beschriftung (weißer Rand), Punkte */

@@ -91,6 +91,7 @@ code = cfg * 2314 + seed                          // seed 0 … 2313, sechsstell
 - **Jede Seite füllen:** freier Platz geht in die Rechenfelder. Keine halbleeren Seiten.
 - Aufgabenblätter schwarz-weiß mit wenig Blau als Akzent; Lösungen dunkelblau (#0f2a78) mit weißem Hintergrund je Zeile, damit „=“ und „−“ auf dem Gitter lesbar bleiben.
 - Schrift auf dem Blatt: KaTeX_Main (Computer-Modern-Optik wie LaTeX).
+- Koordinatensysteme (`MTK`): π-Achse als ½π, π, 3/2π, 2π (π steht **hinter** dem Bruch, nicht im Zähler). Bei 1 Einheit = 5 mm keine „0“ am Ursprung (zu eng), ab 1 cm schon.
 
 ## LaTeX-Vorgaben (Ordner `latex/`)
 

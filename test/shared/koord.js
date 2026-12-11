@@ -10,10 +10,10 @@ const fail = msg => { console.log('FEHLER Koordinatensystem:', msg); bad++; };
 const B = 50;
 
 /* Beschriftung der Marken */
-const lab = l => (l.neg ? '−' : '') + l.n + (l.d ? '/' + l.d : '');
+const lab = l => (l.neg ? '−' : '') + l.n + (l.d ? '/' + l.d : '') + (l.s || '');
 const pi2 = { pi: 2, step: Math.PI / 2 }, pi4 = { pi: 4, step: Math.PI / 4 };
-for (const [a, k, want] of [[pi2, 1, 'π/2'], [pi2, 2, 'π'], [pi2, 3, '3π/2'], [pi2, 4, '2π'], [pi2, -1, '−π/2'], [pi2, -2, '−π'],
-  [pi2, -3, '−3π/2'], [pi4, 2, 'π/2'], [pi4, 6, '3π/2'], [pi4, 5, '5π/4'], [{ pi: 3 }, 4, '4π/3'],
+for (const [a, k, want] of [[pi2, 1, '1/2π'], [pi2, 2, 'π'], [pi2, 3, '3/2π'], [pi2, 4, '2π'], [pi2, -1, '−1/2π'], [pi2, -2, '−π'],
+  [pi2, -3, '−3/2π'], [pi4, 2, '1/2π'], [pi4, 6, '3/2π'], [pi4, 5, '5/4π'], [{ pi: 3 }, 4, '4/3π'],
   [{ step: .5 }, 3, '1,5'], [{ step: .5 }, -1, '−0,5'], [{ step: .1 }, 3, '0,3'], [{ step: 100 }, -2, '−200'], [{ step: 90, deg: true }, 3, '270°']]) {
   count++; const got = lab(MTK.tick(a, k)); if (got !== want) fail(`Marke ${k} (${JSON.stringify(a)}): „${got}“ statt „${want}“`);
 }
@@ -82,6 +82,13 @@ for (const [name, s] of Object.entries(specs)) {
   }
   if (stack.length) fail(`${name}: offene Tags ${stack}`);
 }
+
+/* „0“ am Ursprung nur, wenn Platz ist (bei 5 mm je Einheit weglassen) */
+const zero = s => />0<\/text>/.test(MTK.svg(s));
+count += 3;
+if (zero({ x: { min: -3, max: 3 }, y: { min: -2, max: 2 } })) fail('„0“ bei 5 mm je Einheit nicht weggelassen');
+if (!zero({ x: { min: -3, max: 3, box: 2 }, y: { min: -2, max: 2, box: 2 } })) fail('„0“ bei 1 cm je Einheit fehlt');
+if (!zero({ x: { min: -3, max: 3 }, y: { min: -2, max: 2 }, zero: true })) fail('zero: true wirkt nicht');
 
 /* falsche Angaben werden gemeldet statt still falsch gezeichnet */
 count++; try { MTK.draw({ x: { min: 2, max: 1 }, y: {} }); fail('min > max wurde nicht gemeldet'); } catch (e) {}

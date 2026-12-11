@@ -9,3 +9,6 @@ latex/*.synctex.gz
 
 # Pauls Arbeitsblätter (Vorlagen für Generatoren) – nicht veröffentlichen, Repository ist öffentlich
 material/
+
+# Lokale Vorschauseiten der Bausteine (node build.js baut sie aus src/vorschau/)
+docs/vorschau/

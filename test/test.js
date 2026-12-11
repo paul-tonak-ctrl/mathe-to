@@ -28,6 +28,13 @@ for (const s of ['', '12345', '123-45', 'abc', '123456789']) { count++; if (MTC.
 if (MTC.fmtNr(1, '000123') !== '1-000123') fail('fmtNr');
 if (MTC.themaUrl('../../', MTC.thema(1), '1-000123') !== '../../10/gleichungen/?nr=1-000123') fail('themaUrl');
 
+/* Gemeinsame Bausteine */
+for (const f of fs.readdirSync(path.join(__dirname, 'shared'))) {
+  const r = require(`./shared/${f}`)();
+  console.log(`${r.name}: ${r.count} Prüfungen, ${r.bad} Fehler`);
+  count += r.count; bad += r.bad;
+}
+
 /* Jedes fertige Thema mit seinem eigenen Test */
 for (const k of THEMEN.klassen) for (const t of k.themen) {
   if (!t.fertig) continue;

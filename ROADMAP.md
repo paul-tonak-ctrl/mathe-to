@@ -22,7 +22,7 @@ Zeichen: `[ ]` offen · `[~]` begonnen · `[x]` erledigt · **(P)** = Paul muss 
 - [x] Handy: ganze Karos, saubere Brüche
 - [x] Startseite mit Klassenauswahl und Themenkacheln
 - [ ] Kleines **Logo/Favicon** (Tab-Symbol fehlt bisher), auch für den Startbildschirm des Handys
-- [ ] Gemeinsamer **Koordinatensystem-Baustein** (SVG, 5-mm-Raster) für Funktionen, trigonometrische Funktionen, Exponentialfunktionen
+- [x] Gemeinsamer **Koordinatensystem-Baustein** `src/shared/koord.js` (`MTK.draw`): SVG auf dem 5-mm-Karo, ganze Kästchen, π-Achse mit Brüchen, Gradmaß, Polstellen, Asymptoten, Punkte, Lösungsfarbe; Vorschau lokal unter `/vorschau/koord.html`. Feinschliff (Achsenlängen, Beschriftung) nach Pauls Trig-Material
 - [ ] Gemeinsamer **Skizzen-Baustein** für Dreiecke (Trigonometrie)
 - [ ] Kleine **Animationen** dort, wo sie beim Verstehen helfen (z. B. Einheitskreis → Sinuskurve); eigener Code, wenige KB, bei „Bewegung reduzieren“ aus
 - [ ] Gleichungen: in 3 von 600 Blättern (Experte, pq-Formel, mit TR) ragt eine Lösungszeile bis 3 mm über das Feld

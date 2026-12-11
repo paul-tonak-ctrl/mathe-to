@@ -22,9 +22,11 @@ Statische Web-App für Paul Tonaks Online-Mathematikunterricht Klasse 10 (ab 202
 | `src/shared/sheet.css` | Gemeinsames Blattlayout (wird als `<style id="sheetcss">` eingesetzt): A4, Kopfzeile, Karofelder, Lösungen |
 | `src/shared/core.js` | Gemeinsame Helfer (`MTC`): Knopfgruppen, Hell/Dunkel, Blattnummer mit Themen-Kennung |
 | `src/shared/sheet.js` | Gemeinsame Blatt-Werkzeuge (`MTS`): Verkleinern auf dem Handy (transform), PDF |
+| `src/shared/koord.js` | Koordinatensystem als SVG (`MTK.draw`): 5-mm-Karo, ganze Kästchen, π-/Grad-Achsen, Graphen, Punkte; nur auf Seiten einbinden, die es brauchen |
+| `src/vorschau/` | Vorschauseiten der Bausteine, gebaut nach `docs/vorschau/` (nur lokal, in `.gitignore`) |
 | `build.js` | Baut `docs/index.html` und `docs/<klasse>/<slug>/index.html` für jedes fertige Thema; setzt `/*@include …*/`, `/*GEN*/`, `%BASE%`, `%PDF%` ein |
 | `docs/` | Fertige Website, dazu gemeinsam `katex/` (KaTeX 0.16.47 + Schriften) und `lib/` (html-to-image, pdf-lib) |
-| `test/test.js` | Prüft Themenverzeichnis, Blattnummern mit Kennung und ruft `test/themen/<slug>.js` jedes fertigen Themas auf |
+| `test/test.js` | Prüft Themenverzeichnis, Blattnummern mit Kennung, die Bausteine (`test/shared/*.js`) und ruft `test/themen/<slug>.js` jedes fertigen Themas auf |
 | `serve.js` | Lokale Vorschau ohne Zusatzpakete |
 | `latex/` | Pauls LaTeX-Vorlagen (Merkblatt, Extra-Blatt, Übungsblätter) im mathe-to-Design |
 | `material/` | Pauls Arbeitsblätter je Thema als Vorlage für neue Generatoren – **nicht im Git** (`.gitignore`, Repository ist öffentlich) |

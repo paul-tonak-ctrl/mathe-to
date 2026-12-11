@@ -1,6 +1,7 @@
 // Baut die Website aus src/ nach docs/
 //   src/start/index.html                      ->  docs/index.html                     (Startseite)
 //   src/themen/<slug>/app.html + gen.js       ->  docs/<klasse>/<slug>/index.html     (jedes fertige Thema)
+//   src/vorschau/<name>.html                   ->  docs/vorschau/<name>.html          (nur lokal, nicht im Git: Bausteine ansehen)
 // Platzhalter: /*@include pfad*/ (Datei aus src/ einsetzen), /*GEN*/ (gen.js des Themas),
 //              %BASE% (relativer Weg zur Wurzel von docs/), %PDF% (true = echtes PDF)
 // Aufruf: node build.js
@@ -30,3 +31,7 @@ for (const k of THEMEN.klassen) for (const t of k.themen) {
   const dir = path.join(src, 'themen', t.slug);
   page(path.join(dir, 'app.html'), path.join(docs, String(k.k), t.slug, 'index.html'), '../../', path.join(dir, 'gen.js'));
 }
+
+/* Vorschauseiten für gemeinsame Bausteine (docs/vorschau/ steht in .gitignore und wird nicht veröffentlicht) */
+const vs = path.join(src, 'vorschau');
+if (fs.existsSync(vs)) for (const f of fs.readdirSync(vs)) if (f.endsWith('.html')) page(path.join(vs, f), path.join(docs, 'vorschau', f), '../');

@@ -94,6 +94,18 @@ Jede Änderung an einem Generator oder an der Kodierung verändert die Blätter 
 - **Grundlagen-Spirale:** jedes Blatt endet mit „Grundlagen-Training“ (20–30 %): Bruchterme, Klammern auflösen, binomische Formeln, Potenzgesetze, Terme zusammenfassen; je Aufgabe 4 Teilaufgaben a)–d).
 - **Hilfe zu einer Aufgabe:** Aufgabe wählen → Typ anzeigen → „Erklären lassen“, „Zweites Beispiel“ (mit Lösungsweg), „Ganzes Arbeitsblatt“ (nur dieser Typ).
 
+## Didaktische Regeln (Lineare und quadratische Funktionen, in Arbeit)
+
+Vollständiger Steckbrief (Aufgabentypen L1–L12, Q1–Q10, Stufen, Layout): Claude-Dokument „mathe-to – Steckbrief Lineare und quadratische Funktionen“ (https://claude.ai/artifact/AudaC35XrYRrYyhgCpGrfL). Pauls Festlegungen vom 11.12.2026:
+
+- Immer **y = f(x) = mx + n** (y-Achsenabschnitt **n**, beide Schreibweisen zusammen). Scheitelpunktform **y = f(x) = a(x − d)² + e**, S(d|e). Punkte P(2|5).
+- Senkrechte Geraden als **Normale** (m₁·m₂ = −1, Gegenstück zur Tangente), beim ersten Auftreten kurz erklärt; ab Experte.
+- Quadratische Ergänzung erst ab Standard. Nullstellen nur mit pq-Formel.
+- Graph zeichnen **mit Wertetabelle** und Tipp zum Taschenrechner-Modus **„Table“** (englisches Wort wie auf dem Rechner).
+- Schwerpunkt ist das **Rechnen**: Anwendungsaufgaben nur in Experte, höchstens 1–2 je Blatt, nicht auf jedem Blatt.
+- Dazu Steigung in Prozent (Straßen) und Steigungswinkel tan α = m (Brücke zur Trigonometrie).
+- Einstellungen: Funktionsart (gemischt/linear/quadratisch), Schwerpunkt (alles/Zeichnen und Ablesen/Rechnen), Schwierigkeit, TR, Anzahl.
+
 ## Design der Blätter
 
 - A4, Ränder oben 20 mm, unten 15 mm, links/rechts 20 mm. Kopfzeile: links „Mathematik Klasse 10“, Mitte Thema, rechts „**mathe-to**: #1-482193“ (auf der Lösung „Lösung · mathe-to: #…“), Linie 0,6 pt.

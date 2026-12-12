@@ -113,7 +113,7 @@ Vollständiger Steckbrief (Aufgabentypen L1–L12, Q1–Q10, Stufen, Layout): Cl
 - Kasten „So gehst du vor“ (blauer Rahmen #2d69af, hellblauer Hintergrund) ist optional.
 - Rechenfelder: 5-mm-Karos, **nur ganze Kästchen**, 80 mm breit (zwei nebeneinander) bzw. 40 mm (Grundlagen, vier nebeneinander). „Verfahren: ____“ unter der Aufgabe.
 - **Jede Seite füllen:** freier Platz geht in die Rechenfelder. Keine halbleeren Seiten.
-- Aufgabenblätter schwarz-weiß mit wenig Blau als Akzent; Lösungen dunkelblau (#0f2a78) mit weißem Hintergrund je Zeile, damit „=“ und „−“ auf dem Gitter lesbar bleiben.
+- Aufgabenblätter schwarz-weiß mit wenig Blau als Akzent; Lösungen dunkelblau (#0f2a78). Auf dem Lösungsblatt liegt ein weißer Schleier über dem **ganzen** Karofeld (60 %), die Linien sind nur ganz fein zu sehen; kein weißer Hintergrund je Zeile. Koordinatensysteme behalten ihr normales Karo.
 - Schrift auf dem Blatt: KaTeX_Main (Computer-Modern-Optik wie LaTeX).
 - Koordinatensysteme (`MTK`): π-Achse als ½π, π, 3/2π, 2π (π steht **hinter** dem Bruch, nicht im Zähler). Bei 1 Einheit = 5 mm keine „0“ am Ursprung (zu eng), ab 1 cm schon.
 

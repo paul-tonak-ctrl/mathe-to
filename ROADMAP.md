@@ -36,7 +36,8 @@ Zeichen: `[ ]` offen · `[~]` begonnen · `[x]` erledigt · **(P)** = Paul muss 
 ## 3. Aufbau und Technik
 
 - [x] Mehrseitiger Aufbau mit gemeinsamen Teilen, Blattnummer mit Themen-Kennung (`#1-482193`)
-- [ ] **PDF schneller machen**: 4 Seiten dauerten im Test ca. 19 s (Bildauflösung prüfen, Seiten parallel vorbereiten)
+- [x] **PDF schneller machen**: eigener Weg ohne Bibliotheken, 4 Seiten in unter 2 s statt ca. 19 s (gleiche Auflösung, 288 dpi)
+- [ ] PDF auf iPhone/iPad (Safari) und Firefox prüfen
 - [x] **Versionierung der Blattnummer**: Buchstabe hinter der Kennung ab Version 2 (`#1b-482193`), `version`/`eingefroren` in `src/themen.js`, Schnappschuss-Test in `test/snapshots/` (CLAUDE.md, Versionen)
 - [ ] **(P)** Bescheid geben, sobald Schüler ein Thema nutzen → `eingefroren: true`
 - [ ] Lader für alte Generator-Versionen (`gen-v<N>.js` nachladen), sobald die erste Version 2 nötig wird

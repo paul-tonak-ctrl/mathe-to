@@ -22,4 +22,4 @@ Auf github.com im Repository: **Settings → Pages → Build and deployment → 
 
 ## Lizenzen der mitgelieferten Bibliotheken
 
-KaTeX (MIT), html-to-image (MIT), pdf-lib (MIT) – Lizenztexte liegen in `docs/katex/` und `docs/lib/`.
+KaTeX (MIT), pdf-lib (MIT) – Lizenztexte liegen in `docs/katex/` und `docs/lib/`.

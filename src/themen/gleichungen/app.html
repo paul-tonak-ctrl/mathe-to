@@ -210,7 +210,7 @@ const fit=MTS.fitPages('pgwrap','pages');
 let dl=null;
 const pdfTitle=mode=>`mathe-to #${NR()} ${mode==='L'?'Lösung':'Aufgaben'}`;
 function sheetHTML(mode){const prev=view;view=mode;applyView();const html=$('pages').innerHTML;view=prev;applyView();return html}
-const makePDF=mode=>MTS.makePDF(BASE,sheetHTML(mode),mode,pdfTitle(mode),(i,n)=>$('dlNote').textContent=`PDF wird erstellt … Seite ${i+1} von ${n}`);
+const makePDF=mode=>MTS.makePDF(sheetHTML(mode),mode,pdfTitle(mode),(i,n)=>$('dlNote').textContent=`PDF wird erstellt … Seite ${i+1} von ${n}`);
 const PDF_MODE=%PDF%;   // eigene Website: echtes PDF · claude.ai-Vorschau: Druckdatei
 const sheetDoc=mode=>MTS.sheetDoc(BASE,sheetHTML(mode),mode,pdfTitle(mode));
 async function doPDF(mode,btn){

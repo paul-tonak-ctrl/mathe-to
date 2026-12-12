@@ -298,39 +298,73 @@ function fitPages(wrapId, pagesId) {
   return fit;
 }
 
-/* PDF: Bibliotheken erst beim ersten Klick laden (Seite bleibt schnell) */
-const loadJS = src => new Promise((ok, no) => { const e = document.createElement('script'); e.src = src; e.onload = ok; e.onerror = () => no(new Error(src)); document.head.appendChild(e); });
-let fontCSS = null;
-async function fontEmbed(base) {
-  if (fontCSS) return fontCSS;
-  const css = await (await fetch(base + 'katex/katex.min.css')).text();
-  const faces = css.match(/@font-face\{[^}]*\}/g) || [];
-  const out = [];
-  for (const f of faces) {
-    const m = /url\((fonts\/[^)]+\.woff2)\)/.exec(f); if (!m) continue;
-    const buf = await (await fetch(base + 'katex/' + m[1])).arrayBuffer(); let bin = ''; const u = new Uint8Array(buf);
-    for (let i = 0; i < u.length; i += 8192) bin += String.fromCharCode.apply(null, u.subarray(i, i + 8192));
-    out.push(f.replace(/src:[^;}]*/, 'src:url(data:font/woff2;base64,' + btoa(bin) + ') format("woff2")'));
+/* PDF ohne Bibliotheken: Jede Seite wird als SVG mit eingebettetem HTML gezeichnet, als JPEG gespeichert und in ein
+   einfaches PDF gesetzt. Das Stylesheet der Seite wird als Ganzes mitgegeben – nicht die berechneten Stile jedes
+   einzelnen Elements (das waren 18 MB je Seite und dauerte Sekunden). */
+const PW = 794, PH = 1123, SCALE = 3;                       // A4 in CSS-Pixeln; 3 = 288 dpi
+const fontData = {};                                        // schon eingebettete Schriften (Adresse -> data:-URL)
+const dataURL = blob => new Promise((ok, no) => { const r = new FileReader(); r.onload = () => ok(r.result); r.onerror = no; r.readAsDataURL(blob); });
+/* alle Regeln der Seite, dazu nur die Schriften, die auf dem Blatt wirklich vorkommen */
+async function pageCSS() {
+  const clean = s => s.replace(/["']/g, '').toLowerCase(), weight = w => w === 'bold' ? '700' : w === 'normal' ? '400' : w;
+  const key = f => [clean(f.family), weight(f.weight), f.style].join('|');
+  const used = new Set([...document.fonts].filter(f => f.status === 'loaded').map(key));
+  const css = [], faces = [];
+  for (const sh of document.styleSheets) for (const r of sh.cssRules) {
+    if (r.type !== CSSRule.FONT_FACE_RULE) { css.push(r.cssText); continue; }
+    const g = n => r.style.getPropertyValue(n), m = /url\(["']?([^"')]+\.woff2)["']?\)/.exec(g('src'));
+    if (m && used.has(key({ family: g('font-family'), weight: g('font-weight') || '400', style: g('font-style') || 'normal' })))
+      faces.push({ url: new URL(m[1], sh.href || location.href).href, head: 'font-family:' + g('font-family') + ';font-weight:' + (g('font-weight') || 400) + ';font-style:' + (g('font-style') || 'normal') });
   }
-  return fontCSS = out.join('\n');
+  const ff = await Promise.all(faces.map(async f => {
+    if (!fontData[f.url]) { const res = await fetch(f.url); if (!res.ok) throw new Error(f.url); fontData[f.url] = await dataURL(await res.blob()); }
+    return '@font-face{' + f.head + ';src:url(' + fontData[f.url] + ') format("woff2")}';
+  }));
+  return ff.join('\n') + '\n' + css.join('\n');
+}
+async function pageJPEG(pg, css, cls) {
+  const box = document.createElement('div'); box.className = cls;
+  const st = document.createElement('style'); st.textContent = css; box.append(st, pg.cloneNode(true));
+  const svg = '<svg xmlns="http://www.w3.org/2000/svg" width="' + PW * SCALE + '" height="' + PH * SCALE + '" viewBox="0 0 ' + PW + ' ' + PH + '"><foreignObject width="100%" height="100%">' + new XMLSerializer().serializeToString(box) + '</foreignObject></svg>';
+  const img = new Image(); img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg); await img.decode();
+  const c = document.createElement('canvas'); c.width = PW * SCALE; c.height = PH * SCALE;
+  const x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); x.drawImage(img, 0, 0, c.width, c.height);
+  const blob = await new Promise(ok => c.toBlob(ok, 'image/jpeg', .9)); if (!blob) throw new Error('JPEG');
+  const out = { w: c.width, h: c.height, data: new Uint8Array(await blob.arrayBuffer()) };
+  c.width = c.height = 0;                                   // Speicher sofort freigeben (iPhone)
+  return out;
+}
+/* PDF nur aus ganzseitigen JPEG-Bildern (A4) */
+function pdfFile(imgs, title) {
+  const enc = new TextEncoder(), parts = [], pos = []; let len = 0;
+  const put = d => { const u = typeof d === 'string' ? enc.encode(d) : d; parts.push(u); len += u.length; };
+  const obj = (n, body, data) => { pos[n] = len; put(n + ' 0 obj\n' + body); if (data) { put('\nstream\n'); put(data); put('\nendstream'); } put('\nendobj\n'); };
+  const hex = t => '<FEFF' + [...Array(t.length).keys()].map(i => t.charCodeAt(i).toString(16).padStart(4, '0')).join('').toUpperCase() + '>';
+  put('%PDF-1.4\n'); put(new Uint8Array([37, 226, 227, 207, 211, 10]));
+  obj(1, '<</Type/Catalog/Pages 2 0 R>>');
+  obj(2, '<</Type/Pages/Count ' + imgs.length + '/Kids[' + imgs.map((_, i) => 4 + 3 * i + ' 0 R').join(' ') + ']>>');
+  obj(3, '<</Title' + hex(title) + '/Author' + hex('mathe-to') + '>>');
+  imgs.forEach((im, i) => {
+    const n = 4 + 3 * i, draw = enc.encode('q 595.28 0 0 841.89 0 0 cm /B Do Q');
+    obj(n, '<</Type/Page/Parent 2 0 R/MediaBox[0 0 595.28 841.89]/Resources<</XObject<</B ' + (n + 2) + ' 0 R>>>>/Contents ' + (n + 1) + ' 0 R>>');
+    obj(n + 1, '<</Length ' + draw.length + '>>', draw);
+    obj(n + 2, '<</Type/XObject/Subtype/Image/Width ' + im.w + '/Height ' + im.h + '/ColorSpace/DeviceRGB/BitsPerComponent 8/Filter/DCTDecode/Length ' + im.data.length + '>>', im.data);
+  });
+  const x = len, size = 4 + 3 * imgs.length;
+  put('xref\n0 ' + size + '\n0000000000 65535 f \n'); for (let n = 1; n < size; n++) put(String(pos[n]).padStart(10, '0') + ' 00000 n \n');
+  put('trailer\n<</Size ' + size + '/Root 1 0 R/Info 3 0 R>>\nstartxref\n' + x + '\n%%EOF\n');
+  const out = new Uint8Array(len); let o = 0; for (const p of parts) { out.set(p, o); o += p.length; }
+  return out;
 }
 /* html: innerHTML der Blätter; mode 'A' Aufgaben / 'L' Lösung; progress(i, n) für die Anzeige */
-async function makePDF(base, html, mode, title, progress) {
-  if (!window.htmlToImage) await loadJS(base + 'lib/html-to-image.js');
-  if (!window.PDFLib) await loadJS(base + 'lib/pdf-lib.min.js');
-  const stage = document.createElement('div'); stage.className = mode === 'L' ? 'show-lsg' : ''; stage.style.cssText = 'position:fixed;left:-12000px;top:0'; stage.innerHTML = html; document.body.appendChild(stage);
+async function makePDF(html, mode, title, progress) {
+  const cls = mode === 'L' ? 'show-lsg' : '', stage = document.createElement('div');
+  stage.className = cls; stage.style.cssText = 'position:fixed;left:-12000px;top:0'; stage.innerHTML = html; document.body.appendChild(stage);
   try {
-    const fe = await fontEmbed(base); const doc = await PDFLib.PDFDocument.create();
-    doc.setTitle(title); doc.setAuthor('mathe-to');
-    const pgs = [...stage.querySelectorAll('.pg')];
-    for (let i = 0; i < pgs.length; i++) {
-      if (progress) progress(i, pgs.length);
-      const url = await htmlToImage.toJpeg(pgs[i], { pixelRatio: 3, quality: .9, backgroundColor: '#ffffff', fontEmbedCSS: fe, cacheBust: false });
-      const bin = atob(url.split(',')[1]), u8 = new Uint8Array(bin.length); for (let k = 0; k < bin.length; k++) u8[k] = bin.charCodeAt(k);
-      const img = await doc.embedJpg(u8);
-      const p = doc.addPage([595.28, 841.89]); p.drawImage(img, { x: 0, y: 0, width: 595.28, height: 841.89 });
-    }
-    return await doc.save();
+    stage.getBoundingClientRect(); await document.fonts.ready;       // Schriften anfordern, die nur auf diesem Blatt vorkommen
+    const css = await pageCSS(), pgs = [...stage.querySelectorAll('.pg')], imgs = [];
+    for (let i = 0; i < pgs.length; i++) { if (progress) progress(i, pgs.length); imgs.push(await pageJPEG(pgs[i], css, cls)); }
+    return pdfFile(imgs, title);
   } finally { stage.remove(); }
 }
 /* Druckdatei (nur für die claude.ai-Vorschau ohne echtes PDF) */
@@ -1181,7 +1215,7 @@ const fit=MTS.fitPages('pgwrap','pages');
 let dl=null;
 const pdfTitle=mode=>`mathe-to #${NR()} ${mode==='L'?'Lösung':'Aufgaben'}`;
 function sheetHTML(mode){const prev=view;view=mode;applyView();const html=$('pages').innerHTML;view=prev;applyView();return html}
-const makePDF=mode=>MTS.makePDF(BASE,sheetHTML(mode),mode,pdfTitle(mode),(i,n)=>$('dlNote').textContent=`PDF wird erstellt … Seite ${i+1} von ${n}`);
+const makePDF=mode=>MTS.makePDF(sheetHTML(mode),mode,pdfTitle(mode),(i,n)=>$('dlNote').textContent=`PDF wird erstellt … Seite ${i+1} von ${n}`);
 const PDF_MODE=true;   // eigene Website: echtes PDF · claude.ai-Vorschau: Druckdatei
 const sheetDoc=mode=>MTS.sheetDoc(BASE,sheetHTML(mode),mode,pdfTitle(mode));
 async function doPDF(mode,btn){

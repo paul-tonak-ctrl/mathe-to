@@ -45,6 +45,7 @@ button,input{font:inherit;color:inherit}
 .bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-bottom:12px}
 .bar .nr{font-size:20px;font-weight:700}.bar .nr span{color:var(--mut);font-weight:400;font-size:15px;margin-left:6px}
 .view{display:flex;gap:6px;flex-wrap:wrap}
+.bar .nrw{display:flex;gap:6px 14px;align-items:center;flex-wrap:wrap}.bar .nrw .btn span{font-size:18px;line-height:1}
 .pages{display:flex;flex-direction:column;align-items:center;gap:18px;transform-origin:0 0}
 .pages .pg{box-shadow:0 1px 3px rgba(0,0,0,.18),0 8px 24px rgba(0,0,0,.08);flex:none}
 .pgwrap{width:100%;overflow:hidden;overflow:clip}
@@ -135,7 +136,6 @@ button,input{font:inherit;color:inherit}
   <h3>Hilfsmittel</h3><div class="seg" id="sT"></div>
   <h3>Anzahl Aufgaben</h3><div class="seg" id="sC"></div>
   <label class="chk"><input type="checkbox" id="anl" checked> Kasten „So gehst du vor“</label>
-  <div class="row"><button class="btn" id="neu">Neues Blatt erzeugen</button></div>
   <h3>Blatt öffnen</h3>
   <form class="code" id="fOpen"><input id="iCode" inputmode="numeric" maxlength="10" placeholder="#3-482193" aria-label="Blattnummer"><button class="btn o" type="submit">Öffnen</button></form>
   <div class="msg" id="mOpen"></div>
@@ -143,7 +143,7 @@ button,input{font:inherit;color:inherit}
 
 <main>
 <div class="bar">
-  <div class="nr" id="nr">#000000</div>
+  <div class="nrw"><div class="nr" id="nr">#000000</div><button class="btn" id="neu"><span aria-hidden="true">↻</span> Neues Blatt</button></div>
   <div class="view">
     <div class="seg" id="sA"></div>
     <button class="btn o" id="dlA">Aufgabenblatt als PDF</button>

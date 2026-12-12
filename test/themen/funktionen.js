@@ -134,7 +134,7 @@ for (let ty = 1; ty <= MT.TYPES.length; ty++) for (let d = 0; d < 3; d++) for (c
 /* Grundlagen-Training: Lösungen nachrechnen */
 function ev(tex, x) {
   let s = tex.replace(/\{,\}/g, '.').replace(/\\left\(/g, '(').replace(/\\right\)/g, ')').replace(/\\cdot/g, '*');
-  let prev; do { prev = s; s = s.replace(/\\frac\{([^{}]*)\}\{([^{}]*)\}/g, '(($1)/($2))'); } while (s !== prev);
+  let prev; do { prev = s; s = s.replace(/\\d?frac\{([^{}]*)\}\{([^{}]*)\}/g, '(($1)/($2))'); } while (s !== prev);
   s = s.replace(/(\d|\))\s*x/g, '$1*x').replace(/\s/g, '');
   if (!/^[-+*/().\dx]+$/.test(s)) throw new Error('nicht lesbar: ' + tex);
   return new Function('x', 'return ' + s)(x);

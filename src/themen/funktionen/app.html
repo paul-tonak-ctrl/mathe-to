@@ -22,6 +22,7 @@
 .pg .wt .lv{visibility:hidden;color:#0f2a78}.show-lsg .pg .wt .lv{visibility:visible}
 .pg .ks2 .kl{display:none}.show-lsg .pg .ks2 .kl{display:block}.show-lsg .pg .ks2 .ka{display:none}
 .pg .ks2{margin-bottom:2mm}
+.pg .g4 .tq{height:auto;min-height:10mm;padding:1mm 0}
 </style>
 </head>
 <body>
@@ -139,7 +140,7 @@ function build(){
   });
   const gb=sheet.grund.map(g=>{g.items.forEach(x=>{x.html=x.s.map(l=>'<div>'+K(l)+'</div>').join('')});
     const wide=g.wide||g.items.some(x=>measure(x.html,40,1).w>39.5);const w=wide?80:40;
-    return {g,w,need:Math.max(20,c5(Math.max(...g.items.map(x=>measure(x.html,w,1).h))+2))}});
+    return {g,w,need:Math.max(g.min,c5(Math.max(...g.items.map(x=>measure(x.html,w,1).h))+2))}});
   const gItems=gb.map((x,i)=>({k:'gr',x,first:i===0,n:an+i}));
   const head=headHTML();
   // echte Höhen messen

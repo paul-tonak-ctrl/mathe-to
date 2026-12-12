@@ -424,15 +424,16 @@ GEN.L12 = function (R) {
 };
 
 /* ---------- Grundlagen-Training (passend zu linearen Funktionen) ---------- */
+function D(t) { return t.replace(/\\frac/g, '\\dfrac'); }   // große Brüche
 function bruchItem(R, d) {
-  if (d === 0) { var a = R.nz(-6, 6), b = R.int(2, 9), k = R.int(2, 4); if (gcd(a, b) !== 1) return null; return { q: '\\frac{' + a * k + '}{' + b * k + '}', s: ['= ' + T(F(a, b))] }; }
+  if (d === 0) { var a = R.nz(-6, 6), b = R.int(2, 9), k = R.int(2, 4); if (gcd(a, b) !== 1) return null; return { q: '\\dfrac{' + a * k + '}{' + b * k + '}', s: ['= ' + D(T(F(a, b)))] }; }
   var x1 = R.int(-6, 6), x2 = R.int(-6, 6), y1 = R.int(-9, 9), y2 = R.int(-9, 9);
   if (x1 === x2 || y1 === y2) return null;
   var st = 'f';
   if (d === 2) { x1 = F(x1, 2); x2 = F(x2, 2); y1 = F(y1); y2 = F(y2); st = 'd'; } else { x1 = F(x1); x2 = F(x2); y1 = F(y1); y2 = F(y2); }
-  var dy = y2.sub(y1), dx = x2.sub(x1), s = ['= \\frac{' + T(dy, st) + '}{' + T(dx, st) + '}', '= ' + T(dy.div(dx))];
+  var dy = y2.sub(y1), dx = x2.sub(x1), s = ['= \\dfrac{' + T(dy, st) + '}{' + T(dx, st) + '}', '= ' + D(T(dy.div(dx)))];
   if (s[0] === s[1]) s = [s[1]];
-  return { q: '\\frac{' + T(y2, st) + ' - ' + PT(y1, st) + '}{' + T(x2, st) + ' - ' + PT(x1, st) + '}', s: s };
+  return { q: '\\dfrac{' + T(y2, st) + ' - ' + PT(y1, st) + '}{' + T(x2, st) + ' - ' + PT(x1, st) + '}', s: s };
 }
 function gleichungItem(R, d) {
   var x = F(R.int(-9, 9)), a, b, c, e;
@@ -449,13 +450,13 @@ function einsetzenItem(R, d) {
 }
 var GRUND = {
   bruch: { title: 'Berechne und kürze.', f: bruchItem },
-  gleichung: { title: 'Löse die Gleichung.', f: gleichungItem },
+  gleichung: { title: 'Löse die Gleichung.', f: gleichungItem, wide: true, min: 35 },   // breit, damit die Gleichung in eine Zeile passt und Platz zum Rechnen bleibt
   einsetzen: { title: 'Berechne den Funktionswert.', f: einsetzenItem, wide: true }   // Aufgabe ist breit: zwei nebeneinander
 };
 function makeGrund(R, type, d) {
   var items = [], seen = {};
   for (var i = 0; items.length < 4 && i < 80; i++) { var it = GRUND[type].f(R, d); if (it && !seen[it.q]) { seen[it.q] = 1; items.push(it); } }
-  return { type: type, title: GRUND[type].title, wide: !!GRUND[type].wide, items: items };
+  return { type: type, title: GRUND[type].title, wide: !!GRUND[type].wide, min: GRUND[type].min || 20, items: items };
 }
 
 /* ---------- Welche Typen bei welcher Einstellung ---------- */

@@ -104,6 +104,7 @@ Vollständiger Steckbrief (Aufgabentypen L1–L12, Q1–Q10, Stufen, Layout): Cl
 - Graph zeichnen **mit Wertetabelle** und Tipp zum Taschenrechner-Modus **„Table“** (englisches Wort wie auf dem Rechner).
 - Schwerpunkt ist das **Rechnen**: Anwendungsaufgaben nur in Experte, höchstens 1–2 je Blatt, nicht auf jedem Blatt.
 - Dazu Steigung in Prozent (Straßen) und Steigungswinkel tan α = m (Brücke zur Trigonometrie).
+- **Layout (Paul, 12.12.2026):** Wertetabelle, Koordinatensystem und Rechenfeld immer genau **80 mm** breit; a) und b) gleich groß, x-Achsen auf einer Höhe (gemeinsamer y-Bereich je Zeile). Wertetabelle mit 11 mm hoher y-Zeile. Freier Platz geht **nach Bedarf** an die Aufgaben (`growers`/`grow` in `app.html`): „m und n angeben“ höchstens 25 mm, Koordinatensysteme bis ±4 (sonst ±5), bei viel Platz unter der Wertetabelle ein Feld „Nebenrechnung“. `balance` verteilt die Aufgaben so auf die Seiten, dass keine halb leer bleibt.
 - Einstellungen: Funktionsart (gemischt/linear/quadratisch), Schwerpunkt (alles/Zeichnen und Ablesen/Rechnen), Schwierigkeit, TR, Anzahl.
 
 ## Design der Blätter

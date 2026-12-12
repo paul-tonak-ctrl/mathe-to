@@ -9,6 +9,8 @@
 <link rel="stylesheet" href="%BASE%katex/katex.min.css">
 <style>
 /*@include shared/ui.css*/
+/* Hilfe: Tabelle und Koordinatensystem auf dem Handy nicht breiter als die Karte */
+.out svg.ks{max-width:100%;height:auto!important}.out .pg table.wt{max-width:100%}
 </style>
 <script>/*@include shared/theme-head.js*/</script>
 <style id="sheetcss">
@@ -16,13 +18,17 @@
 .pg .rw{align-items:stretch}
 .pg .tk{display:flex;flex-direction:column}
 .pg .tq.tx{height:auto;min-height:7mm;display:block;flex:1 0 auto;padding:.8mm 0 1.6mm;line-height:1.35}
-.pg table.wt{margin:0 0 2mm;border-collapse:collapse}
-.pg table.wt td{height:6.4mm;min-width:7.4mm;padding:0 1mm;text-align:center;font-size:10pt;border:.6pt solid #111}
-.pg table.wt td:first-child{font-weight:700;min-width:5mm}
+/* Wertetabelle so breit wie Koordinatensystem und Rechenfeld (80 mm), gleich breite Spalten, hohe y-Zeile zum Eintragen */
+.pg table.wt{margin:0 0 2mm;border-collapse:collapse;table-layout:fixed;width:80mm}
+.pg table.wt td{height:7.5mm;padding:0;text-align:center;font-size:10.5pt;border:.6pt solid #111}
+.pg table.wt tr+tr td{height:11mm}
+.pg table.wt td:first-child{font-weight:700;width:8mm}
 .pg .wt .lv{visibility:hidden;color:#0f2a78}.show-lsg .pg .wt .lv{visibility:visible}
 .pg .ks2 .kl{display:none}.show-lsg .pg .ks2 .kl{display:block}.show-lsg .pg .ks2 .ka{display:none}
 .pg .ks2{margin-bottom:2mm}
-.pg .g4 .tq{height:auto;min-height:10mm;padding:1mm 0}
+.pg .nb{height:6mm;line-height:5.5mm;font-size:10pt}
+.pg .g4>div{display:flex;flex-direction:column}
+.pg .g4 .tq{height:auto;min-height:10mm;padding:1mm 0;flex:1 0 auto}
 </style>
 </head>
 <body>
@@ -114,8 +120,9 @@ function solHTML(rows){
 }
 /* Wertetabelle (y-Zeile nur auf dem Lösungsblatt ausgefüllt) und Koordinatensysteme */
 const tabHTML=t=>`<table class="wt"><tr><td>${K('x')}</td>${t.tab.xs.map(x=>`<td>${K(x)}</td>`).join('')}</tr><tr><td>${K('y')}</td>${t.tab.ys.map(y=>`<td><span class="lv">${K(y)}</span></td>`).join('')}</tr></table>`;
-function ksDraw(t){if(!t.kA){t.kA=MTK.draw(t.ks.a);t.kL=MTK.draw(t.ks.l)}return Math.max(t.kA.h,t.kL.h)}
-const ksHTML=(t,h)=>{ksDraw(t);return `<div class="ks2"${h?` style="height:${h}mm"`:''}><div class="ka">${t.kA.svg}</div><div class="kl">${t.kL.svg}</div></div>`};   // h: gleiche Höhe in einer Zeile
+/* yr: gemeinsamer y-Bereich der Zeile, damit die Bilder von a) und b) gleich groß sind und die x-Achsen auf einer Höhe liegen */
+const ksHTML=(t,yr)=>{const D=s=>MTK.draw(Object.assign({},s,{y:Object.assign({},s.y,{min:yr[0],max:yr[1]})})).svg;return `<div class="ks2"><div class="ka">${D(t.ks.a)}</div><div class="kl">${D(t.ks.l)}</div></div>`};
+const yRow=(r,kind)=>{const m=kind==='draw'?3:2;return [Math.min(-m,...r.map(t=>t.ks.l.y.min)),Math.max(m,...r.map(t=>t.ks.l.y.max))]};
 const qHTML=t=>t.q?KM(t.q):'';
 
 /* ---------- Blatt bauen ---------- */
@@ -132,16 +139,16 @@ function build(){
   const items=[];let an=1;
   sheet.groups.forEach(g=>{
     const n=an++, kind=TY(g.typ).kind;
-    g.items.forEach((t,i)=>{t.label=n+ABC[i];t.kind=kind;t.html=solHTML(t.sol);t.need=t.sol.length?c5(measure(t.html,80).h+3):0});
+    g.items.forEach((t,i)=>{t.label=n+ABC[i];t.kind=kind;t.html=solHTML(t.sol);t.need=t.sol.length?Math.max(10,c5(measure(t.html,80).h+3)):0});
     for(let i=0;i<g.items.length;i+=2){const r=g.items.slice(i,i+2);
-      const min=kind==='draw'?0:Math.max(kind==='read'?20:35,...r.map(t=>t.need));
-      const kh=kind==='calc'?0:Math.max(...r.map(ksDraw));
-      items.push({k:'row',g,n,r,kind,first:i===0,min,kh})}
+      const need=Math.max(0,...r.map(t=>t.need)), fh=kind==='draw'?0:Math.max(kind==='read'||g.typ==='L1'?20:35,need);
+      items.push({k:'row',g,n,r,kind,first:i===0,need,fh,yr:kind==='calc'?null:yRow(r,kind)})}
   });
   const gb=sheet.grund.map(g=>{g.items.forEach(x=>{x.html=x.s.map(l=>'<div>'+K(l)+'</div>').join('')});
     const wide=g.wide||g.items.some(x=>measure(x.html,40,1).w>39.5);const w=wide?80:40;
-    return {g,w,need:Math.max(g.min,c5(Math.max(...g.items.map(x=>measure(x.html,w,1).h))+2))}});
-  const gItems=gb.map((x,i)=>({k:'gr',x,first:i===0,n:an+i}));
+    const need=Math.max(10,c5(Math.max(...g.items.map(x=>measure(x.html,w,1).h))+2));
+    return {k:'gr',g,w,need,fh:Math.max(g.min,need),lines:Math.ceil(g.items.length*w/160)}});
+  const gItems=gb.map((x,i)=>Object.assign(x,{first:i===0,n:an+i}));
   const head=headHTML();
   // echte Höhen messen
   const mc=$('mC');mc.innerHTML='<div class="it">'+head+'</div>'+items.concat(gItems).map(it=>'<div class="it">'+itemHTML(it)+'</div>').join('');
@@ -150,14 +157,17 @@ function build(){
   function paginate(gis){
     const pages=[{items:[],used:headH}];
     items.concat(gis).forEach(it=>{let cur=pages[pages.length-1];if(cur.used+it.h>CAP&&cur.items.length){cur={items:[],used:0};pages.push(cur)}
-      if(!cur.items.length&&it.k==='row'&&!it.first){it.first=true;it.cont=true;it.h+=7}
-      cur.items.push(it);cur.used+=it.h});
+      cur.items.push(it);cur.used+=it.h+(cur.items.length===1&&it.k==='row'&&!it.first?CONT:0)});
     return pages;
   }
   let gis=gItems.slice(),pages=paginate(gis);
   while(gis.length>1){const L=pages[pages.length-1];if(pages.length>1&&L.items.every(i=>i.k==='gr')&&L.used<0.5*CAP){gis.pop();pages=paginate(gis)}else break}
-  $('pages').innerHTML=pages.map((p,pi)=>`<div class="pg"><div class="hd"><span>Mathematik Klasse 10</span><span>Lineare Funktionen</span><span></span></div><div class="ct">${pi===0?head:''}${p.items.map(itemHTML).join('')}</div></div>`).join('');
-  applyView();fit();fill();chips();
+  pages=balance(items.concat(gis),pages.length,headH);
+  const render=()=>$('pages').innerHTML=pages.map((p,pi)=>`<div class="pg"><div class="hd"><span>Mathematik Klasse 10</span><span>Lineare Funktionen</span><span></span></div><div class="ct">${pi===0?head:''}${p.items.map(itemHTML).join('')}</div></div>`).join('');
+  render();
+  // freien Platz jeder Seite messen, auf die Aufgaben verteilen und neu setzen
+  [...$('pages').children].forEach((pg,i)=>grow(pages[i],freeMM(pg)));
+  render();applyView();fit();chips();
 }
 function headHTML(){
   const has=id=>sheet.groups.some(g=>g.typ===id);
@@ -175,33 +185,59 @@ function headHTML(){
 function itemHTML(it){
   let h='';
   if(it.k==='row'){
-    if(it.first)h+=`<div class="auf"><b>Aufgabe ${it.n}</b>${it.cont?'(Fortsetzung)':KM(it.g.txt)}</div>`;
-    return h+'<div class="rw">'+it.r.map(t=>{
+    if(it.first||it.cont)h+=`<div class="auf"><b>Aufgabe ${it.n}</b>${it.cont?'(Fortsetzung)':KM(it.g.txt)}</div>`;
+    return h+`<div class="rw"${gap(it)}>`+it.r.map(t=>{
       const tx=TY(t.typ).tx;
       let c=`<div class="tk"><div class="tq${tx?' tx':''}">${t.label.slice(-1)})&nbsp;${qHTML(t)}</div>`;
-      if(t.kind==='draw')c+=tabHTML(t)+ksHTML(t,it.kh);
-      else{if(t.kind==='read')c+=ksHTML(t,it.kh);c+=`<div class="fd" data-min="${it.min}" style="width:80mm;height:${it.min}mm"><div class="ls">${t.html}</div></div>`}
+      if(t.kind==='draw')c+=tabHTML(t)+ksHTML(t,it.yr)+(it.nb?`<div class="nb">Nebenrechnung</div><div class="fd" style="width:80mm;height:${it.nb}mm"><div class="ls">${solHTML(t.nb)}</div></div>`:'');
+      else{if(t.kind==='read')c+=ksHTML(t,it.yr);c+=`<div class="fd" style="width:80mm;height:${it.fh}mm"><div class="ls">${t.html}</div></div>`}
       return c+'</div>'}).join('')+'</div>';
   }
-  const {g,w,need}=it.x;
+  const {g,w,fh}=it;
   if(it.first)h+='<div class="gr"><h2>Grundlagen-Training</h2></div>';
-  h+=`<div class="auf"><b>Aufgabe ${it.n}</b>${esc(g.title)}</div><div class="g4" style="flex-wrap:wrap;row-gap:3mm">`;
-  h+=g.items.map((x,i)=>`<div style="width:${w}mm"><div class="tq">${ABC[i]})&nbsp;${K(x.q)}</div><div class="fd gf" data-min="${need}" style="width:${w}mm;height:${need}mm"><div class="ls">${x.html}</div></div></div>`).join('');
+  h+=`<div class="auf"><b>Aufgabe ${it.n}</b>${esc(g.title)}</div><div class="g4" style="flex-wrap:wrap;row-gap:3mm${it.gap?`;margin-bottom:${3+it.gap}mm`:''}">`;
+  h+=g.items.map((x,i)=>`<div style="width:${w}mm"><div class="tq">${ABC[i]})&nbsp;${K(x.q)}</div><div class="fd gf" style="width:${w}mm;height:${fh}mm"><div class="ls">${x.html}</div></div></div>`).join('');
   return h+'</div>';
 }
-/* freien Platz jeder Seite auf die Rechenfelder verteilen (nur ganze Kästchen) */
-function fill(){
-  $('pages').querySelectorAll('.pg').forEach(pg=>{
-    const ct=pg.querySelector('.ct'),r=ct.getBoundingClientRect(),kids=[...ct.children];if(!kids.length)return;
-    const bottom=Math.max(...kids.map(k=>k.getBoundingClientRect().bottom)),k=262/r.height;
-    const free=(r.bottom-bottom)*k-3;
-    let fds=[...ct.querySelectorAll('.rw .fd')];const rows=new Set(fds.map(f=>f.closest('.rw')));
-    let n=rows.size,cap=400;
-    if(!n){fds=[...ct.querySelectorAll('.fd.gf')];n=new Set(fds.map(f=>Math.round(f.getBoundingClientRect().top))).size;cap=20}
-    if(!fds.length||free<5)return;
-    const unit=Math.min(cap,Math.floor(free/n/5)*5);if(unit<5)return;
-    fds.forEach(f=>f.style.height=(+f.dataset.min+unit)+'mm');
-  });
+const gap=it=>it.gap?` style="margin-bottom:${5+it.gap}mm"`:'';
+/* Aufgaben so auf die Seiten verteilen, dass keine Seite halb leer bleibt (Reihenfolge bleibt): vor allem zählt der Platz,
+   den die Aufgaben einer Seite auch mit Wachsen nicht füllen können, danach gleichmäßig viel freier Platz */
+const CONT=7;                                            // Höhe der Zeile „Aufgabe n (Fortsetzung)“
+function balance(its,np,headH){
+  const N=its.length,memo={};
+  const used=(a,b)=>{let u=a===0?headH:0;for(let i=a;i<b;i++)u+=its[i].h;return u+(a&&its[a].k==='row'&&!its[a].first?CONT:0)};
+  const cost=(a,b)=>{const f=CAP-used(a,b);let r=0;for(let i=a;i<b;i++)r+=room(its[i]);return 20*Math.max(0,f-r)**2+f*f};
+  const best=(a,p)=>{const key=a+'|'+p;if(memo[key])return memo[key];let res={c:Infinity};
+    if(p===1){const u=used(a,N);if(u<=CAP||N-a===1)res={c:cost(a,N),cut:N}}
+    else for(let b=a+1;b<=N-p+1;b++){const u=used(a,b);if(u>CAP&&b>a+1)break;const r=best(b,p-1),c=cost(a,b)+r.c;if(c<res.c)res={c,cut:b}}
+    return memo[key]=res};
+  const pages=[];for(let a=0,p=np;p>0;p--){const b=best(a,p).cut;const its2=its.slice(a,b);if(a&&its2[0].k==='row'&&!its2[0].first)its2[0].cont=true;pages.push({items:its2});a=b}
+  return pages;
+}
+/* freier Platz unter dem letzten Element einer Seite in mm */
+function freeMM(pg){const ct=pg.querySelector('.ct'),r=ct.getBoundingClientRect();return (r.bottom-Math.max(...[...ct.children].map(k=>k.getBoundingClientRect().bottom)))*262/r.height-3}
+/* Was an einer Aufgabe wachsen kann: Jede hat eine Wunschgröße (Rechenfeld gut doppelt so hoch wie die Musterlösung,
+   Koordinatensystem bis ±4) und eine Obergrenze. lv = Höhe im Verhältnis zum Wunsch, mm = Schritt (ganze Kästchen).
+   extra: zweiter Durchgang mit höheren Grenzen, nur wenn sonst viel Platz leer bliebe. */
+function growers(it,extra){
+  const c=[],l1=it.k==='row'&&it.g.typ==='L1';            // m und n ablesen (L1) braucht nur eine Zeile: höchstens 25 mm
+  if(it.fh){const want=2*it.need+5,cap=it.k==='gr'?(extra?2:1.4):(extra?3:2.2);
+    c.push({mm:5*(it.lines||1),lv:()=>it.fh/want,room:()=>l1?(25-it.fh)/5:Math.ceil((cap*want-it.fh)/5),go:()=>it.fh+=5})}
+  if(it.yr){const draw=it.kind==='draw',lim=draw&&extra?5:4,side=v=>Math.max(0,lim-v);
+    c.push({mm:10,lv:()=>(it.yr[1]-it.yr[0])/8+(draw?0:.25),room:()=>side(-it.yr[0])+side(it.yr[1]),go:()=>{if(side(-it.yr[0])>=side(it.yr[1]))it.yr[0]--;else it.yr[1]++}})}
+  if(extra&&it.kind==='draw')                             // Wertetabelle: Feld „Nebenrechnung“ (25 mm + 6 mm Überschrift), danach größer
+    c.push({all:86,get mm(){return it.nb?5:31},lv:()=>(it.nb||0)/60,room:()=>(80-(it.nb||0))/5,go:()=>it.nb=it.nb?it.nb+5:25});
+  return c;
+}
+const room=it=>growers(it,true).reduce((s,x)=>s+(x.all||Math.max(0,x.room())*x.mm),0);
+/* Freien Platz einer Seite nach Bedarf verteilen: Es wächst immer das, was am weitesten unter seinem Wunsch liegt.
+   Ein Rest wird als Abstand zwischen die Aufgaben gelegt. */
+function grow(page,free){
+  for(const extra of [false,true]){
+    const c=page.items.flatMap(it=>growers(it,extra));
+    for(;;){const o=c.filter(x=>x.mm<=free&&x.room()>0).sort((a,b)=>a.lv()-b.lv())[0];if(!o)break;free-=o.mm;o.go()}
+  }
+  const g=Math.min(10,free/Math.max(1,page.items.length-1));if(g>.3)page.items.slice(0,-1).forEach(it=>it.gap=Math.floor(g*10)/10);
 }
 function applyView(){
   $('pages').classList.toggle('show-lsg',view==='L');

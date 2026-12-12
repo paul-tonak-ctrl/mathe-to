@@ -65,7 +65,8 @@ function PT(f, st) { var t = T(f, st); return t.charAt(0) !== '-' ? t : t.indexO
 function exact(f) { f = F.of(f); return f.isInt() || terminating(f); }
 function res(f, tr, st) { f = F.of(f); return tr && !exact(f) ? decStr(f.v(), 2) : T(f, st || 'd'); }
 function rel(f, tr) { return tr && !exact(f) ? '\\approx' : '='; }
-function pt(name, x, y, tr, st) { return name + '(' + res(x, tr, st) + '|' + res(y, tr, st) + ')'; }
+/* Punkt; negatives y in {…}, damit KaTeX das Minus als Vorzeichen setzt (kein Abstand, kein Zeilenumbruch) */
+function pt(name, x, y, tr, st) { var b = res(y, tr, st); return name + '(' + res(x, tr, st) + '|' + (b.charAt(0) === '-' ? '{' + b + '}' : b) + ')'; }
 
 /* mx + n als LaTeX; nFirst: "4 - 0,5x" */
 function mxTex(m, st) { m = F.of(m); return m.eq(1) ? 'x' : m.eq(-1) ? '-x' : T(m, st) + 'x'; }
@@ -116,10 +117,13 @@ function insertN(c, m, x0, y0, st) {
 /* ---------- Koordinatensystem passend zur Geraden (1 Einheit = 1 cm) ---------- */
 var INK = '#111';
 function yRange(fn, xmin, xmax, need) {
-  var a = fn(xmin), b = fn(xmax), lo = Math.max(-4, Math.min(-1, Math.floor(Math.min(a, b)))), hi = Math.min(4, Math.max(1, Math.ceil(Math.max(a, b))));
+  var a = fn(xmin), b = fn(xmax), lo = Math.max(-3, Math.min(-1, Math.floor(Math.min(a, b)))), hi = Math.min(3, Math.max(1, Math.ceil(Math.max(a, b))));
   (need || []).forEach(function (y) { lo = Math.min(lo, Math.floor(y)); hi = Math.max(hi, Math.ceil(y)); });
   return [lo, hi];
 }
+/* Achsen: x immer −3,5 … 3,5 bei 1 cm je Einheit → jedes Bild ist genau 80 mm breit wie die Rechenfelder.
+   Die Themenseite darf den y-Bereich vergrößern (a und b gleich hoch, freier Platz der Seite). */
+var XR = [-3.5, 3.5];
 function ksBase(xr, yr) { return { x: { min: xr[0], max: xr[1], box: 2 }, y: { min: yr[0], max: yr[1], box: 2 } }; }
 /* Steigungsdreieck ab (x0|y0): q nach rechts, p nach oben/unten (blau, mit Zahlen) */
 function triangle(x0, y0, m) {
@@ -185,21 +189,30 @@ GEN.L2 = function (R, d, tr) {
   if (d === 0) { m = F(R.nz(-2, 2)); n = F(R.int(-2, 2)); }
   else if (d === 1 || R.f() < 0.5) { var q = R.pick([2, 3]); m = F(R.pick(q === 2 ? [1, -1, 3, -3] : [1, -1, 2, -2]), q); n = F(R.int(-2, 2)); }
   else { m = F(R.pick([1, -1, 3, -3]), 2); n = F(R.nz(-2, 3)); st = 'd'; nFirst = true; }
-  var fn = function (x) { return m.v() * x + n.v(); }, xr = [-3, 3];
-  var xs = (m.d === 3 ? [-3, 0, 3] : [-3, -2, -1, 0, 1, 2, 3]).filter(function (x) { return Math.abs(fn(x)) <= 4; });
+  var fn = function (x) { return m.v() * x + n.v(); }, xr = XR;
+  var all = m.d === 3 ? [-3, 0, 3] : [-3, -2, -1, 0, 1, 2, 3], inY = function (h) { return all.filter(function (x) { return Math.abs(fn(x)) <= h; }); };
+  var xs = inY(3); if (xs.length < 3) xs = inY(4);                  // Bild bis ±3 reicht, wenn drei Punkte hineinpassen (zwei Zeilen je Seite)
   var ys = xs.map(function (x) { return m.mul(x).add(n); });
   var yr = yRange(fn, -3, 3, ys.map(function (y) { return y.v(); }));
-  var base = ksBase(xr, yr), sl = Object.assign({}, base, { lsg: true, graphs: [{ f: fn, label: 'f', at: labelAt(fn, xr, yr) }],
+  var base = ksBase(xr, yr), sl = Object.assign({}, base, { lsg: true, graphs: [Object.assign({ f: fn, label: 'f' }, labelAt(fn, xr, yr))],
     points: [], lines: [], texts: [] });
   xs.forEach(function (x, i) { var y = ys[i].v(); if (y >= yr[0] && y <= yr[1]) sl.points.push({ x: x, y: y }); });
   var s0 = triStart(m, n, xr, yr); if (s0) { var tri = triangle(s0[0], s0[1], m); sl.lines = tri.lines; sl.texts = tri.texts; }
-  return { q: '$' + fnTex('f', m, n, st, nFirst) + '$', sol: [], tab: { xs: xs.map(String), ys: ys.map(function (y) { return (rel(y, tr) === '=' ? '' : '\\approx ') + res(y, tr, 'd'); }) },
+  /* Nebenrechnung zur Wertetabelle (zwei Beispiele); das Feld dafür setzt die Themenseite nur, wenn auf der Seite Platz ist */
+  var nb = new Ctx(); xs.filter(function (x) { return x !== 0; }).slice(0, 2).forEach(function (x) {
+    var y = m.mul(x).add(n); nb.row('f(' + x + ')', substTex(m, n, x, st) + ' ' + rel(y, tr) + ' ' + res(y, tr, 'd')); });
+  return { q: '$' + fnTex('f', m, n, st, nFirst) + '$', sol: [], nb: nb.rows, tab: { xs: xs.map(String), ys: ys.map(function (y) { return (rel(y, tr) === '=' ? '' : '\\approx ') + res(y, tr, 'd'); }) },
     ks: { a: base, l: sl }, giv: { m: m.v(), n: n.v(), xs: xs }, ans: { ys: ys.map(function (y) { return y.v(); }) } };
 };
-/* Platz für den Namen des Graphen: rechts oben am Rand des sichtbaren Teils */
+/* Platz für den Namen des Graphen: möglichst weit rechts, oberhalb der Geraden (steigend: links davon, fallend: rechts),
+   nicht auf der x-Achse und ihren Zahlen */
 function labelAt(fn, xr, yr) {
-  for (var x = xr[1] - 0.4; x > xr[0]; x -= 0.25) { var y = fn(x); if (y > yr[0] + 0.5 && y < yr[1] - 0.5) return [x + 0.15, y + 0.25]; }
-  return [xr[0] + 0.2, yr[1] - 0.4];
+  var up = fn(1) > fn(0), o = up ? -0.12 : 0.12, anchor = up ? 'end' : 'start';
+  for (var k = 0; k < 2; k++) for (var x = xr[1] - 0.25; x > xr[0] + 0.5; x -= 0.25) {
+    var y = fn(x), b = y + 0.12;
+    if (y > yr[0] + 0.3 && y < yr[1] - 0.3 && (k || (Math.abs(b) > 0.7 && Math.abs(x) > 0.6))) return { at: [x + o, b], anchor: anchor };
+  }
+  return { at: [xr[0] + 0.2, yr[1] - 0.4], anchor: 'start' };
 }
 
 GEN.L3 = function (R, d, tr) {
@@ -211,7 +224,7 @@ GEN.L3 = function (R, d, tr) {
     do { q = R.pick([2, 3]); p = R.pick(q === 2 ? [1, -1, 3, -3] : [1, -1, 2, -2]); m = F(p, q); var x1 = R.pick([-3, -2, -1, 1]); var y1 = F(R.int(-2, 2)); n = y1.sub(m.mul(x1)); A = [F(x1), y1]; B = [F(x1 + q), y1.add(p)]; }
     while (n.isInt() || B[0].v() > 3 || B[0].v() === 0 || Math.abs(n.v()) > 3.5 || Math.abs(B[1].v()) > 4);
   }
-  var fn = function (x) { return m.v() * x + n.v(); }, xr = [-3, 3];
+  var fn = function (x) { return m.v() * x + n.v(); }, xr = XR;
   var ys = [A[1].v(), B[1].v(), 0], yr = [Math.floor(Math.min.apply(null, ys)) - 1, Math.ceil(Math.max.apply(null, ys)) + 1];   // nur so hoch wie nötig
   var base = ksBase(xr, yr), ga = Object.assign({}, base, { graphs: [{ f: fn }] });
   var gl = Object.assign({}, base, { lsg: true, graphs: [{ f: fn, col: INK }], points: [{ x: A[0].v(), y: A[1].v() }, { x: B[0].v(), y: B[1].v() }] });

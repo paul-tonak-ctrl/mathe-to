@@ -54,6 +54,10 @@ function check(t, tr) {
       g.xs.forEach((x, i) => { if (!near(m * x + n, a.ys[i])) err(t, 'Wertetabelle falsch bei x = ' + x); });
       if (t.ks.l.points.some(p => !near(m * p.x + n, p.y))) err(t, 'Punkt nicht auf dem Graphen');
       if (Math.abs(n) > 4) err(t, 'y-Achsenabschnitt außerhalb des Bilds');
+      if (g.xs.length < 3) err(t, 'weniger als drei Punkte in der Wertetabelle');
+      if (t.nb.length !== 2) err(t, 'Nebenrechnung fehlt');
+      t.nb.forEach(r => { texOk(r.l + ' = ' + r.r, 'L2'); const x = +/^f\((-?\d+)\)$/.exec(r.l)[1], p = r.r.split(/ = | \\approx /);
+        if (p.length !== 2 || !near(ev(p[0]), m * x + n) || !near(ev(p[1]), m * x + n, .005)) err(t, 'Nebenrechnung falsch: ' + r.r); });
       break;
     }
     case 'L3': {
